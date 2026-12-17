@@ -396,7 +396,7 @@ export function unwrapEmptyLinks(text) {
     .replace(/\[([^\]\n]+)\][\s\u00a0\u200b]*[（(][\s\u00a0\u200b]*[)）]/g, "$1");
 }
 
-const LAW_ARTS = String.raw`(?:arts?\.|articles?)\s*\d+(?:\.\d+)?(?:\s*(?:,|y|and)\s*\d+(?:\.\d+)?)*`;
+const LAW_ARTS = String.raw`(?:arts?\.|art[ií]culos?|articles?)\s*\d+(?:\.\d+)?(?:\s*(?:,|y|and)\s*\d+(?:\.\d+)?)*`;
 
 /** «según la (Ley…)» pasa a «según la Ley (arts…)». Sin artículo, la cita entera va entre paréntesis. */
 function wrapLawCite(text) {
@@ -420,11 +420,20 @@ function stripInternalSlugs(text) {
   return String(text || "").replace(/[ \t]*\[[a-z0-9]+(?:-[a-z0-9]+)+\]/gi, "");
 }
 
+/** Una viñeta que solo cita la ley, sin frase propia, no aporta nada. */
+function dropBareCiteBullets(text) {
+  return String(text || "")
+    .replace(/^[ \t]*[-*•][ \t]*\(\s*(?:Ley|Law)\s*15\s*\/\s*2022[^)\n]*\)[ \t]*\.?[ \t]*\r?$/gim, "")
+    .replace(/\n{3,}/g, "\n\n");
+}
+
 /** Si falta un punto, añade frases fijas. No pega la nota. Las URL van solo en «Fuentes:». */
 function repairProse(answer) {
-  return wrapLawCite(unwrapEmptyLinks(answer))
+  const cleaned = unwrapEmptyLinks(answer)
+    .replace(/\bley\s+(?=ley\s*15\s*\/\s*2022)/gi, "")
     .replace(/no nula el despido/gi, "no anula el despido")
     .replace(/available at:\s*\[\)\s*\.?/gi, "");
+  return dropBareCiteBullets(wrapLawCite(cleaned));
 }
 
 function inventedLaw(body) {

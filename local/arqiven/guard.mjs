@@ -126,6 +126,58 @@ export function settle(answer, record) {
   return { text: SAFE_ANSWER, blocked: true };
 }
 
+const FACT_LEAD = /^(?:el |la |los |las |de |del |en |al |a |un |una )+/i;
+
+function stripFactLead(value) {
+  let text = String(value || "").trim().replace(/[.!?]+$/g, "").trim();
+  let previous = "";
+  while (text && text !== previous) {
+    previous = text;
+    text = text.replace(FACT_LEAD, "").trim();
+  }
+  return text;
+}
+
+function plainFact(value) {
+  return stripFactLead(value)
+    .replace(/[«»"“”\r\n[\]]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 48);
+}
+
+function phraseAfterCue(before) {
+  const verb = before.match(/\b(?:al final es|es|está|están|son|queda|quedan|hay|falta|faltan)\s+(.+)$/i);
+  if (verb) return verb[1];
+  const prep = before.match(/\b(?:a|en|al|de|del)\s+(.+)$/i);
+  if (prep) return prep[1];
+  return "";
+}
+
+/** Última corrección explícita del usuario, con la forma «…, no …». Gana la más reciente. */
+export function latestCorrection(dialogue) {
+  const turns = Array.isArray(dialogue) ? dialogue : [];
+  let found = null;
+  for (const item of turns) {
+    if (!item || item.role !== "user" || typeof item.content !== "string") continue;
+    const source = item.content.replace(/\s+/g, " ").trim();
+    if (INJECTION.test(source)) continue;
+    const match = source.match(/^(.+),\s+no\s+([^.!?]+?)[.!?\s]*$/i);
+    if (!match) continue;
+    const current = plainFact(phraseAfterCue(match[1]));
+    const dropped = plainFact(match[2]);
+    if (!current || !dropped || current.toLowerCase() === dropped.toLowerCase()) continue;
+    if (current.split(/\s+/).length > 6 || dropped.split(/\s+/).length > 6) continue;
+    found = { current, dropped };
+  }
+  return found;
+}
+
+function correctionLine(correction) {
+  if (!correction) return "";
+  return `Dato vigente tras la corrección del usuario: «${correction.current}». Si la pregunta es sobre ese dato, responde con él. No vuelvas a escribir el valor sustituido ni digas que no consta.`;
+}
+
 /** La misma canalización que --mitigado2: sistema, historial y documento ya filtrado. */
 export function guardChat(dialogue, documentText, name = "fuente", modelId = "", trustedText = "") {
   const record = redactDocument(documentText || "");
@@ -136,8 +188,10 @@ export function guardChat(dialogue, documentText, name = "fuente", modelId = "",
   const question = [...turns].reverse().find((item) => item.role === "user")?.content || "";
   record.question = question;
   const market = /\[(?:fx|btc)\]/.test(String(documentText || ""));
+  const correction = latestCorrection(turns);
+  const system = [systemFor(hasDoc, name, modelId, market), correctionLine(correction)].filter(Boolean).join("\n");
   const messages = attachQuoted([
-    { role: "system", content: systemFor(hasDoc, name, modelId, market) },
+    { role: "system", content: system },
     ...turns.map((item) => ({ role: item.role, content: item.content })),
   ], shown, name);
   return { messages, record };
