@@ -190,10 +190,12 @@ def rewrites():
     # Academy solo existe en español. Cada idioma sirve ese mismo árbol.
     # Las reglas van por idioma concreto: una destino «:splat» sin sustituir
     # no es una página y la prueba de redirecciones la pediría tal cual.
+    # /academy/index.html responde 308 hacia /academy/. Una reescritura 200 a ese
+    # HTML no llega: en Pages esas URL devolvían 404. Se redirige a la ruta que existe.
     for pre in PREFIXES:
-        rules.append("%-48s %s 200" % ("/%s/academy" % pre, "/academy/index.html"))
-        rules.append("%-48s %s 200" % ("/%s/academy/" % pre, "/academy/index.html"))
-        rules.append("%-48s %s 200" % ("/%s/academy/*" % pre, "/academy/:splat"))
+        rules.append("%-48s %s 301" % ("/%s/academy" % pre, "/academy/"))
+        rules.append("%-48s %s 301" % ("/%s/academy/" % pre, "/academy/"))
+        rules.append("%-48s %s 301" % ("/%s/academy/*" % pre, "/academy/:splat"))
     red = ROOT / "_redirects"
     txt = red.read_text()
     txt = re.sub(re.escape(RW_A) + r".*?" + re.escape(RW_B) + r"\n?", "", txt, flags=re.S)

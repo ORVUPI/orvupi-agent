@@ -1,8 +1,8 @@
-import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=1ebc36b874";
-import { mountLiveChart } from "../verify/net/chart.mjs?v=1ebc36b874";
-import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=1ebc36b874";
-import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=1ebc36b874";
-import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=1ebc36b874";
+import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=1cd22d8a7d";
+import { mountLiveChart } from "../verify/net/chart.mjs?v=1cd22d8a7d";
+import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=1cd22d8a7d";
+import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=1cd22d8a7d";
+import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=1cd22d8a7d";
 
 const KEYS = storageKeys();
 const PROJECT_WALLET = "GKpccLJwKArptzt9j897njXUx9RsV5NKL3Egu7bfMA6Q";
@@ -447,7 +447,10 @@ function home() {
   ]);
 }
 function poolTable(pools) {
-  if (!pools?.length) return state.poolMeta && !state.poolMeta.ok ? failed(t("Los pools no respondieron.", "Pools did not respond."), loadLive) : skeleton(4);
+  if (!pools?.length) {
+    if (!state.poolMeta) return skeleton(4);
+    return failed(t("Los pools no respondieron. Puedes reintentar.", "Pools did not respond. You can try again."), loadLive);
+  }
   return table([
     { label: t("Par", "Pair"), key: "name" },
     { label: t("Red", "Network"), cell: (row) => networkCell(row.network) },
@@ -1163,18 +1166,8 @@ function boot() {
   if (market) {
     document.body.classList.add("sonar-market");
     document.getElementById("vf-root")?.replaceChildren(sonarLoading());
-    import("./sonar/shell.mjs?v=1ebc36b874").then((mod) => mod.start()).catch(healSonar);
+    import("./sonar/shell.mjs?v=1cd22d8a7d").then((mod) => mod.start()).catch(healSonar);
     return;
-  }
-  if (/\/verify(\/|$)/.test(location.pathname)) {
-    const english = (document.documentElement.getAttribute("data-lang") || "es") === "en";
-    const heading = document.querySelector("main h1");
-    if (heading) heading.textContent = "Verify";
-    document.title = "ORVUPI Verify";
-    const product = document.querySelector(".vf-product");
-    if (product) product.textContent = " Verify";
-    const tag = document.querySelector(".vf-tagline");
-    if (tag) tag.textContent = english ? "Check a public address" : "Comprobar una dirección pública";
   }
   const dock = document.createElement("nav");
   dock.className = "vf-dock";

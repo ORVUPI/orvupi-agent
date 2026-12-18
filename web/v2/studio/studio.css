@@ -1191,7 +1191,13 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   line-height: 1.15;
   font-weight: 650;
   letter-spacing: -0.035em;
-  color: #3a1d6e;
+  color: #9d123f;
+}
+@media (max-width: 900px) {
+  .canva-home, .canva-feed { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
+  /* El carrusel termina antes del botón flotante, para que la última tarjeta no quede debajo. */
+  .cv-row { margin-right: 68px; width: auto; }
+  #studio-root button#crear-pieza.canva-fab { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 .canva-search { display: block; position: relative; text-align: left; margin: 0; }
 .canva-search > svg {
@@ -1293,6 +1299,13 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   gap: 14px;
   overflow-x: auto;
   padding: 2px 18px 12px;
+}
+@media (max-width: 900px) {
+  .canva-home .cv-row {
+    width: auto;
+    max-width: calc(100% - 92px);
+    margin-right: 92px;
+  }
 }
 .cv-start {
   display: grid;

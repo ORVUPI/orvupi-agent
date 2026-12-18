@@ -1,10 +1,10 @@
 /**
  * Lecturas de red. El mercado vive en market.mjs. Sin claves, sin relleno y sin DeFiLlama.
  */
-import { fetchJson, withCache } from "./http.mjs?v=1ebc36b874";
-import { fetchEthereumActivity } from "./market.mjs?v=1ebc36b874";
-import { CHAINS, LIMITS, chainById, identify } from "./present.mjs?v=1ebc36b874";
-import { bondingCurvePda, decodeCurveAccount, decodeMintAccount } from "../../shared/solana-read.js?v=1ebc36b874";
+import { fetchJson, withCache } from "./http.mjs?v=1cd22d8a7d";
+import { fetchEthereumActivity } from "./market.mjs?v=1cd22d8a7d";
+import { CHAINS, LIMITS, chainById, identify } from "./present.mjs?v=1cd22d8a7d";
+import { bondingCurvePda, decodeCurveAccount, decodeMintAccount } from "../../shared/solana-read.js?v=1cd22d8a7d";
 
 export {
   fetchBitcoinOhlc,
@@ -17,7 +17,7 @@ export {
   fetchPoolTrades,
   fetchTopMarkets,
   fetchTrendingPools,
-} from "./market.mjs?v=1ebc36b874";
+} from "./market.mjs?v=1cd22d8a7d";
 
 const TIMEOUT_MS = 8_000;
 const BROWSER = typeof window !== "undefined" && typeof document !== "undefined";

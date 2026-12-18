@@ -3,7 +3,7 @@
  * Solo pinta la serie recibida. Si no hay velas, no crea el gráfico.
  */
 import { CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, createChart } from "/assets/vendor/lightweight-charts-5.0.9.mjs";
-import { POLL_MS } from "./ohlcv.mjs?v=1ebc36b874";
+import { POLL_MS } from "./ohlcv.mjs?v=1cd22d8a7d";
 
 const UP = "#16c784";
 const DOWN = "#ea3943";
@@ -67,7 +67,7 @@ export function mountLiveChart(host, load, hooks = {}) {
       chart = createChart(canvas, {
         ...size,
         autoSize: false,
-        layout: { background: { type: ColorType.Solid, color: "#10161d" }, textColor: "#e7edf4", fontFamily: "Inter, system-ui, sans-serif" },
+        layout: { background: { type: ColorType.Solid, color: "#243044" }, textColor: "#e7edf4", fontFamily: "Inter, system-ui, sans-serif", attributionLogo: false },
         grid: { vertLines: { color: "#243041" }, horzLines: { color: "#243041" } },
         crosshair: { mode: CrosshairMode.Normal, vertLine: { color: "#8b97a6", labelBackgroundColor: "#102032" }, horzLine: { color: "#8b97a6", labelBackgroundColor: "#102032" } },
         rightPriceScale: { borderColor: "#2a3544" },
