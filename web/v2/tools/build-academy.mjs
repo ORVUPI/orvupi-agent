@@ -245,7 +245,7 @@ function page({ path, title, desc, current, body, promo = false, tool = null, cs
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
-<meta name="theme-color" content="#ff3070">
+<meta name="theme-color" content="#0d1628">
 <meta property="og:site_name" content="ORVUPI Academy">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">

@@ -1039,6 +1039,7 @@ function canvaHero(ctx) {
       }),
       state.filters.text ? button("×", { id: "limpiar-filtros", class: "canva-clear", "aria-label": t("limpiar") }) : null,
     ]),
+    el("p", { class: "canva-export-note", text: t("exportNote") }),
   ]);
 }
 

@@ -1202,7 +1202,7 @@ function boot() {
   const dock = document.createElement("nav");
   dock.className = "vf-dock";
   dock.setAttribute("aria-label", lang() === "en" ? "Sections" : "Secciones");
-  for (const id of ["home", "dex", "tracer", "visualizer", "mercado"]) {
+  for (const id of ["home", "mercado"]) {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("data-vf-view", id);
@@ -1321,10 +1321,10 @@ function paintSheet() {
   }
   sheet.hidden = !state.moreOpen;
   sheet.replaceChildren();
-  for (const [id, es, en] of [["alertas", "Alertas", "Alerts"], ["etiquetas", "Etiquetas", "Labels"], ["paneles", "Paneles", "Panels"], ["transfers", "Transfers", "Transfers"], ["ficha", "Ficha", "Profile"]]) {
+  for (const id of ["dex", "tracer", "visualizer", "alertas", "etiquetas", "paneles", "transfers", "ficha"]) {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = lang() === "en" ? en : es;
+    button.textContent = navLabel(id);
     button.addEventListener("click", () => { state.moreOpen = false; paintSheet(); go(id); });
     sheet.append(button);
   }
