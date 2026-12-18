@@ -627,6 +627,8 @@ body.verify-app #consulta #direccion-token {
   background: #121820;
   border: 1px solid #2c3848 !important;
   border-radius: 10px;
+  scroll-margin-top: 12px;
+  scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 body.verify-app #consulta .consulta-barra > button { order: 3; flex: 0 0 auto; }
 body.verify-app #consulta #aviso-rpc-base:not([hidden]),

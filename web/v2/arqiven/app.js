@@ -875,7 +875,7 @@ function paint() {
         avatar.className = "avatar crop crop-icon";
         avatar.setAttribute("aria-hidden", "true");
         const mark = document.createElement("img");
-        mark.src = "/assets/arqiven/logo-oficial.png";
+        mark.src = "/assets/orvupi/brand/icono-empresarial.png";
         mark.alt = "";
         avatar.append(mark);
         const column = document.createElement("div");

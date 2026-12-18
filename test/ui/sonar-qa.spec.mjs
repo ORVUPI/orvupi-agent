@@ -45,15 +45,15 @@ function watch(page) {
   return problems;
 }
 
-async function openScreen(page, id, label, mobile) {
-  const dock = ["home", "dex", "tracer", "visualizer", "mercado"];
+async function openScreen(page, id, _label, mobile) {
+  const dock = ["home", "mercado"];
   if (mobile && dock.includes(id)) {
     await page.locator(`.vf-dock [data-vf-view="${id}"]`).click();
     return;
   }
   if (mobile) {
     await page.locator("#vf-more-open").click();
-    await page.locator("#vf-sheet").getByRole("button", { name: label, exact: true }).click();
+    await page.locator(`#vf-sheet [data-vf-view="${id}"]`).click();
     return;
   }
   const visible = page.locator(`[data-vf-view="${id}"]:visible`);
@@ -111,7 +111,7 @@ test("recorre Sonar sin errores de la aplicación", async ({ page }, info) => {
   for (const [id, label] of SCREENS) {
     await openScreen(page, id, label, mobile);
     await expect(page.locator("#vf-root")).toBeVisible();
-    const inBar = mobile ? ["home", "dex", "tracer", "visualizer", "mercado"].includes(id) : ["home", "dex", "tracer", "visualizer", "alertas", "etiquetas"].includes(id);
+    const inBar = mobile ? ["home", "mercado"].includes(id) : ["home", "dex", "tracer", "visualizer", "alertas", "etiquetas"].includes(id);
     if (inBar) await expect(page.locator("[data-vf-view][aria-current='page']:visible")).toHaveCount(1);
     if (!mobile && ["paneles", "transfers", "mercado", "ficha"].includes(id)) {
       await expect(page.locator("details.vf-more[data-current='true'] > summary")).toBeVisible();

@@ -1,8 +1,8 @@
-import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=97763634d6";
-import { mountLiveChart } from "../verify/net/chart.mjs?v=97763634d6";
-import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=97763634d6";
-import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=97763634d6";
-import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=97763634d6";
+import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=fe8945803d";
+import { mountLiveChart } from "../verify/net/chart.mjs?v=fe8945803d";
+import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=fe8945803d";
+import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=fe8945803d";
+import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=fe8945803d";
 
 const KEYS = storageKeys();
 const PROJECT_WALLET = "GKpccLJwKArptzt9j897njXUx9RsV5NKL3Egu7bfMA6Q";
@@ -1198,7 +1198,7 @@ function boot() {
   if (market) {
     document.body.classList.add("sonar-market");
     document.getElementById("vf-root")?.replaceChildren(sonarLoading());
-    import("./sonar/shell.mjs?v=97763634d6").then((mod) => mod.start()).catch(healSonar);
+    import("./sonar/shell.mjs?v=fe8945803d").then((mod) => mod.start()).catch(healSonar);
     return;
   }
   const dock = document.createElement("nav");
@@ -1221,7 +1221,10 @@ function boot() {
   dock.append(more);
   document.body.append(dock);
   paintSheet();
-  document.querySelectorAll("[data-vf-view]").forEach((button) => button.addEventListener("click", () => go(button.getAttribute("data-vf-view"))));
+  document.querySelectorAll("[data-vf-view]").forEach((button) => {
+    if (button.closest("#vf-sheet")) return;
+    button.addEventListener("click", () => go(button.getAttribute("data-vf-view")));
+  });
   document.getElementById("vf-jump")?.addEventListener("change", (event) => go(event.target.value));
   document.getElementById("vf-open-search")?.addEventListener("click", openSearch);
   document.addEventListener("keydown", (event) => {
@@ -1326,6 +1329,7 @@ function paintSheet() {
   for (const id of ["dex", "tracer", "visualizer", "alertas", "etiquetas", "paneles", "transfers", "ficha"]) {
     const button = document.createElement("button");
     button.type = "button";
+    button.setAttribute("data-vf-view", id);
     button.textContent = navLabel(id);
     button.addEventListener("click", () => { state.moreOpen = false; paintSheet(); go(id); });
     sheet.append(button);

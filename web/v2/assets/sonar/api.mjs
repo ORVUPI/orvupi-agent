@@ -1,4 +1,4 @@
-import { publicSonar } from "./public-fallback.mjs?v=97763634d6";
+import { publicSonar } from "./public-fallback.mjs?v=fe8945803d";
 
 export async function api(path) {
   const response = await fetch(path, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(8000) });
