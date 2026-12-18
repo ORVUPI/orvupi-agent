@@ -1167,7 +1167,7 @@ async function send() {
   if (!state.snap.ready) {
     if (state.snap.phase !== "preparing") startPrepare(modelPick.value || defaultModel().id);
     const item = assistant({
-      content: excerpt,
+      content: excerpt || ui.queued,
       pending: true,
       mode: excerpt ? "extractive" : "rules",
       request,

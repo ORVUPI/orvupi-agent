@@ -633,3 +633,6 @@ body.verify-app #consulta .campo-error:not([hidden]) {
 }
 body.verify-app #consulta .campo-error:not([hidden]) { color: #ff8fa3; }
 body.verify-app #consulta #aviso-guardar { order: 5; flex: 1 0 100%; }
+body.verify-app #comprobaciones-red { color: #d5deea; font-size: 0.95rem; }
+body.verify-app #comprobaciones-red li { margin: 0.7rem 0; line-height: 1.45; }
+body.verify-app #comprobaciones-red li strong { display: block; color: #f4f7fb; font-weight: 700; }

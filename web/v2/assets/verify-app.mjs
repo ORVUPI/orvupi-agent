@@ -1166,6 +1166,16 @@ function boot() {
     import("./sonar/shell.mjs?v=1ebc36b874").then((mod) => mod.start()).catch(healSonar);
     return;
   }
+  if (/\/verify(\/|$)/.test(location.pathname)) {
+    const english = (document.documentElement.getAttribute("data-lang") || "es") === "en";
+    const heading = document.querySelector("main h1");
+    if (heading) heading.textContent = "Verify";
+    document.title = "ORVUPI Verify";
+    const product = document.querySelector(".vf-product");
+    if (product) product.textContent = " Verify";
+    const tag = document.querySelector(".vf-tagline");
+    if (tag) tag.textContent = english ? "Check a public address" : "Comprobar una dirección pública";
+  }
   const dock = document.createElement("nav");
   dock.className = "vf-dock";
   dock.setAttribute("aria-label", lang() === "en" ? "Sections" : "Secciones");

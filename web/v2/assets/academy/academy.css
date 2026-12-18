@@ -69,8 +69,8 @@ header.site.ac-nav{position:sticky;top:0;z-index:50;height:80px;display:flex;ali
 .ac-hero-t p{margin:0;font-size:40px;line-height:52px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
 .ac-hero-t p.sub{font:400 14px/22px var(--ac-font);text-transform:none;margin-top:16px;color:var(--ac-muted)}
 .ac-feat{position:relative;display:block;height:280px;border-radius:16px;overflow:hidden;background:var(--ac-ink);color:#fff;text-decoration:none}
-.ac-feat img{position:absolute;right:0;top:0;width:auto;height:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;opacity:.95}
-.ac-feat .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:40px;max-width:360px;height:100%;background:linear-gradient(90deg,var(--ac-ink) 70%,rgba(16,32,50,0))}
+.ac-feat img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:62% center;opacity:1}
+.ac-feat .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:40px;max-width:min(22rem,62%);height:100%;background:linear-gradient(90deg,var(--ac-ink) 0%,var(--ac-ink) 42%,rgba(16,32,50,0) 100%)}
 .ac-feat .badge{display:inline-flex;height:28px;align-items:center;padding:0 10px;border-radius:6px;border:1px solid #fff;font:500 14px var(--ac-font)}
 .ac-feat h2{color:#fff!important;font:600 28px/36px var(--ac-font)!important;margin:0!important}
 .ac-feat .meta{color:#fff}
