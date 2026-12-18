@@ -1,7 +1,7 @@
-import { api, qs } from "../api.mjs?v=f89a6fa09f";
-import { compact, plain, show } from "../format.mjs?v=f89a6fa09f";
-import { t } from "../i18n.mjs?v=f89a6fa09f";
-import { el, emptyBlock, errorBlock, pagedBlock, skeleton, sourceLine } from "../ui.mjs?v=f89a6fa09f";
+import { api, qs } from "../api.mjs?v=97763634d6";
+import { compact, plain, show } from "../format.mjs?v=97763634d6";
+import { t } from "../i18n.mjs?v=97763634d6";
+import { el, emptyBlock, errorBlock, pagedBlock, skeleton, sourceLine } from "../ui.mjs?v=97763634d6";
 
 export async function mountCalendar(host, ctx) {
   host.replaceChildren(skeleton(8));

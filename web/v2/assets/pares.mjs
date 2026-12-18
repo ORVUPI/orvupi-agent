@@ -1,4 +1,4 @@
-import { canonicalJson, describePair, launchlabLines, drawSnapshot, evidenceRecord, FEE_CAVEAT, GLOBAL_FEE_ACCOUNT, PUBLIC_WARNING, readWithinLimit, sha256Hex, snapshotLines } from "../modules/pair-report.mjs?v=f89a6fa09f";
+import { canonicalJson, describePair, launchlabLines, drawSnapshot, evidenceRecord, FEE_CAVEAT, GLOBAL_FEE_ACCOUNT, PUBLIC_WARNING, readWithinLimit, sha256Hex, snapshotLines } from "../modules/pair-report.mjs?v=97763634d6";
 // Generado por web/v2/tools/bundle-pares.mjs. La fuente está en pares/.
 /**
  * Lectura pública y cerrada. Solo los métodos de verify/policy/limits.json.

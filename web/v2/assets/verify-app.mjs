@@ -1,8 +1,8 @@
-import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=f89a6fa09f";
-import { mountLiveChart } from "../verify/net/chart.mjs?v=f89a6fa09f";
-import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=f89a6fa09f";
-import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=f89a6fa09f";
-import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=f89a6fa09f";
+import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=97763634d6";
+import { mountLiveChart } from "../verify/net/chart.mjs?v=97763634d6";
+import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=97763634d6";
+import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=97763634d6";
+import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=97763634d6";
 
 const KEYS = storageKeys();
 const PROJECT_WALLET = "GKpccLJwKArptzt9j897njXUx9RsV5NKL3Egu7bfMA6Q";
@@ -1172,7 +1172,9 @@ async function healSonar(error) {
   }
   // La cabecera del verificador sigue funcionando aunque el mercado no arranque.
   document.querySelectorAll("[data-vf-view]").forEach((button) => button.addEventListener("click", () => {
-    location.assign(`${location.pathname}#${button.getAttribute("data-vf-view")}`);
+    const id = button.getAttribute("data-vf-view") || "";
+    if (!/^[a-z]{2,20}$/.test(id)) return;
+    location.hash = id;
     location.reload();
   }));
   if (!root) return;
@@ -1196,7 +1198,7 @@ function boot() {
   if (market) {
     document.body.classList.add("sonar-market");
     document.getElementById("vf-root")?.replaceChildren(sonarLoading());
-    import("./sonar/shell.mjs?v=f89a6fa09f").then((mod) => mod.start()).catch(healSonar);
+    import("./sonar/shell.mjs?v=97763634d6").then((mod) => mod.start()).catch(healSonar);
     return;
   }
   const dock = document.createElement("nav");

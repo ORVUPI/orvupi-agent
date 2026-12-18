@@ -1,10 +1,10 @@
-import { api, qs } from "../api.mjs?v=f89a6fa09f";
-import { t } from "../i18n.mjs?v=f89a6fa09f";
-import { applyLocalFilters, coverageNote, marketTabs, paintRanking, sortRows } from "../rows.mjs?v=f89a6fa09f";
-import { snapshot, update } from "../store.mjs?v=f89a6fa09f";
-import { el, emptyBlock, errorBlock, pager, setChildren, skeleton, sourceLine } from "../ui.mjs?v=f89a6fa09f";
-import { compact, money, plain, show } from "../format.mjs?v=f89a6fa09f";
-import { pctNode } from "../ui.mjs?v=f89a6fa09f";
+import { api, qs } from "../api.mjs?v=97763634d6";
+import { t } from "../i18n.mjs?v=97763634d6";
+import { applyLocalFilters, coverageNote, marketTabs, paintRanking, sortRows } from "../rows.mjs?v=97763634d6";
+import { snapshot, update } from "../store.mjs?v=97763634d6";
+import { el, emptyBlock, errorBlock, pager, setChildren, skeleton, sourceLine } from "../ui.mjs?v=97763634d6";
+import { compact, money, plain, show } from "../format.mjs?v=97763634d6";
+import { pctNode } from "../ui.mjs?v=97763634d6";
 
 const PRESETS = [
   ["stablecoins", "stable"],

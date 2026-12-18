@@ -1,9 +1,9 @@
-import { api, qs } from "../api.mjs?v=f89a6fa09f";
-import { compact, countryName, plain, show } from "../format.mjs?v=f89a6fa09f";
-import { pageTitle, t } from "../i18n.mjs?v=f89a6fa09f";
-import { parseRoute, setCrumb } from "../shell.mjs?v=f89a6fa09f";
-import { snapshot } from "../store.mjs?v=f89a6fa09f";
-import { el, emptyBlock, errorBlock, logo, pagedBlock, skeleton, sourceLine } from "../ui.mjs?v=f89a6fa09f";
+import { api, qs } from "../api.mjs?v=97763634d6";
+import { compact, countryName, plain, show } from "../format.mjs?v=97763634d6";
+import { pageTitle, t } from "../i18n.mjs?v=97763634d6";
+import { parseRoute, setCrumb } from "../shell.mjs?v=97763634d6";
+import { snapshot } from "../store.mjs?v=97763634d6";
+import { el, emptyBlock, errorBlock, logo, pagedBlock, skeleton, sourceLine } from "../ui.mjs?v=97763634d6";
 
 export async function mount(host, ctx) {
   host.replaceChildren(skeleton(8));

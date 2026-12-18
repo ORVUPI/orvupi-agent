@@ -1,11 +1,11 @@
-import { api, qs } from "../api.mjs?v=f89a6fa09f";
-import { chartHost, chartNote, drawChart, rsi } from "../chart.mjs?v=f89a6fa09f";
-import { btcPrice, compact, day, money, plain, show, when } from "../format.mjs?v=f89a6fa09f";
-import { categoryName, pageTitle, t } from "../i18n.mjs?v=f89a6fa09f";
-import { parseRoute, setCrumb } from "../shell.mjs?v=f89a6fa09f";
-import { activeList, snapshot, uid, update } from "../store.mjs?v=f89a6fa09f";
-import { el, emptyBlock, errorBlock, field, logo, missing, pagedBlock, pctNode, setChildren, skeleton, sourceLine } from "../ui.mjs?v=f89a6fa09f";
-import { positionOf } from "./portfolio.mjs?v=f89a6fa09f";
+import { api, qs } from "../api.mjs?v=97763634d6";
+import { chartHost, chartNote, drawChart, rsi } from "../chart.mjs?v=97763634d6";
+import { btcPrice, compact, day, money, plain, show, when } from "../format.mjs?v=97763634d6";
+import { categoryName, pageTitle, t } from "../i18n.mjs?v=97763634d6";
+import { parseRoute, setCrumb } from "../shell.mjs?v=97763634d6";
+import { activeList, snapshot, uid, update } from "../store.mjs?v=97763634d6";
+import { el, emptyBlock, errorBlock, field, logo, missing, pagedBlock, pctNode, setChildren, skeleton, sourceLine } from "../ui.mjs?v=97763634d6";
+import { positionOf } from "./portfolio.mjs?v=97763634d6";
 
 const TABS = ["resumen", "estadisticas", "mercados", "cartera", "acerca", "historico"];
 const PERIODS = [["1h", "1", "1h"], ["24h", "1", ""], ["7d", "7", ""], ["30d", "30", ""], ["90d", "90", ""], ["1y", "365", ""], ["ytd", "365", "ytd"], ["all", "max", ""]];
@@ -254,6 +254,10 @@ const LINK_NAMES = {
 function hostOf(href) {
   try { return new URL(href).hostname.replace(/^www\./, ""); } catch { return ""; }
 }
+function isGithubHost(href) {
+  const host = hostOf(href);
+  return host === "github.com" || host.endsWith(".github.com");
+}
 
 function linkLabel(href, fallback) {
   const host = hostOf(href);
@@ -280,7 +284,7 @@ function links(coin) {
     rows.push(el("a", { href, rel: "noreferrer", text }));
   };
   for (const href of bag.homepage || []) {
-    if (repos.length && hostOf(href).endsWith("github.com")) continue;
+    if (repos.length && isGithubHost(href)) continue;
     add(linkLabel(href, t("website")), href);
   }
   add(t("whitepaper"), bag.whitepaper);
@@ -290,7 +294,7 @@ function links(coin) {
   add("Reddit", bag.reddit, coin.followers?.reddit);
   add("Facebook", bag.facebook);
   for (const href of bag.chat || []) {
-    if (repos.length && hostOf(href).endsWith("github.com")) continue;
+    if (repos.length && isGithubHost(href)) continue;
     add(linkLabel(href, t("community")), href);
   }
   for (const href of bag.forum || []) add(linkLabel(href, t("community")), href);
