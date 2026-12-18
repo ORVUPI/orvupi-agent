@@ -1,17 +1,17 @@
-import { api, qs } from "../api.mjs?v=1cd22d8a7d";
-import { t } from "../i18n.mjs?v=1cd22d8a7d";
-import { applyLocalFilters, coverageNote, marketTabs, paintRanking, sortRows } from "../rows.mjs?v=1cd22d8a7d";
-import { snapshot, update } from "../store.mjs?v=1cd22d8a7d";
-import { el, emptyBlock, errorBlock, pager, setChildren, skeleton, sourceLine } from "../ui.mjs?v=1cd22d8a7d";
-import { compact, money, plain, show } from "../format.mjs?v=1cd22d8a7d";
-import { pctNode } from "../ui.mjs?v=1cd22d8a7d";
+import { api, qs } from "../api.mjs?v=f89a6fa09f";
+import { t } from "../i18n.mjs?v=f89a6fa09f";
+import { applyLocalFilters, coverageNote, marketTabs, paintRanking, sortRows } from "../rows.mjs?v=f89a6fa09f";
+import { snapshot, update } from "../store.mjs?v=f89a6fa09f";
+import { el, emptyBlock, errorBlock, pager, setChildren, skeleton, sourceLine } from "../ui.mjs?v=f89a6fa09f";
+import { compact, money, plain, show } from "../format.mjs?v=f89a6fa09f";
+import { pctNode } from "../ui.mjs?v=f89a6fa09f";
 
 const PRESETS = [
   ["stablecoins", "stable"],
   ["decentralized-finance-defi", "defi"],
   ["artificial-intelligence", "ia"],
-  ["real-world-assets-rwa", "RWA"],
-  ["depin", "DePIN"],
+  ["real-world-assets-rwa", "rwa"],
+  ["depin", "depin"],
   ["gaming", "game"],
   ["meme-token", "Memes"],
   ["layer-1", "l1"],
@@ -155,7 +155,7 @@ async function ranking(host, ctx, mine) {
         class: category === id ? "sn-pill on" : "sn-pill",
         "data-sn-cat": id,
         onclick: () => setParam(ctx, { category: id, page: "1" }) || ranking(host, ctx, mine),
-        text: label === "RWA" || label === "DePIN" || label === "Memes" ? label : t(label),
+        text: label === "Memes" ? label : t(label),
       })),
     ]);
   }

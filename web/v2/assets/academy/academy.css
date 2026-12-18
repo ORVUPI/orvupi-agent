@@ -59,6 +59,7 @@ header.site.ac-nav{position:sticky;top:0;z-index:50;height:80px;display:flex;ali
 
 /* Banda promo: 60 px */
 .ac-promo{display:flex;align-items:center;justify-content:center;gap:18px;min-height:60px;padding:14px;background:var(--ac-band);font-size:14px;line-height:20px;text-align:center}
+.ac-portada .ac-promo .ac-btn{display:none}
 .ac-promo .ac-btn{min-width:0}
 
 /* Portada */

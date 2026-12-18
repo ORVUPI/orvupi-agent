@@ -1914,5 +1914,40 @@
   "Não foi possível abrir este PDF.",
   "This PDF could not be opened.",
   "This PDF could not be opened."
+ ],
+ "Live reading of public blockchain data. It is not an audit, a recommendation, or an endorsement. No signals showing does not mean everything was checked.": [
+  "Leitura ao vivo de dados públicos da blockchain. Não é uma auditoria, nem uma recomendação, nem um aval. A ausência de sinais não significa que tudo foi verificado.",
+  "ブロックチェーンの公開データをその場で読みます。監査でも、推奨でも、保証でもありません。合図が出ないことは、すべてを確認したという意味ではありません。",
+  "블록체인의 공개 데이터를 그 자리에서 읽습니다. 감사도, 추천도, 보증도 아닙니다. 신호가 없다고 해서 모든 것을 확인한 것은 아닙니다."
+ ],
+ "ARQIVEN is ORVUPI's chat and uses third-party models. The shortcuts do not run a model: they only prepare the text. It can be wrong; check what matters. What you type stays in this browser.": [
+  "ARQIVEN é o chat da ORVUPI e usa modelos de terceiros. Os atalhos não executam um modelo: só preparam o texto. Pode errar; confira o que importa. O que você escreve fica neste navegador.",
+  "ARQIVENはORVUPIのチャットで、他社のモデルを使います。ショートカットはモデルを実行せず、文面を整えるだけです。誤ることがあります。大切な内容は確認してください。入力した内容はこのブラウザに残ります。",
+  "ARQIVEN은 ORVUPI의 채팅이며 다른 회사의 모델을 씁니다. 바로가기는 모델을 실행하지 않고 문장만 준비합니다. 틀릴 수 있으니 중요한 내용은 확인하세요. 입력한 내용은 이 브라우저에 남습니다."
+ ],
+ "These shortcuts do not run a model. They prepare the text.": [
+  "Estes atalhos não executam um modelo. Eles preparam o texto.",
+  "これらのショートカットはモデルを実行しません。文面を整えるだけです。",
+  "이 바로가기는 모델을 실행하지 않습니다. 문장만 준비합니다."
+ ],
+ "Exchanges": [
+  "Corretoras",
+  "取引所",
+  "거래소"
+ ],
+ "Trace": [
+  "Rastro",
+  "追跡",
+  "추적"
+ ],
+ "Guide": [
+  "Ajuda",
+  "使い方",
+  "안내"
+ ],
+ "Transfers": [
+  "Transferências",
+  "送金",
+  "전송"
  ]
 }

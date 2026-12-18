@@ -1,8 +1,8 @@
-import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=1cd22d8a7d";
-import { mountLiveChart } from "../verify/net/chart.mjs?v=1cd22d8a7d";
-import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=1cd22d8a7d";
-import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=1cd22d8a7d";
-import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=1cd22d8a7d";
+import { fetchBitcoinQuote, fetchCoinOhlc, fetchDexSnapshot, fetchGlobalMarket, fetchLargeTransfers, fetchPoolCandles, fetchPoolTrades, fetchTopMarkets, fetchTrendingPools, readAddress } from "../verify/net/adapters.mjs?v=f89a6fa09f";
+import { mountLiveChart } from "../verify/net/chart.mjs?v=f89a6fa09f";
+import { COIN_FRAMES, POLL_MS, TIMEFRAMES, stepLabel } from "../verify/net/ohlcv.mjs?v=f89a6fa09f";
+import { LIMITS, buildGraph, chainById, explorerHref, filterTransfers, formatUnits, groupSearch, identify, pager, slicePage, storageKeys, supportedIds, UNSUPPORTED } from "../verify/net/present.mjs?v=f89a6fa09f";
+import { isOfficialAddress, OFFICIAL_ADDRESS } from "../shared/orvupi-contract.js?v=f89a6fa09f";
 
 const KEYS = storageKeys();
 const PROJECT_WALLET = "GKpccLJwKArptzt9j897njXUx9RsV5NKL3Egu7bfMA6Q";
@@ -47,6 +47,34 @@ let chartHandle = null;
 
 function lang() {
   return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "es";
+}
+function uiLocale() {
+  const value = (document.documentElement.getAttribute("data-locale") || "es").toLowerCase();
+  if (value === "pt-br" || value.startsWith("pt")) return "pt-BR";
+  if (value.startsWith("ja")) return "ja";
+  if (value.startsWith("ko")) return "ko";
+  if (value.startsWith("en")) return "en";
+  return "es";
+}
+const NAV = {
+  es: { home: "Explorar", dex: "Intercambios", tracer: "Rastro", visualizer: "Mapa", mercado: "Mercado", more: "Más", transfers: "Transferencias", alertas: "Alertas", etiquetas: "Etiquetas", paneles: "Paneles", ficha: "Ficha" },
+  en: { home: "Explore", dex: "Exchanges", tracer: "Trace", visualizer: "Map", mercado: "Market", more: "More", transfers: "Transfers", alertas: "Alerts", etiquetas: "Labels", paneles: "Panels", ficha: "Profile" },
+  "pt-BR": { home: "Explorar", dex: "Corretoras", tracer: "Rastro", visualizer: "Mapa", mercado: "Mercado", more: "Mais", transfers: "Transferências", alertas: "Alertas", etiquetas: "Etiquetas", paneles: "Painéis", ficha: "Ficha" },
+  ja: { home: "探索", dex: "取引所", tracer: "追跡", visualizer: "マップ", mercado: "市場", more: "その他", transfers: "送金", alertas: "通知", etiquetas: "ラベル", paneles: "パネル", ficha: "詳細" },
+  ko: { home: "탐색", dex: "거래소", tracer: "추적", visualizer: "지도", mercado: "시장", more: "더보기", transfers: "전송", alertas: "알림", etiquetas: "라벨", paneles: "패널", ficha: "상세" },
+};
+function navLabel(id) {
+  const bag = NAV[uiLocale()] || NAV.es;
+  return bag[id] || NAV.es[id] || id;
+}
+function labelNav() {
+  document.querySelectorAll("[data-vf-view]").forEach((node) => {
+    const id = node.getAttribute("data-vf-view");
+    if ((NAV.es)[id]) node.textContent = navLabel(id);
+  });
+  document.querySelectorAll("#vf-jump option").forEach((option) => {
+    if ((NAV.es)[option.value]) option.textContent = navLabel(option.value);
+  });
 }
 function t(es, en) {
   return lang() === "en" ? en : es;
@@ -578,7 +606,7 @@ function visualizer() {
         : t("Leyendo la wallet del proyecto.", "Reading the project wallet.")),
     ]),
     h("section", { class: "vf-card vf-stage" }, [
-      h("h2", {}, "Visualizer"),
+      h("h2", {}, navLabel("visualizer")),
       drawn.graph.nodes.length ? drawn.svg : (state.trace ? failed(t("Esa lectura no dejó transferencias.", "That read left no transfers."), () => openTrace(PROJECT_WALLET)) : skeleton(2)),
     ]),
     inspectPanel(drawn.graph),
@@ -764,7 +792,7 @@ function tracer() {
       h("p", { class: "vf-meta" }, t(`Gratis. Profundidad ${LIMITS.maxDepth}, máximo ${LIMITS.maxNodes} nodos y ${LIMITS.maxSignatures} firmas.`, `Free. Depth ${LIMITS.maxDepth}, at most ${LIMITS.maxNodes} nodes and ${LIMITS.maxSignatures} signatures.`)),
     ]),
     h("section", { class: "vf-card" }, [
-      h("h2", {}, "Tracer"),
+      h("h2", {}, navLabel("tracer")),
       drawn.graph.nodes.length ? drawn.svg : (state.trace ? failed(t("Esa lectura no dejó transferencias.", "That read left no transfers."), () => loadExample("trace")) : skeleton(2)),
     ]),
   ]);
@@ -773,7 +801,7 @@ function dex() {
   const rows = state.pools.filter((pool) => !state.query || `${pool.name} ${pool.address}`.toLowerCase().includes(state.query.toLowerCase()));
   const window = slicePage(rows, pageOf("dex"));
   return h("section", { class: "vf-card" }, [
-    h("div", { class: "vf-row" }, [h("h2", {}, "DEX"), state.quote?.network ? networkCell(state.quote.network) : null, window.total ? pagerBar("dex", window) : null]),
+    h("div", { class: "vf-row" }, [h("h2", {}, navLabel("dex")), state.quote?.network ? networkCell(state.quote.network) : null, window.total ? pagerBar("dex", window) : null]),
     poolTable(window.rows.length ? window.rows : state.pools),
     sourceLine(state.poolMeta?.provider, state.poolMeta?.fetchedAt, state.poolMeta?.scope, state.poolMeta?.stale),
   ]);
@@ -862,6 +890,7 @@ function ficha() {
   return h("div", {}, [
     h("header", { class: "vf-card", "data-address": card.address || "" }, [
       h("h2", {}, `${symbol || t("Dirección", "Address")} · ${networkName(card.chain)}`),
+      h("p", { class: "vf-meta" }, t("ORVUPI no tiene relación con este token.", "ORVUPI has no relationship with this token.")),
       addr(card.address, card.chain),
       isOfficialAddress(card.address) ? h("p", {}, t("Contrato ORVUPI publicado.", "Published ORVUPI contract.")) : null,
       sourceLine(card.provider, card.fetchedAt, card.message || "", card.stale),
@@ -1156,6 +1185,7 @@ async function healSonar(error) {
   ]));
 }
 function boot() {
+  labelNav();
   let hash = location.hash.replace("#", "");
   if (hash === "mercado" && /\/sonar(\/|$)/.test(location.pathname)) {
     history.replaceState(null, "", location.pathname + location.search);
@@ -1166,25 +1196,25 @@ function boot() {
   if (market) {
     document.body.classList.add("sonar-market");
     document.getElementById("vf-root")?.replaceChildren(sonarLoading());
-    import("./sonar/shell.mjs?v=1cd22d8a7d").then((mod) => mod.start()).catch(healSonar);
+    import("./sonar/shell.mjs?v=f89a6fa09f").then((mod) => mod.start()).catch(healSonar);
     return;
   }
   const dock = document.createElement("nav");
   dock.className = "vf-dock";
   dock.setAttribute("aria-label", lang() === "en" ? "Sections" : "Secciones");
-  for (const [id, es, en] of [["home", "Explorar", "Explore"], ["dex", "DEX", "DEX"], ["tracer", "Tracer", "Tracer"], ["visualizer", "Mapa", "Map"], ["mercado", "Mercado", "Market"]]) {
+  for (const id of ["home", "dex", "tracer", "visualizer", "mercado"]) {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("data-vf-view", id);
     const label = document.createElement("span");
-    label.textContent = lang() === "en" ? en : es;
+    label.textContent = navLabel(id);
     button.append(label);
     dock.append(button);
   }
   const more = document.createElement("button");
   more.type = "button";
   more.id = "vf-more-open";
-  more.textContent = lang() === "en" ? "More" : "Más";
+  more.textContent = navLabel("more");
   more.addEventListener("click", () => { state.moreOpen = !state.moreOpen; paintSheet(); });
   dock.append(more);
   document.body.append(dock);

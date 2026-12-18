@@ -101,7 +101,10 @@ def local_page(page, locale, prefix, cat, en_attrs, missing):
     def attr(v):
         if not re.search(r"[A-Za-zÀ-ÿ]{3,}", v) or v == "ORVUPI" or v.startswith("Language · "): return v
         if " / " in v:  # «Español / English»
-            v = v.split(" / ", 1)[1]
+            a, b = v.split(" / ", 1)
+            v = a.strip() if a.strip() == b.strip() else b
+            return seg(v)
+        if v in segs:
             return seg(v)
         if locale == "en":
             r = en_attrs.get(v)

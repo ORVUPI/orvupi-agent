@@ -1157,6 +1157,9 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   gap: 12px;
   padding: 16px 18px 0;
 }
+.canva-home-link { display: inline-flex; flex: none; }
+.canva-home-link img { width: 28px; height: 28px; object-fit: contain; }
+.canva-top .canva-inicio { margin-right: auto; }
 #studio-root button.canva-inicio {
   margin: 0;
   padding: 0;
@@ -1194,10 +1197,7 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   color: #9d123f;
 }
 @media (max-width: 900px) {
-  .canva-home, .canva-feed { padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
-  /* El carrusel termina antes del botón flotante, para que la última tarjeta no quede debajo. */
-  .cv-row { margin-right: 68px; width: auto; }
-  #studio-root button#crear-pieza.canva-fab { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .canva-home, .canva-feed { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 .canva-search { display: block; position: relative; text-align: left; margin: 0; }
 .canva-search > svg {
@@ -1302,10 +1302,32 @@ body.studio-standalone:has(.canva-home) main.studio-app {
 }
 @media (max-width: 900px) {
   .canva-home .cv-row {
-    width: auto;
-    max-width: calc(100% - 92px);
-    margin-right: 92px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow: visible;
+    box-sizing: border-box;
   }
+  #studio-root .canva-home button.canva-format,
+  #studio-root .canva-home button.canva-port {
+    width: 100%;
+    max-width: none;
+    flex: none;
+  }
+  .canva-home .canva-format .canva-thumb,
+  .canva-home .canva-port .canva-thumb { height: 112px; }
+  #studio-root button#crear-pieza.canva-fab {
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    z-index: 42;
+  }
+  .canva-nav { padding-right: 58px; box-sizing: border-box; }
 }
 .cv-start {
   display: grid;
@@ -1512,6 +1534,17 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   box-shadow: 0 10px 24px rgba(109, 40, 217, 0.38);
 }
 #studio-root button#crear-pieza.canva-fab svg { width: 26px; height: 26px; }
+@media (max-width: 900px) {
+  #studio-root button#crear-pieza.canva-fab {
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    z-index: 42;
+  }
+}
 .canva-nav {
   position: fixed;
   z-index: 40;

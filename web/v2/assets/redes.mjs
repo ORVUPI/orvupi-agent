@@ -3,7 +3,7 @@
  * Solana sigue el camino de siempre. Base, Ethereum y BNB Chain
  * usan el lector genérico. La lista vive en networks.json.
  */
-import { EVM_MAX_BODY, normalizeEvmAddress, readCappedText, readEvmToken, resetEvmClientLimit } from "../shared/evm-read.js?v=1cd22d8a7d";
+import { EVM_MAX_BODY, normalizeEvmAddress, readCappedText, readEvmToken, resetEvmClientLimit } from "../shared/evm-read.js?v=f89a6fa09f";
 import {
   fillNetworkSelect,
   pageLede,
@@ -11,9 +11,9 @@ import {
   paintEvmResult,
   privacyText,
   syncNetworkLabels,
-} from "../shared/evm-view.js?v=1cd22d8a7d";
-import { openNotebookDb } from "../shared/notebook-db.js?v=1cd22d8a7d";
-import { stampIdentity, validateAnyCard, withinStoreLimit } from "../shared/notebook-model.js?v=1cd22d8a7d";
+} from "../shared/evm-view.js?v=f89a6fa09f";
+import { openNotebookDb } from "../shared/notebook-db.js?v=f89a6fa09f";
+import { stampIdentity, validateAnyCard, withinStoreLimit } from "../shared/notebook-model.js?v=f89a6fa09f";
 
 const CACHE_MS = 60_000;
 const cache = new Map();

@@ -2,11 +2,11 @@
  * Acciones de Verify hacia el cuaderno local.
  * La dirección no va en la consulta ni al servidor. Se guarda red y dirección en IndexedDB orvupi-cuaderno.
  */
-import { formatAmount } from "../shared/amount.js?v=1cd22d8a7d";
-import { ENTENDER, entenderNav } from "../shared/entender.js?v=1cd22d8a7d";
-import { notebookDbAll, notebookDbPut, openNotebookDb } from "../shared/notebook-db.js?v=1cd22d8a7d";
-import { cardDecimals, compareRecords, comparedSideText, comparisonSummary, curveComparisonValue, pickPrevious, staleLine, stampIdentity, supplyDirection, validateCard, withinStoreLimit } from "../shared/notebook-model.js?v=1cd22d8a7d";
-import { cardFromShown } from "../shared/solana-read.js?v=1cd22d8a7d";
+import { formatAmount } from "../shared/amount.js?v=f89a6fa09f";
+import { ENTENDER, entenderNav } from "../shared/entender.js?v=f89a6fa09f";
+import { notebookDbAll, notebookDbPut, openNotebookDb } from "../shared/notebook-db.js?v=f89a6fa09f";
+import { cardDecimals, compareRecords, comparedSideText, comparisonSummary, curveComparisonValue, pickPrevious, staleLine, stampIdentity, supplyDirection, validateCard, withinStoreLimit } from "../shared/notebook-model.js?v=f89a6fa09f";
+import { cardFromShown } from "../shared/solana-read.js?v=f89a6fa09f";
 
 const DB_NAME = "orvupi-cuaderno";
 
