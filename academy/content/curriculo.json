@@ -90,10 +90,10 @@
     {"id": "OA-052", "slug": "como-comparar-redes", "imagen": 170}
   ],
   "practicas": [
-    {"id": "P1", "slug": "mensajes-sospechosos", "unidad": "OA-011", "titulo": "Práctica: detecta los mensajes sospechosos", "resumen": "Seis mensajes inventados. Decide cuáles piden algo que nunca debes dar y señala la pista.", "nivel": "Principiante", "imagen": 406},
-    {"id": "P2", "slug": "revisar-un-envio", "unidad": "OA-014", "titulo": "Práctica: revisa un envío antes de confirmarlo", "resumen": "Una pantalla de envío simulada. Comprueba red, dirección, importe y comisión sin enviar nada.", "nivel": "Intermedio", "imagen": 177},
-    {"id": "P3", "slug": "leer-un-permiso", "unidad": "OA-015", "titulo": "Práctica: lee una autorización antes de firmar", "resumen": "Una petición de permiso simulada. Identifica quién recibe el permiso, sobre qué y hasta cuánto.", "nivel": "Intermedio", "imagen": 187},
-    {"id": "P4", "slug": "lectura-fechada", "unidad": "OA-024", "titulo": "Práctica: compara fichas fechadas y guarda tu lectura", "resumen": "Fichas reales del 2026-10-16, un caso de curva y tus notas: compara, justifica y guarda.", "nivel": "Intermedio", "imagen": 228}
+    {"id": "P1", "slug": "mensajes-sospechosos", "unidad": "OA-011", "titulo": "Práctica: Detecta los mensajes sospechosos", "resumen": "Seis mensajes inventados. Decide cuáles piden algo que nunca debes dar y señala la pista.", "nivel": "Principiante", "imagen": 406},
+    {"id": "P2", "slug": "revisar-un-envio", "unidad": "OA-014", "titulo": "Práctica: Revisa un envío antes de confirmarlo", "resumen": "Una pantalla de envío simulada. Comprueba red, dirección, importe y comisión sin enviar nada.", "nivel": "Intermedio", "imagen": 177},
+    {"id": "P3", "slug": "leer-un-permiso", "unidad": "OA-015", "titulo": "Práctica: Lee una autorización antes de firmar", "resumen": "Una petición de permiso simulada. Identifica quién recibe el permiso, sobre qué y hasta cuánto.", "nivel": "Intermedio", "imagen": 187},
+    {"id": "P4", "slug": "lectura-fechada", "unidad": "OA-024", "titulo": "Práctica: Compara fichas fechadas y guarda tu lectura", "resumen": "Fichas reales del 2026-10-16, un caso de curva y tus notas: compara, justifica y guarda.", "nivel": "Intermedio", "imagen": 228}
   ],
   "herramientas": [
     {"id": "curva", "slug": "curva-en-vivo", "titulo": "Curva en vivo", "resumen": "Lee en la cadena el estado de la curva de un token de Pump.fun o Raydium LaunchLab, solo cuando lo pides.", "imagen": 282},
