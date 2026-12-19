@@ -418,3 +418,29 @@ dialog::backdrop { background: #10203366; }
 @media (prefers-reduced-motion: reduce) {
   .engine-meter i { animation: none; }
 }
+
+/* ARQIVEN comparte la paleta oscura del hero. El pulpo y el acento fucsia se mantienen. */
+:root { color-scheme: dark; }
+body { background: #121a28; color: #f4f7fb; }
+.arq-app {
+  --ink: #f4f7fb;
+  --muted: #c5ced8;
+  --line: #2c3848;
+  --side: #0d1628;
+  color: var(--ink);
+}
+.sidebar, .topbar, .composer, .settings, .panel-view, .more-pop, .welcome, .messages {
+  background: #121a28;
+  color: #f4f7fb;
+}
+.sidebar { background: #0d1628; border-color: #2c3848; }
+.composer, .composer textarea, .search-label + input, #search {
+  background: #1b2433;
+  color: #f4f7fb;
+  border-color: #2c3848;
+}
+.nav button, .new, .ghost, .iconbtn, .tool, .tools summary { color: #f4f7fb; background: #1b2433; border-color: #2c3848; }
+.view, .workspace, #chat-view, .composer-area { background: #121a28; color: #f4f7fb; }
+.welcome h2 { color: #f4f7fb; }
+.note, .source-note, .model-indicator, .recent p { color: #c5ced8; }
+.nav button[aria-current="page"] { background: #243044; color: #fff; }

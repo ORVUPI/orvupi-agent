@@ -1,4 +1,4 @@
-import { api } from "./api.mjs?v=fe8945803d";
+import { api } from "./api.mjs?v=e3579e2121";
 
 const listeners = new Set();
 const last = new Map();

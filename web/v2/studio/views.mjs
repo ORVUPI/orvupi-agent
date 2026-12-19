@@ -1,8 +1,6 @@
 /** Cromo de ORVUPI Studio. La pieza se queda en este navegador. */
 
 import catalog from "./catalog.json" with { type: "json" };
-import { aiPanelCopy, localPhrases } from "./lib/ai-optional.mjs";
-import { renderOrvupiIa } from "./ia.mjs";
 import { BRAND, FONTS, PRESETS, fontById, importProject, orderedLayers, overlappingIds } from "./lib/document.mjs";
 import { HISTORY_COST, listHistory } from "./lib/history.mjs";
 import { anyPhotoById, listPhotos, PHOTO_LICENSE_NOTE, photoById, PRO_PHOTOS } from "./lib/photos.mjs";
@@ -76,7 +74,7 @@ const GROUPS = {
   web: ["web", "deck"],
 };
 
-const STANDARD = ["plantillas", "elementos", "texto", "marca", "subidos", "herramientas", "proyectos", "fotos", "formas", "graficos", "fondo", "capas", "ia"];
+const STANDARD = ["plantillas", "elementos", "texto", "marca", "subidos", "herramientas", "proyectos", "fotos", "formas", "graficos", "fondo", "capas"];
 
 export const RAILS = {
   design: STANDARD,
@@ -84,7 +82,7 @@ export const RAILS = {
   video: STANDARD,
   print: STANDARD,
   web: STANDARD,
-  doc: ["plantillas", "elementos", "marca", "subidos", "proyectos", "fotos", "formas", "graficos", "capas", "ia"],
+  doc: ["plantillas", "elementos", "marca", "subidos", "proyectos", "fotos", "formas", "graficos", "capas"],
   whiteboard: [...STANDARD.filter((id) => id !== "fondo"), "notas"],
 };
 
@@ -957,7 +955,6 @@ const SHORTCUTS = [
   ["graficos", "Gráficos", "Charts", "#10B981", "M5 19V5M9 19v-6M13 19V9M17 19v-9"],
   ["fondo", "Fondo", "Background", "#A855F7", "M4 6h16v12H4zM8 14l2-2 2 2 3-3 3 3"],
   ["subidos", "Subidos", "Uploads", "#64748B", "M12 16V6M8 10l4-4 4 4M5 18h14"],
-  ["ia", "Ayuda", "Help", "#6D28D9", "M12 3l1.2 4.2L17.5 8.5 13.2 9.8 12 14l-1.2-4.2L6.5 8.5l4.3-1.3z"],
   ["elementos", "Elementos", "Elements", "#EC4899", "M12 4l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"],
   ["marca", "Marca", "Brand", "#102032", "M12 3l2.2 5.2L20 9l-4 3.6L17.2 18 12 15.4 6.8 18 8 12.6 4 9l5.8-.8z"],
 ];
@@ -1081,7 +1078,6 @@ function navTab(label, view, current, d, image) {
   if (image) node.append(el("img", { class: "canva-tab-avatar", src: image, alt: "", width: "22", height: "22" }));
   else node.append(svgIcon([d]));
   node.append(el("span", { text: label }));
-  if (view === "ia" && current === view) node.append(el("i", { class: "ia-nav-dot", "aria-hidden": "true" }));
   return node;
 }
 
@@ -1098,7 +1094,6 @@ export function canvaNav(ctx, tab) {
     navTab(t("inicio"), "inicio", tab, "M4 11 L12 4 L20 11 V20 H4 Z"),
     navTab(t("disenos"), "disenos", tab, "M4 7h6l2 2h8v9H4z"),
     navTab(ctx.lang === "en" ? "Catalog" : "Catálogo", "plantillas", tab, "M3 4h10v8H3zM15 4h6v5h-6zM3 14h6v6H3zM11 14h10v6H11z"),
-    navTab(t("iaTab"), "ia", tab, "M12 3l1.2 4.2L17.5 8.5 13.2 9.8 12 14l-1.2-4.2L6.5 8.5l4.3-1.3z", studioAsset("assets/orvupi-avatar.png")),
     mas,
   ]);
 }
@@ -1310,7 +1305,7 @@ export function renderHome(ctx) {
 }
 
 export function renderIa(ctx) {
-  renderOrvupiIa(ctx, { nav: () => canvaNav(ctx, "ia"), asset: studioAsset });
+  renderHome(ctx);
 }
 
 const GLANCE = [
@@ -1993,7 +1988,6 @@ function browseBody(ctx, kind) {
   });
   const searching = Boolean((state.libraryQuery || "").trim());
   const cards = items.map((item) => (kind === "elementos" ? elementCard(ctx, item) : photoCard(ctx, item)));
-  if (!searching) cards.unshift(generateTile(ctx, kind));
   const grid = kind === "elementos"
     ? el("div", { class: "lib-grid" }, cards)
     : splitColumns(cards);
@@ -2354,7 +2348,6 @@ function stageNode(ctx) {
 }
 
 const STRIP = [
-  ["ia", "Textos rápidos", "Quick text", null],
   ["plantillas", "Plantillas", "Templates", ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"]],
   ["elementos", "Elementos", "Elements", ["M5 5h6v6H5z", "M13 8h6", "M13 12h6", "M13 16h4", "M5 14h6v5H5z"]],
   ["texto", "Texto", "Text", ["M5 6h14", "M12 6v12", "M8 18h8"]],
@@ -2380,8 +2373,7 @@ function rail(ctx) {
       "aria-selected": selected ? "true" : "false",
       "aria-label": label,
     });
-    if (id === "ia") node.append(el("img", { class: "strip-octo", src: studioAsset("assets/orvupi-avatar.png"), alt: "" }));
-    else node.append(svgIcon(paths));
+    node.append(svgIcon(paths));
     node.append(el("span", { text: label }));
     return node;
   }));
@@ -2428,7 +2420,6 @@ function panel(ctx) {
       ["graficos", t("graficos")],
       ["formas", t("forma")],
       ["capas", t("capas")],
-      ["ia", t("iaOpcional")],
     ];
     if (shell !== "whiteboard") extras.splice(2, 0, ["fondo", t("fondo")]);
     if (shell === "whiteboard") extras.push(["notas", t("notas")]);
@@ -2524,16 +2515,6 @@ function panel(ctx) {
         button(t("tabla"), { "data-add": "tabla" }),
       ]),
       dataEditor,
-    ]);
-  }
-  if (state.rail === "ia") {
-    const copy = aiPanelCopy(lang);
-    return el("div", {}, [
-      el("h2", { text: copy.title }),
-      el("p", { text: copy.body }),
-      el("p", { class: "nota", text: copy.off }),
-      el("p", { text: copy.phrases }),
-      el("div", { class: "chips" }, localPhrases(lang).map((phrase) => button(phrase, { "data-phrase": phrase }))),
     ]);
   }
   if (state.rail === "notas") {
@@ -3001,14 +2982,12 @@ function selectionPill(ctx) {
   const layer = primary(state);
   if (!layer || !state.selected.includes(layer.id)) return null;
   const en = lang === "en";
-  const ask = button(en ? "Quick text" : "Textos rápidos", { class: "pill-ia", "data-rail": "ia" });
-  ask.prepend(el("img", { src: studioAsset("assets/orvupi-avatar.png"), alt: "" }));
-  const magic = iconBtn(en ? "Magic" : "Magia", { id: "magia-capa", class: "pill-btn" }, ["M15 4l1.2 3.2L19.4 8.4 16.2 9.6 15 12.8 13.8 9.6 10.6 8.4l3.2-1.2z", "M6 14l.7 1.8L8.5 16.5 6.7 17.2 6 19l-.7-1.8L3.5 16.5l1.8-.7z"]);
+  const magic = iconBtn(en ? "Shadow" : "Sombra", { id: "magia-capa", class: "pill-btn" }, ["M15 4l1.2 3.2L19.4 8.4 16.2 9.6 15 12.8 13.8 9.6 10.6 8.4l3.2-1.2z", "M6 14l.7 1.8L8.5 16.5 6.7 17.2 6 19l-.7-1.8L3.5 16.5l1.8-.7z"]);
   const lock = iconBtn(t("bloquear"), { class: "pill-btn", "data-action": "lock", "aria-pressed": layer.locked ? "true" : "false" }, ["M8 11V8a4 4 0 0 1 8 0v3", "M6 11h12v9H6z"]);
   const dup = iconBtn(t("duplicar"), { class: "pill-btn", "data-action": "duplicate" }, ["M8 8h11v11H8z", "M5 16V5h11"]);
   const del = iconBtn(t("eliminar"), { class: "pill-btn", "data-action": "remove" }, ["M5 7h14", "M9 7V5h6v2", "M7 7l1 13h8l1-13"]);
   const more = iconBtn(en ? "More" : "Más", { class: "pill-btn", "data-pop": "mas", "aria-expanded": state.pop === "mas" ? "true" : "false" }, "dots");
-  const kids = [ask, magic, lock, dup, del, more];
+  const kids = [magic, lock, dup, del, more];
   if (state.pop === "mas") {
     kids.push(el("div", { class: "tb-menu pill-menu" }, [
       button(t("alFrente"), { "data-action": "front" }),

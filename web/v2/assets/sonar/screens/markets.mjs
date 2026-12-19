@@ -1,15 +1,15 @@
-import { api, qs } from "../api.mjs?v=fe8945803d";
-import { t } from "../i18n.mjs?v=fe8945803d";
-import { applyLocalFilters, coverageNote, marketTabs, paintRanking, sortRows } from "../rows.mjs?v=fe8945803d";
-import { snapshot, update } from "../store.mjs?v=fe8945803d";
-import { el, emptyBlock, errorBlock, pager, setChildren, skeleton, sourceLine } from "../ui.mjs?v=fe8945803d";
-import { compact, money, plain, show } from "../format.mjs?v=fe8945803d";
-import { pctNode } from "../ui.mjs?v=fe8945803d";
+import { api, qs } from "../api.mjs?v=e3579e2121";
+import { t } from "../i18n.mjs?v=e3579e2121";
+import { applyLocalFilters, coverageNote, marketTabs, paintRanking, sortRows } from "../rows.mjs?v=e3579e2121";
+import { snapshot, update } from "../store.mjs?v=e3579e2121";
+import { el, emptyBlock, errorBlock, pager, setChildren, skeleton, sourceLine } from "../ui.mjs?v=e3579e2121";
+import { compact, money, plain, show } from "../format.mjs?v=e3579e2121";
+import { pctNode } from "../ui.mjs?v=e3579e2121";
 
 const PRESETS = [
   ["stablecoins", "stable"],
   ["decentralized-finance-defi", "defi"],
-  ["artificial-intelligence", "ia"],
+  ["artificial-intelligence", "aiSector"],
   ["real-world-assets-rwa", "rwa"],
   ["depin", "depin"],
   ["gaming", "game"],

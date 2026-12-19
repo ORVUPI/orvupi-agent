@@ -192,7 +192,7 @@ const I = {
 
 // ---------- plantilla común ----------
 const MENU = [["articulos", "Artículos", "articulos/"], ["rutas", "Rutas", "rutas/"], ["practicas", "Prácticas", "practicas/"], ["glosario", "Glosario", "glosario/"]];
-const TOOLS = [["/", "Inicio de ORVUPI"], ["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/arqiven/", "ARQIVEN"], ["/tablero/", "Tablero"]];
+const TOOLS = [["/", "Inicio de ORVUPI"], ["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/tablero/", "Tablero"]];
 function header(current) {
   const items = MENU.map(([id, t, h]) => `<li><a href="${BASE}${h}"${id === current ? ' aria-current="page"' : ""}>${t}</a></li>`).join("");
   return `<a class="ac-skip" href="#contenido">Saltar al contenido</a>
@@ -226,7 +226,7 @@ function footer() {
 <h3>Idioma</h3><ul><li><a href="${BASE}" lang="es">Español</a></li></ul></div>
 <div class="ac-foot-cols">
 ${col("Academy", [[`${BASE}articulos/`, "Artículos"], [`${BASE}rutas/`, "Rutas"], [`${BASE}practicas/`, "Prácticas"], [`${BASE}glosario/`, "Glosario"], [`${BASE}mi-aprendizaje/`, "Mi aprendizaje"], [`${BASE}mi-aprendizaje/cuaderno/`, "Cuaderno"]])}
-${col("Herramientas ORVUPI", [["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/arqiven/", "ARQIVEN"], ["/tablero/", "Tablero"], [`${BASE}practicas/curva-en-vivo/`, "Curva en vivo"]])}
+${col("Herramientas ORVUPI", [["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/tablero/", "Tablero"], [`${BASE}practicas/curva-en-vivo/`, "Curva en vivo"]])}
 ${col("Acerca de ORVUPI", [["/vision/", "Visión"], ["/novedades/", "Novedades"], ["/methodology/", "Metodología"], ["/marca/", "Marca"], ["/community/", "Comunidad"], ["/contribuir/", "Contribuir"]])}
 ${col("Legal y seguridad", [["/legal/", "Legal"], ["/security/", "Seguridad"], ["/risks/", "Riesgos"], ["/token/", "Token"]])}
 </div></div>

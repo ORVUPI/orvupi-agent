@@ -76,7 +76,7 @@ import { queryFromHash, routeFromHash } from "./lib/route.mjs";
 import { pushNotice } from "./lib/mas-store.mjs";
 import { bindIaRuntime, handleIaClick, handleIaFile, handleIaInput, handleIaKeydown } from "./ia.mjs";
 import { applyMasChrome, handleMasClick, handleMasInput, renderMas } from "./mas.mjs";
-import { canvaNav, catalogBody, layerStyle, renderDesigns, renderEditor, renderHome, renderIa, renderLibrary, renderMarca, renderPlantillas, renderRecursos, sizeDialog, templatePreview } from "./views.mjs";
+import { canvaNav, catalogBody, layerStyle, renderDesigns, renderEditor, renderHome, renderLibrary, renderMarca, renderPlantillas, renderRecursos, sizeDialog, templatePreview } from "./views.mjs";
 
 const root = document.getElementById("studio-root");
 const lang = (document.documentElement.lang || "es").toLowerCase().startsWith("en") ? "en" : "es";
@@ -779,7 +779,7 @@ function statusFromError(error) {
 
 function viewName() {
   if (workIdFromHash(location.hash) && state.doc) return "editor";
-  const known = ["plantillas", "disenos", "editor", "recursos", "marca", "ia", "fotos", "elementos", "favoritos", "mas"];
+  const known = ["plantillas", "disenos", "editor", "recursos", "marca", "fotos", "elementos", "favoritos", "mas"];
   if (location.hash) {
     const segment = routeFromHash(location.hash);
     return known.includes(segment) ? segment : "inicio";
@@ -1274,7 +1274,6 @@ function render() {
   const view = viewName();
   const ctx = makeCtx();
   if (view === "inicio") renderHome(ctx);
-  else if (view === "ia") renderIa(ctx);
   else if (view === "plantillas") renderPlantillas(ctx);
   else if (view === "fotos" || view === "elementos" || view === "favoritos") renderLibrary(ctx);
   else if (view === "disenos") {

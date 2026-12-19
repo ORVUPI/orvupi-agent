@@ -89,9 +89,6 @@ export function Topbar({
   exportItems,
   settingsLabel,
   onSettings,
-  aiLabel,
-  aiPressed,
-  onAi,
   closeDocLabel,
   onCloseDoc,
   chips,
@@ -120,9 +117,6 @@ export function Topbar({
   exportItems: Array<{ id: string; label: string; onSelect: () => void }>;
   settingsLabel: string;
   onSettings: () => void;
-  aiLabel: string;
-  aiPressed: boolean;
-  onAi: () => void;
   /** Selector de idioma siempre visible (escritorio y móvil). Nombres propios, sin banderas. */
   language?: { label: string; value: string; options: ReadonlyArray<{ id: string; name: string }>; onChange: (value: string) => void };
   closeDocLabel: string;
@@ -186,9 +180,6 @@ export function Topbar({
       ) : null}
       <IconButton label={settingsLabel} onClick={onSettings}>
         <Icon name="settings" />
-      </IconButton>
-      <IconButton label={aiLabel} pressed={aiPressed} onClick={onAi}>
-        <Icon name="ai" />
       </IconButton>
       </div>
       <SearchField

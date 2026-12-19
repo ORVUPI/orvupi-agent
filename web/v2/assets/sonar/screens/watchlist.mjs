@@ -1,8 +1,8 @@
-import { api, qs } from "../api.mjs?v=fe8945803d";
-import { t } from "../i18n.mjs?v=fe8945803d";
-import { marketTabs, paintRanking } from "../rows.mjs?v=fe8945803d";
-import { activeList, exportJson, importJson, snapshot, uid, update } from "../store.mjs?v=fe8945803d";
-import { el, emptyBlock, errorBlock, pagedBlock, skeleton } from "../ui.mjs?v=fe8945803d";
+import { api, qs } from "../api.mjs?v=e3579e2121";
+import { t } from "../i18n.mjs?v=e3579e2121";
+import { marketTabs, paintRanking } from "../rows.mjs?v=e3579e2121";
+import { activeList, exportJson, importJson, snapshot, uid, update } from "../store.mjs?v=e3579e2121";
+import { el, emptyBlock, errorBlock, pagedBlock, skeleton } from "../ui.mjs?v=e3579e2121";
 
 export async function mount(host, ctx) {
   const shared = (ctx.route.params.get("ids") || "").split(",").filter((id) => /^(?!.*\.\.)[A-Za-z0-9_-][A-Za-z0-9_.-]{0,119}$/.test(id));

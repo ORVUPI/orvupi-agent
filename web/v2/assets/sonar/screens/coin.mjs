@@ -1,11 +1,11 @@
-import { api, qs } from "../api.mjs?v=fe8945803d";
-import { chartHost, chartNote, drawChart, rsi } from "../chart.mjs?v=fe8945803d";
-import { btcPrice, compact, day, money, plain, show, when } from "../format.mjs?v=fe8945803d";
-import { categoryName, pageTitle, t } from "../i18n.mjs?v=fe8945803d";
-import { parseRoute, setCrumb } from "../shell.mjs?v=fe8945803d";
-import { activeList, snapshot, uid, update } from "../store.mjs?v=fe8945803d";
-import { el, emptyBlock, errorBlock, field, logo, missing, pagedBlock, pctNode, setChildren, skeleton, sourceLine } from "../ui.mjs?v=fe8945803d";
-import { positionOf } from "./portfolio.mjs?v=fe8945803d";
+import { api, qs } from "../api.mjs?v=e3579e2121";
+import { chartHost, chartNote, drawChart, rsi } from "../chart.mjs?v=e3579e2121";
+import { btcPrice, compact, day, money, plain, show, when } from "../format.mjs?v=e3579e2121";
+import { categoryName, pageTitle, t } from "../i18n.mjs?v=e3579e2121";
+import { parseRoute, setCrumb } from "../shell.mjs?v=e3579e2121";
+import { activeList, snapshot, uid, update } from "../store.mjs?v=e3579e2121";
+import { el, emptyBlock, errorBlock, field, logo, missing, pagedBlock, pctNode, setChildren, skeleton, sourceLine } from "../ui.mjs?v=e3579e2121";
+import { positionOf } from "./portfolio.mjs?v=e3579e2121";
 
 const TABS = ["resumen", "estadisticas", "mercados", "cartera", "acerca", "historico"];
 const PERIODS = [["1h", "1", "1h"], ["24h", "1", ""], ["7d", "7", ""], ["30d", "30", ""], ["90d", "90", ""], ["1y", "365", ""], ["ytd", "365", "ytd"], ["all", "max", ""]];

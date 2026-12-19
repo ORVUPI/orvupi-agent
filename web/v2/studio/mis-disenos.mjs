@@ -71,7 +71,7 @@ const CREATE_GROUPS = [
 ];
 
 const FEATURES = [
-  ["ia", "Catálogo", "Catalog"],
+  ["plantillas", "Catálogo", "Catalog"],
   ["deck", "Presentación", "Presentation"],
   ["doc", "Doc", "Doc"],
   ["board", "Pizarra", "Whiteboard"],
@@ -721,12 +721,12 @@ function createBody(ctx) {
     kids.push(el("div", { class: "md-features" }, FEATURES.map(([id, es, en]) => {
       const node = button("", {
         class: "md-feature md-plain",
-        "data-go": id === "ia" ? "ia" : null,
-        "data-format": id === "ia" ? null : id,
+        "data-go": id === "plantillas" ? "plantillas" : null,
+        "data-format": id === "plantillas" ? null : id,
         "aria-label": tr(ctx, es, en),
       });
       node.append(
-        el("span", { class: `md-feature-bubble is-${id}` }, [icon(id === "ia" ? ["M12 3l1.2 4.2L17.5 8.5 13.2 9.8 12 14l-1.2-4.2L6.5 8.5l4.3-1.3z"] : ["M6 4h12v16H6z"], 22)]),
+        el("span", { class: `md-feature-bubble is-${id}` }, [icon(["M6 4h12v16H6z"], 22)]),
         el("span", { text: tr(ctx, es, en) }),
       );
       return node;

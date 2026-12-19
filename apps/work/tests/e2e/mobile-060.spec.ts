@@ -84,18 +84,18 @@ test("el inicio y Drive caben, y el móvil tiene barra y botón Nuevo", async ({
       return (bar + head) / window.innerHeight;
     });
     expect(headerRatio).toBeLessThan(0.2);
-    const aiFits = await page.evaluate(() => {
+    const settingsFits = await page.evaluate(() => {
       const actions = document.querySelector(".ow-top-actions");
-      const ai = document.querySelector('.ow-top-actions .ow-icon-button[aria-label="ARQIVEN"]');
-      if (!(actions instanceof HTMLElement) || !(ai instanceof HTMLElement)) return { gap: 99, inside: false };
-      const box = ai.getBoundingClientRect();
+      const settings = document.querySelector('.ow-top-actions .ow-icon-button[aria-label="Ajustes"], .ow-top-actions .ow-icon-button[aria-label="Settings"]');
+      if (!(actions instanceof HTMLElement) || !(settings instanceof HTMLElement)) return { gap: 99, inside: false };
+      const box = settings.getBoundingClientRect();
       return {
         gap: actions.scrollWidth - actions.clientWidth,
         inside: box.left >= -1 && box.right <= window.innerWidth + 1 && box.width >= 32,
       };
     });
-    expect(aiFits.gap).toBeLessThanOrEqual(1);
-    expect(aiFits.inside).toBe(true);
+    expect(settingsFits.gap).toBeLessThanOrEqual(1);
+    expect(settingsFits.inside).toBe(true);
     await expect(page.locator(".ow-chip-more")).toBeVisible();
     const chipsMask = await page.locator(".ow-chips").evaluate((node) => getComputedStyle(node).maskImage || getComputedStyle(node).getPropertyValue("-webkit-mask-image"));
     expect(chipsMask).not.toBe("none");
@@ -519,18 +519,18 @@ test("no hay desbordamiento en 360, 390, 412, 460 ni 768", async ({ page }) => {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await fits(page, `inicio ${width}`);
-    const aiFits = await page.evaluate(() => {
+    const settingsFits = await page.evaluate(() => {
       const actions = document.querySelector(".ow-top-actions");
-      const ai = document.querySelector('.ow-top-actions .ow-icon-button[aria-label="ARQIVEN"]');
-      if (!(actions instanceof HTMLElement) || !(ai instanceof HTMLElement)) return { gap: 99, inside: false };
-      const box = ai.getBoundingClientRect();
+      const settings = document.querySelector('.ow-top-actions .ow-icon-button[aria-label="Ajustes"], .ow-top-actions .ow-icon-button[aria-label="Settings"]');
+      if (!(actions instanceof HTMLElement) || !(settings instanceof HTMLElement)) return { gap: 99, inside: false };
+      const box = settings.getBoundingClientRect();
       return {
         gap: actions.scrollWidth - actions.clientWidth,
         inside: box.left >= -1 && box.right <= window.innerWidth + 1 && box.width >= 32,
       };
     });
-    expect(aiFits.gap, `barra ${width}`).toBeLessThanOrEqual(1);
-    expect(aiFits.inside, `icono ${width}`).toBe(true);
+    expect(settingsFits.gap, `barra ${width}`).toBeLessThanOrEqual(1);
+    expect(settingsFits.inside, `icono ${width}`).toBe(true);
   }
   const tools = ["Nuevo documento", "Nueva hoja", "Nueva presentación", "Nuevo formulario", "Nuevo dibujo", "Nueva nota"] as const;
   for (const name of tools) {

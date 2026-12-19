@@ -282,9 +282,10 @@ body.studio-standalone {
 }
 body.studio-standalone header.site {
   position: static;
-  background: #e7eef3;
+  background: #0d1628;
   border-bottom: 0;
   box-shadow: none;
+  color: #f4f7fb;
 }
 /* El cromo estático se oculta solo cuando el módulo ya pintó #studio-root.
    Si el módulo no arranca, quedan el título y los controles, no una página en blanco. */
@@ -318,8 +319,8 @@ body.studio-standalone header.site .langpick {
   margin-left: auto;
 }
 body.studio-standalone .langpick summary {
-  background: #fff;
-  color: #102032;
+  background: #1b2433;
+  color: #f4f7fb;
   border-radius: 999px;
 }
 body.studio-standalone .langpick ul {
@@ -4750,4 +4751,45 @@ html[data-reduce-motion="1"] .canva-home * { animation: none !important; transit
 }
 /* orvupi.css pide scroll suave y llega después. En WebKit el clic no se asienta mientras la página se mueve. */
 html { scroll-behavior: auto !important; }
+
+/* Entorno de Studio alineado con el hero oscuro de la portada. El lienzo de edición sigue claro. */
+body.studio-standalone:has(.canva-home),
+body.studio-standalone:has(.cv-plantillas),
+body.studio-standalone:has(.cv-disenos) {
+  background: #121a28;
+  color: #f4f7fb;
+  color-scheme: dark;
+}
+.canva-home,
+body.studio-standalone:has(.cv-plantillas),
+body.studio-standalone:has(.cv-disenos) {
+  color: #f4f7fb;
+}
+.canva-home {
+  background-color: #121a28;
+  background-image: none;
+}
+.canva-hero h1,
+.canva-home h2,
+.canva-home .canva-head,
+.canva-inicio { color: #f4f7fb; }
+.canva-export-note,
+.canva-home .canva-bubble-label,
+.canva-home .canva-empty { color: #c5ced8; }
+.canva-home #buscar,
+.canva-search input {
+  background: #1b2433;
+  color: #f4f7fb;
+  border: 1px solid #2c3848;
+}
+.canva-home .canva-card,
+.canva-home .tpl-card,
+.cv-plantillas,
+.cv-disenos { color: #f4f7fb; }
+.canva-nav {
+  background: #0d1628;
+  border-top: 1px solid #2c3848;
+  color: #f4f7fb;
+}
+.canva-nav a, .canva-nav button { color: #f4f7fb; }
 
