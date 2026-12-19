@@ -230,8 +230,11 @@ body.verify-app .vf-pager { font-variant-numeric: tabular-nums; font-weight: 700
   body.verify-app .consulta-barra button,
   body.verify-app #vf-leer { flex: 1 1 40%; }
   body.verify-app .vf-side,
-  body.verify-app .vf-two { grid-template-columns: 1fr; }
-  body.verify-app .vf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.verify-app .vf-two,
+  body.verify-app .vf-grid { grid-template-columns: 1fr; }
+  body.verify-app .vf-table { width: 100%; min-width: 0; }
+  body.verify-app .vf-table th,
+  body.verify-app .vf-table td { padding: 6px 4px; }
 }
 
 @media (max-width: 767px) {
@@ -361,6 +364,20 @@ body.verify-app .vf-chart-card {
   border: 1px solid #2a3544;
   border-radius: 10px;
   box-shadow: none;
+}
+body.verify-app .resumen-informe,
+body.verify-app .bloque-resumen {
+  background: #141a22;
+  color: #e7edf4;
+}
+body.verify-app .resumen-informe h3,
+body.verify-app .bloque-resumen h4,
+body.verify-app .punto-titulo,
+body.verify-app .punto-frase,
+body.verify-app .punto-nota,
+body.verify-app .punto-detalle p,
+body.verify-app .punto-vacio {
+  color: #e7edf4;
 }
 body.verify-app .vf-card h2,
 body.verify-app .vf-chart-card h2,

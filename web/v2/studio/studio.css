@@ -146,6 +146,14 @@
   background-size: cover;
   background-position: center;
 }
+.stage-art > canvas.fondo-pintado {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
 .capa { position: absolute; box-sizing: border-box; touch-action: none; }
 .capa.seleccionada { outline: 1.5px solid #7d2ae8; outline-offset: 0; }
 .capa-texto { margin: 0; width: 100%; height: 100%; overflow: hidden; white-space: pre-wrap; }
@@ -282,9 +290,10 @@ body.studio-standalone {
 }
 body.studio-standalone header.site {
   position: static;
-  background: #e7eef3;
+  background: #0d1628;
   border-bottom: 0;
   box-shadow: none;
+  color: #f4f7fb;
 }
 /* El cromo estático se oculta solo cuando el módulo ya pintó #studio-root.
    Si el módulo no arranca, quedan el título y los controles, no una página en blanco. */
@@ -318,8 +327,8 @@ body.studio-standalone header.site .langpick {
   margin-left: auto;
 }
 body.studio-standalone .langpick summary {
-  background: #fff;
-  color: #102032;
+  background: #1b2433;
+  color: #f4f7fb;
   border-radius: 999px;
 }
 body.studio-standalone .langpick ul {
@@ -1168,7 +1177,7 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   min-height: 0;
   min-width: 0;
   letter-spacing: -0.03em;
-  color: #1a1a1e;
+  color: #f4f7fb;
   line-height: 1.1;
 }
 .canva-pill {
@@ -1257,6 +1266,7 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   font-size: 22px;
   font-weight: 650;
   letter-spacing: -0.03em;
+  color: #f4f7fb;
 }
 .canva-feed { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
 .canva-head {
@@ -1340,20 +1350,21 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   }
   #studio-root .canva-home button.canva-bubble-btn { width: 100%; min-width: 0; }
   .canva-home .canva-bubble { width: 52px; height: 52px; margin: 0 auto; }
-  .canva-home .canva-bubble-label { max-width: 100%; overflow-wrap: anywhere; }
+  .canva-home .canva-bubble-label { max-width: 100%; overflow-wrap: normal; word-break: normal; hyphens: none; }
 }
 .cv-start {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: auto auto;
-  grid-auto-columns: 86px;
+  grid-auto-columns: minmax(104px, max-content);
   column-gap: 4px;
   row-gap: 14px;
   overflow-x: auto;
   padding: 4px 18px 8px;
 }
 #studio-root button.canva-bubble-btn {
-  width: 86px;
+  width: auto;
+  min-width: 104px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1372,11 +1383,15 @@ body.studio-standalone:has(.canva-home) main.studio-app {
 .canva-bubble svg { width: 26px; height: 26px; }
 .canva-bubble-label {
   display: block;
-  max-width: 84px;
+  max-width: none;
   font-size: 11px;
   line-height: 1.2;
   text-align: center;
   color: #2a2a2e;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 .canva-thumb {
   display: block;
@@ -4750,4 +4765,57 @@ html[data-reduce-motion="1"] .canva-home * { animation: none !important; transit
 }
 /* orvupi.css pide scroll suave y llega después. En WebKit el clic no se asienta mientras la página se mueve. */
 html { scroll-behavior: auto !important; }
+
+/* Entorno de Studio alineado con el hero oscuro de la portada. El lienzo de edición sigue claro. */
+body.studio-standalone:has(.canva-home),
+body.studio-standalone:has(.cv-plantillas),
+body.studio-standalone:has(.cv-disenos) {
+  background: #121a28;
+  color: #f4f7fb;
+  color-scheme: dark;
+}
+.canva-home,
+body.studio-standalone:has(.cv-plantillas),
+body.studio-standalone:has(.cv-disenos) {
+  color: #f4f7fb;
+}
+.canva-home {
+  background-color: #121a28;
+  background-image: none;
+}
+.canva-hero h1,
+.canva-home h2,
+.canva-home .canva-head,
+.canva-inicio { color: #f4f7fb; }
+.canva-export-note,
+.canva-home .canva-bubble-label,
+.canva-home .canva-empty { color: #c5ced8; }
+.canva-home #buscar,
+.canva-search input {
+  background: #1b2433;
+  color: #f4f7fb;
+  border: 1px solid #2c3848;
+}
+.canva-home .canva-card,
+.canva-home .tpl-card,
+.cv-plantillas,
+.cv-disenos { color: #f4f7fb; }
+.canva-nav {
+  background: #0d1628;
+  border-top: 1px solid #2c3848;
+  color: #f4f7fb;
+}
+.canva-nav a, .canva-nav button { color: #f4f7fb; }
+.canva-home .canva-head h2,
+.canva-home h2,
+#studio-root .canva-home .canva-head h2 { color: #f4f7fb; }
+.canva-home .canva-card-name,
+.canva-home .canva-bubble-label { color: #f4f7fb; }
+#studio-root .canva-home button.canva-see,
+.canva-home .canva-see { color: #ff91b4; }
+#studio-root .canva-nav button.canva-tab,
+#studio-root .canva-home .canva-nav button.canva-tab,
+#studio-root .canva-home .canva-tab-menu > summary { color: #c5ced8; }
+#studio-root .canva-nav button.canva-tab[aria-current="page"],
+#studio-root .canva-home .canva-nav button.canva-tab[aria-current="page"] { color: #ff91b4; }
 

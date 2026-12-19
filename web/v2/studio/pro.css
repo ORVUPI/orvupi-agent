@@ -359,6 +359,8 @@
     display: flex;
     flex-direction: row;
     overflow: auto;
+    padding-right: 76px;
+    box-sizing: border-box;
   }
   #editor-app .m-chrome .m-bar,
   #editor-app .m-chrome .m-top { position: relative; z-index: 20; }
@@ -465,7 +467,7 @@
   align-items: stretch;
   gap: 2px;
   height: 68px;
-  padding: 0 8px;
+  padding: 0 76px 0 8px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;

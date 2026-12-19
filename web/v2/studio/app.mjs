@@ -76,7 +76,7 @@ import { queryFromHash, routeFromHash } from "./lib/route.mjs";
 import { pushNotice } from "./lib/mas-store.mjs";
 import { bindIaRuntime, handleIaClick, handleIaFile, handleIaInput, handleIaKeydown } from "./ia.mjs";
 import { applyMasChrome, handleMasClick, handleMasInput, renderMas } from "./mas.mjs";
-import { canvaNav, catalogBody, layerStyle, renderDesigns, renderEditor, renderHome, renderIa, renderLibrary, renderMarca, renderPlantillas, renderRecursos, sizeDialog, templatePreview } from "./views.mjs";
+import { canvaNav, catalogBody, layerStyle, renderDesigns, renderEditor, renderHome, renderLibrary, renderMarca, renderPlantillas, renderRecursos, sizeDialog, templatePreview } from "./views.mjs";
 
 const root = document.getElementById("studio-root");
 const lang = (document.documentElement.lang || "es").toLowerCase().startsWith("en") ? "en" : "es";
@@ -779,7 +779,7 @@ function statusFromError(error) {
 
 function viewName() {
   if (workIdFromHash(location.hash) && state.doc) return "editor";
-  const known = ["plantillas", "disenos", "editor", "recursos", "marca", "ia", "fotos", "elementos", "favoritos", "mas"];
+  const known = ["plantillas", "disenos", "editor", "recursos", "marca", "fotos", "elementos", "favoritos", "mas"];
   if (location.hash) {
     const segment = routeFromHash(location.hash);
     return known.includes(segment) ? segment : "inicio";
@@ -1013,9 +1013,17 @@ function userUrl(id, image) {
   canvas.height = image.height;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   context.putImageData(new ImageData(new Uint8ClampedArray(image.rgba), image.width, image.height), 0, 0);
-  const url = canvas.toDataURL("image/png");
+  const url = URL.createObjectURL(dataUrlToBlob(canvas.toDataURL("image/png")));
   urlCache.set(id, url);
   return url;
+}
+
+function dataUrlToBlob(dataUrl) {
+  const comma = dataUrl.indexOf(",");
+  const binary = atob(dataUrl.slice(comma + 1));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: "image/png" });
 }
 
 
@@ -1274,7 +1282,6 @@ function render() {
   const view = viewName();
   const ctx = makeCtx();
   if (view === "inicio") renderHome(ctx);
-  else if (view === "ia") renderIa(ctx);
   else if (view === "plantillas") renderPlantillas(ctx);
   else if (view === "fotos" || view === "elementos" || view === "favoritos") renderLibrary(ctx);
   else if (view === "disenos") {
@@ -1357,7 +1364,19 @@ async function paintBackdrop() {
   canvas.width = w;
   canvas.height = h;
   canvas.getContext("2d", { willReadFrequently: true }).putImageData(new ImageData(rgba, w, h), 0, 0);
-  if (root.querySelector(".stage-art") === art) art.style.backgroundImage = `url(${canvas.toDataURL("image/png")})`;
+  if (root.querySelector(".stage-art") !== art) return;
+  // Un data URL lo bloquea img-src 'self'. El fondo se pinta en un canvas del mismo origen.
+  let painted = art.querySelector(":scope > canvas.fondo-pintado");
+  if (!(painted instanceof HTMLCanvasElement)) {
+    painted = document.createElement("canvas");
+    painted.className = "fondo-pintado";
+    painted.setAttribute("aria-hidden", "true");
+    art.prepend(painted);
+  }
+  painted.width = w;
+  painted.height = h;
+  painted.getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 0);
+  art.style.backgroundImage = "";
 }
 
 function stageRoom() {
@@ -1440,17 +1459,76 @@ function placeSelectionPill() {
   const hostBox = host.getBoundingClientRect();
   const width = pill.offsetWidth || 280;
   const height = pill.offsetHeight || 40;
-  let left = box.left - hostBox.left;
-  // Encima del elemento, pero nunca tapando la barra contextual; si no cabe, debajo.
+  // Encima del elemento, pero nunca tapando la barra contextual ni el texto o la foto elegidos.
   const bar = root.querySelector(".barra-texto");
   const barBox = bar instanceof HTMLElement && bar.offsetParent ? bar.getBoundingClientRect() : null;
   const minTop = Math.max(8, barBox && barBox.bottom > hostBox.top ? barBox.bottom - hostBox.top + 8 : 8);
-  let top = box.top - hostBox.top - height - 10;
-  if (top < minTop) top = box.bottom - hostBox.top + 8;
-  if (top + height > hostBox.height - 8) top = Math.max(minTop, Math.min(top, hostBox.height - height - 8));
-  left = Math.max(8, Math.min(left, Math.max(8, hostBox.width - width - 8)));
-  pill.style.left = `${Math.round(left)}px`;
-  pill.style.top = `${Math.round(top)}px`;
+  const gap = 12;
+  const pad = 8;
+  const maxLeft = Math.max(pad, hostBox.width - width - pad);
+  const maxTop = Math.max(minTop, hostBox.height - height - pad);
+  const obstacles = [...root.querySelectorAll(".stage-art .capa")]
+    .filter((node) => node instanceof HTMLElement)
+    .map((node) => node.getBoundingClientRect());
+  const overlapArea = (left, top) => {
+    const pillLeft = hostBox.left + left;
+    const pillTop = hostBox.top + top;
+    const pillRight = pillLeft + width;
+    const pillBottom = pillTop + height;
+    let area = 0;
+    for (const other of obstacles) {
+      const w = Math.min(pillRight, other.right + pad) - Math.max(pillLeft, other.left - pad);
+      const h = Math.min(pillBottom, other.bottom + pad) - Math.max(pillTop, other.top - pad);
+      if (w > 0 && h > 0) area += w * h;
+    }
+    return area;
+  };
+  const clampLeft = (value) => Math.max(pad, Math.min(value, maxLeft));
+  const fits = (left, top) => left >= pad - 0.5 && top >= minTop - 0.5 && left + width <= hostBox.width - pad + 0.5 && top + height <= hostBox.height - pad + 0.5 && overlapArea(left, top) === 0;
+  const baseLeft = clampLeft(box.left - hostBox.left);
+  const candidates = [
+    [baseLeft, box.top - hostBox.top - height - gap],
+    [baseLeft, box.bottom - hostBox.top + gap],
+    [clampLeft(box.right - hostBox.left + gap), Math.max(minTop, box.top - hostBox.top)],
+    [clampLeft(box.left - hostBox.left - width - gap), Math.max(minTop, box.top - hostBox.top)],
+    [baseLeft, minTop],
+    [baseLeft, maxTop],
+    [pad, minTop],
+    [maxLeft, minTop],
+    [pad, maxTop],
+    [maxLeft, maxTop],
+  ];
+  let chosen = null;
+  for (const [left, top] of candidates) {
+    if (fits(left, top)) {
+      chosen = [left, top];
+      break;
+    }
+  }
+  if (!chosen) {
+    for (let top = minTop; top <= maxTop && !chosen; top += 8) {
+      for (const left of [baseLeft, pad, maxLeft]) {
+        if (fits(left, top)) {
+          chosen = [left, top];
+          break;
+        }
+      }
+    }
+  }
+  if (!chosen) {
+    let best = [baseLeft, Math.max(minTop, Math.min(box.bottom - hostBox.top + gap, maxTop))];
+    let bestArea = overlapArea(best[0], best[1]);
+    for (const [left, top] of candidates) {
+      const area = overlapArea(left, top);
+      if (area < bestArea) {
+        best = [left, top];
+        bestArea = area;
+      }
+    }
+    chosen = best;
+  }
+  pill.style.left = `${Math.round(chosen[0])}px`;
+  pill.style.top = `${Math.round(chosen[1])}px`;
 }
 
 /** Sale de la edición de texto sin re-render intermedio (el texto ya se guarda en cada input). */
@@ -3317,6 +3395,7 @@ function bindInputs() {
       if (art) {
         art.style.background = target.value;
         art.style.backgroundImage = "";
+        art.querySelector(":scope > canvas.fondo-pintado")?.remove();
       }
       scheduleSave();
     }

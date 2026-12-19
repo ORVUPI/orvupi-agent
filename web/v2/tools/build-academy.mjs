@@ -192,8 +192,8 @@ const I = {
 
 // ---------- plantilla común ----------
 const MENU = [["articulos", "Artículos", "articulos/"], ["rutas", "Rutas", "rutas/"], ["practicas", "Prácticas", "practicas/"], ["glosario", "Glosario", "glosario/"]];
-const TOOLS = [["/", "Inicio de ORVUPI"], ["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/arqiven/", "ARQIVEN"], ["/tablero/", "Tablero"]];
-function header(current) {
+const TOOLS = [["/", "Inicio de ORVUPI"], ["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/tablero/", "Tablero"]];
+function header(current, langpick = "") {
   const items = MENU.map(([id, t, h]) => `<li><a href="${BASE}${h}"${id === current ? ' aria-current="page"' : ""}>${t}</a></li>`).join("");
   return `<a class="ac-skip" href="#contenido">Saltar al contenido</a>
 <header class="site ac-nav">
@@ -205,7 +205,7 @@ function header(current) {
 <form id="ac-buscar" role="search" action="${BASE}articulos/" data-ac-goto><label class="ac-sr" for="ac-q">Buscar en Academy</label><input id="ac-q" name="q" type="search" placeholder="Buscar artículos y términos" autocomplete="off"><button type="submit" class="ac-btn pink">Buscar</button></form></div>
 <a class="ac-btn ghost" href="${BASE}mi-aprendizaje/"${current === "mi" ? ' aria-current="page"' : ""}>Mi aprendizaje</a>
 <a class="ac-btn pink" href="${BASE}rutas/${cur.ruta.slug}/">Empezar</a>
-<a class="ac-icon wide" href="/" aria-label="Volver a ORVUPI">${I.globe}</a>
+${langpick || `<a class="ac-icon wide" href="/" aria-label="Volver a ORVUPI">${I.globe}</a>`}
 <a class="ac-icon ac-burger" href="#ac-menu-movil" role="button" aria-expanded="false" aria-controls="ac-menu-movil" aria-label="Abrir el menú">${I.burger}</a>
 </div>
 </header>
@@ -226,17 +226,18 @@ function footer() {
 <h3>Idioma</h3><ul><li><a href="${BASE}" lang="es">Español</a></li></ul></div>
 <div class="ac-foot-cols">
 ${col("Academy", [[`${BASE}articulos/`, "Artículos"], [`${BASE}rutas/`, "Rutas"], [`${BASE}practicas/`, "Prácticas"], [`${BASE}glosario/`, "Glosario"], [`${BASE}mi-aprendizaje/`, "Mi aprendizaje"], [`${BASE}mi-aprendizaje/cuaderno/`, "Cuaderno"]])}
-${col("Herramientas ORVUPI", [["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/arqiven/", "ARQIVEN"], ["/tablero/", "Tablero"], [`${BASE}practicas/curva-en-vivo/`, "Curva en vivo"]])}
+${col("Herramientas ORVUPI", [["/sonar/", "Sonar"], ["/work/", "Work"], ["/studio/", "Studio"], ["/tablero/", "Tablero"], [`${BASE}practicas/curva-en-vivo/`, "Curva en vivo"]])}
 ${col("Acerca de ORVUPI", [["/vision/", "Visión"], ["/novedades/", "Novedades"], ["/methodology/", "Metodología"], ["/marca/", "Marca"], ["/community/", "Comunidad"], ["/contribuir/", "Contribuir"]])}
 ${col("Legal y seguridad", [["/legal/", "Legal"], ["/security/", "Seguridad"], ["/risks/", "Riesgos"], ["/token/", "Token"]])}
 </div></div>
 <p class="legal">ORVUPI Academy · contenido educativo propio, gratuito y sin publicidad. Actualizado el ${fecha(ACT)}. <a href="/risks/">Riesgos</a> · <a href="/legal/">Aviso legal</a></p>
 </div></footer>`;
 }
-function page({ path, title, desc, current, body, promo = false, tool = null, csp = CSP_BASE, scripts = "" }) {
+function page({ path, title, desc, current, body, promo = false, tool = null, csp = CSP_BASE, scripts = "", langSwitch = false }) {
   const canonical = SITE + path;
+  const langpick = langSwitch ? `<nav class="langpick" aria-label="Language · Idioma · 言語 · 언어"><details><summary><span class="langpick-icon" aria-hidden="true">🌐</span> <span lang="es">Español</span></summary><ul><li><a href="${path}" hreflang="es" lang="es" data-lang-link="es" aria-current="true">Español</a></li><li><a href="${path}" hreflang="en" lang="en" data-lang-link="en">English</a></li></ul></details></nav>` : "";
   return `<!DOCTYPE html>
-<html lang="es" data-lang="es" data-locale="es" data-fixed-lang>
+<html lang="es" data-lang="es" data-locale="es"${langSwitch ? "" : " data-fixed-lang"}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -256,10 +257,10 @@ function page({ path, title, desc, current, body, promo = false, tool = null, cs
 <link rel="apple-touch-icon" href="/academy/icon-192.png">
 ${tool ? `<link rel="stylesheet" href="/assets/site.css">\n<link rel="stylesheet" href="/assets/orvupi.css">\n` : ""}<link rel="stylesheet" href="/assets/academy/academy.css">
 <script src="/assets/shell.js"></script>
-<script src="/assets/academy/academy.js" defer></script>${scripts}
+<script src="/assets/academy/academy.js" defer></script>${langSwitch ? `\n<link rel="stylesheet" href="/assets/i18n.css">\n<script src="/assets/i18n.js" defer></script>` : ""}${scripts}
 </head>
 <body class="ac${tool ? " ac-has-tool" : ""}">
-${header(current)}
+${header(current, langpick)}
 ${promo ? PROMO : ""}
 ${body}
 ${footer()}
@@ -473,8 +474,8 @@ ${ts.length ? `<section class="ac-sec" aria-labelledby="h-rt"><div class="ac-lis
   const body = `<main id="contenido"><section class="ac-gh"><div class="ac-c-n"><div class="ac-gh-g"><div><h1>Glosario cripto</h1><p>${glos.terminos.length} términos, con un ejemplo y lo que no indican.</p></div>${picture(231, "q", "", false)}</div></div></section>
 <div class="ac-letters"><div class="ac-c-n"><div class="in"><div><label class="ac-sr" for="gl-q">Buscar términos</label><input id="gl-q" type="search" placeholder="Buscar términos…" data-ac-gfilter></div><nav aria-label="Letras">${ALPHA.map((l) => groups.has(l) ? `<a href="#letra-${l === "#" ? "otros" : l}">${l}</a>` : `<span aria-hidden="true">${l}</span>`).join("")}</nav></div></div></div>
 <div class="ac-c-n ac-terms" data-ac-glist data-legacy="${esc(JSON.stringify({ "guia-identificar": artUrl(UNIT.get("OA-021")), "guia-permisos": artUrl(UNIT.get("OA-022")), "guia-liquidez": artUrl(UNIT.get("OA-018")) }))}">${[...groups].map(([l, ts]) => `<div class="ac-tl" id="letra-${l === "#" ? "otros" : l}"><div class="l" aria-hidden="true">${l}</div><div>${ts.map((t) => `<section id="${t.id}" data-term="${esc(t.termino + " " + t.definicion)}"><h2><a href="${termUrl(t.id)}">${esc(t.termino)}</a></h2><p>${esc(t.definicion)}</p></section>`).join("")}</div></div>`).join("")}
-<p class="ac-empty" hidden data-ac-none>Ningún término coincide.</p></div></main>`;
-  add("glosario/index.html", { path: `${BASE}glosario/`, title: "Glosario · ORVUPI Academy", desc: `Glosario cripto de ORVUPI Academy: ${glos.terminos.length} términos explicados.`, current: "glosario", body });
+<p class="ac-empty" hidden data-ac-none>Ningún término coincide.</p><p><a href="/verify/">Pruébalo en Verify</a></p></div></main>`;
+  add("glosario/index.html", { path: `${BASE}glosario/`, title: "Glosario · ORVUPI Academy", desc: `Glosario cripto de ORVUPI Academy: ${glos.terminos.length} términos explicados.`, current: "glosario", body, scripts: `\n<script src="/assets/draft-address.js" defer></script>` });
   for (const t of glos.terminos) {
     const usedIn = units.filter((u) => u.terminos.includes(t.id) || u.body.includes(`[[${t.id}|`));
     const same = glos.terminos.filter((x) => x.tema === t.tema && x.id !== t.id).slice(0, 3);
@@ -533,7 +534,7 @@ ${cur.herramientas.map((h) => tcard(h.id === "cuaderno" ? `${BASE}mi-aprendizaje
 </div></div></main>`;
   add("mi-aprendizaje/index.html", { path: `${BASE}mi-aprendizaje/`, title: "Mi aprendizaje · ORVUPI Academy", desc: "Tu progreso en ORVUPI Academy, guardado en este navegador.", current: "mi", body });
   const cuad = fixLinks(legacyMain("cuaderno/index.html"));
-  add("mi-aprendizaje/cuaderno/index.html", { path: `${BASE}mi-aprendizaje/cuaderno/`, title: "Cuaderno · ORVUPI Academy", desc: "Cuaderno de fichas de ORVUPI Academy: guarda lecturas y notas en este navegador.", current: "mi", tool: "cuaderno", csp: CSP_CUADERNO, scripts: `\n<script type="module" src="/assets/redes.mjs"></script>\n<script type="module" src="/assets/cuaderno.js"></script>`,
+  add("mi-aprendizaje/cuaderno/index.html", { path: `${BASE}mi-aprendizaje/cuaderno/`, title: "Cuaderno · ORVUPI Academy", desc: "Cuaderno de fichas de ORVUPI Academy: guarda lecturas y notas en este navegador.", current: "mi", tool: "cuaderno", csp: CSP_CUADERNO, langSwitch: true, scripts: `\n<script type="module" src="/assets/redes.mjs"></script>\n<script type="module" src="/assets/cuaderno.js"></script>`,
     body: `<main id="contenido" class="ac-tool"><div class="ac-c-n">${crumbs([[BASE, "Inicio"], [`${BASE}mi-aprendizaje/`, "Mi aprendizaje"], ["", "Cuaderno"]])}</div><div class="wrap ac-lab">${cuad}</div></main>` });
 }
 

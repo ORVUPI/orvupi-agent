@@ -4,7 +4,6 @@ import { DOC_DOWNLOADS } from "../docs/downloads";
 import type { ExportKind } from "../docs/DocsEditor";
 import { PdfScreen } from "../pdf/PdfScreen";
 import { ProgressBar } from "../ui/kit";
-import { AiStudio } from "../ai/AiStudio";
 import { CommandPalette, type Command } from "../ui/CommandPalette";
 import { ShellFrame, Sidebar, Topbar, type NavItem } from "../ui/chrome";
 import { Icon } from "../ui/icons";
@@ -39,7 +38,6 @@ export function App() {
     { id: "notes", label: workspace.t("navNotes"), icon: "notes", tool: "notes" },
     { id: "pdf", label: workspace.t("navPdf"), icon: "pdf", tool: "pdf" },
     { id: "templates", label: workspace.t("navTemplates"), icon: "templates", tool: "docs" },
-    { id: "ai", label: workspace.t("navAi"), icon: "ai", tool: "ai" },
     { id: "settings", label: workspace.t("navSettings"), icon: "settings", tool: "files" },
   ];
 
@@ -113,7 +111,6 @@ export function App() {
       { id: "files", label: workspace.t("commandFiles"), run: () => void workspace.navigate("files") },
       { id: "settings", label: workspace.t("commandSettings"), run: () => void workspace.navigate("settings") },
       { id: "backup", label: workspace.t("commandBackup"), run: () => void workspace.exportBackup() },
-      { id: "ai", label: workspace.t("commandAi"), run: () => workspace.setAiOpen(true) },
     ],
     [workspace],
   );
@@ -130,7 +127,6 @@ export function App() {
   else if (workspace.view === "drawings") content = <DrawingsScreen />;
   else if (workspace.view === "notes") content = <NotesScreen />;
   else if (workspace.view === "pdf") content = <PdfScreen />;
-  else if (workspace.view === "ai") content = <div className="ow-page ow-ai-page"><h1>{workspace.t("aiTitle")}</h1><p>{workspace.t("aiOnePanel")}</p><p><a href="/arqiven/">{workspace.t("aiDeep")}</a></p></div>;
 
   if (workspace.bootError) {
     content = (
@@ -171,7 +167,6 @@ export function App() {
             else if (id === "recent") void workspace.showBrowse("recent");
             else if (id === "starred") void workspace.showBrowse("starred");
             else if (id === "trash") void workspace.showBrowse("trash");
-            else if (id === "ai") workspace.setAiOpen(true);
             else void workspace.navigate(id as ViewId);
           }}
           onClose={() => workspace.setNavOpen(false)}
@@ -249,9 +244,6 @@ export function App() {
               if (isLocale(value)) void workspace.setLocale(value);
             },
           }}
-          aiLabel={workspace.t("openAi")}
-          aiPressed={workspace.aiOpen}
-          onAi={() => workspace.setAiOpen(!workspace.aiOpen)}
           closeDocLabel={workspace.t("closeDoc")}
           onCloseDoc={workspace.session ? () => void workspace.session?.close() : null}
           starred={workspace.files.find((file) => file.id === (workspace.openDocId ?? workspace.openSheetId ?? workspace.openSlideId ?? workspace.openFormId ?? workspace.openDrawingId ?? workspace.openNoteId))?.favorite ?? false}
@@ -294,17 +286,7 @@ export function App() {
           ) : null}
         />
       )}
-      aside={
-        workspace.aiOpen || workspace.view === "ai" ? (
-          <aside className="ow-ai" data-tool="ai" aria-label={workspace.t("aiTitle")}>
-            <header>
-              <h2>{workspace.t("aiTitle")}</h2>
-              <button type="button" className="ow-button ow-button-ghost" onClick={() => workspace.setAiOpen(false)}>{workspace.t("closeAi")}</button>
-            </header>
-            <AiStudio locale={workspace.locale} storage={workspace.storage} files={workspace.files} compact />
-          </aside>
-        ) : null
-      }
+      aside={null}
     >
       {content}
       <nav className="ow-tabbar" aria-label={workspace.t("navLabel")}>

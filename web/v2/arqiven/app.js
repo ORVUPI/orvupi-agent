@@ -1079,7 +1079,7 @@ async function streamInto(item, request) {
         item.modelVersion = "";
       }
     } else {
-      item.content = `${ui.error} ${message}`.trim();
+      item.content = ui.error;
       item.failed = true;
       item.mode = "rules";
       item.provider = "none";
@@ -1103,7 +1103,7 @@ function failQueue(message) {
       item.modelId = "none";
       item.modelVersion = "";
     } else {
-      item.content = `${ui.error} ${message || ""}`.trim();
+      item.content = ui.error;
       item.mode = "rules";
       item.provider = "none";
       item.modelId = "none";

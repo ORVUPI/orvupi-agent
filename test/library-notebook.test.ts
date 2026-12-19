@@ -1291,6 +1291,9 @@ describe("lector y cuaderno", () => {
     assert.match(verify, /draft-address\.js/);
     const learn = readFileSync(path.join(root, "web/v2/aprender/index.html"), "utf8");
     assert.match(learn, /draft-address\.js/);
+    const glossary = readFileSync(path.join(root, "web/v2/academy/glosario/index.html"), "utf8");
+    assert.match(glossary, /draft-address\.js/);
+    assert.match(glossary, /href="\/verify\/"/);
     // La ayuda de Verify enlaza al glosario de ORVUPI Academy; /aprender/ redirige allí.
     assert.match(verify, /href="\/academy\/glosario\/#direccion"/);
     const mission = readFileSync(path.join(root, "lab/client/ui.js"), "utf8");

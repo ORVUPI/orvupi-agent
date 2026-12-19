@@ -8,7 +8,6 @@ import { desktopRail, designsSub, marcaSub, printSub } from "./desktop.mjs";
 import { pathFromHash } from "./lib/route.mjs";
 import { proIn as thumbsIn } from "./lib/pro-templates.mjs";
 import { proArt } from "./views.mjs";
-import { sendIaPrompt } from "./ia.mjs";
 import {
   HUB_ROWS,
   ORVUPI_APPS,
@@ -421,8 +420,8 @@ function renderHelp(ctx) {
   return el("div", { class: "mas-page" }, [
     subhead(ctx, tr(lang, "Te ayudamos", "We can help"), "mas"),
     el("h2", { class: "mas-display", text: tr(lang, "¿En qué te puedo ayudar?", "What can I help you with?") }),
-    lead(tr(lang, "El catálogo responde con las plantillas de Studio en este navegador.", "The catalog answers from Studio templates in this browser.")),
-    el("div", { class: "mas-actions" }, prompts.map((text) => button(text, { class: "mas-chip canva-plain", "data-mas-help": text }))),
+    lead(tr(lang, "Elige una pregunta o abre el catálogo de plantillas.", "Pick a question or open the template catalog.")),
+    el("div", { class: "mas-actions" }, prompts.map((text) => button(text, { class: "mas-chip canva-plain", "data-go": "plantillas" }))),
     el("a", { class: "mas-cta", href: "mailto:orvupi.hq@gmail.com", text: "orvupi.hq@gmail.com" }),
     cta(tr(lang, "Abrir catálogo", "Open catalog"), null, "plantillas"),
   ]);
@@ -655,17 +654,12 @@ function renderDream(ctx) {
   const lang = ctx.lang;
   return el("div", { class: "mas-page" }, [
     subhead(ctx, "Dream Lab", "mas"),
-    lead(tr(lang, "El laboratorio creativo de ORVUPI: lecciones, IA y pruebas en este sitio.", "ORVUPI’s creative lab: lessons, AI, and drills on this site.")),
+    lead(tr(lang, "El laboratorio creativo de ORVUPI: lecciones y pruebas en este sitio.", "ORVUPI’s creative lab: lessons and drills on this site.")),
     el("div", { class: "mas-features" }, [
       el("a", { class: "mas-feature is-lab", href: localHref("/academy/practicas/laboratorio/") }, [
         el("strong", { text: "Lab" }),
         el("span", { text: tr(lang, "Abrir lecciones", "Open lessons") }),
       ]),
-      (() => {
-        const node = button("", { class: "mas-feature is-ia canva-plain", "data-go": "ia" });
-        node.append(el("strong", { text: tr(lang, "Ayuda", "Help") }), el("span", { text: tr(lang, "Diseñar con el chat", "Design with the chat") }));
-        return node;
-      })(),
     ]),
     cta(tr(lang, "Catálogo", "Catalog"), null, "plantillas"),
     el("a", { class: "mas-cta mas-cta-secondary", href: localHref("/academy/"), text: tr(lang, "Abrir Academy", "Open Academy") }),
@@ -741,7 +735,6 @@ const PREF_ROWS = [
   ["avisos", "Notificaciones", "Notifications", "bell"],
   ["privacidad", "Privacidad en este navegador", "Privacy on this browser", "lock"],
   ["datos", "Datos y almacenamiento", "Data and storage", "db"],
-  ["ia", "Ayuda", "Help", "spark"],
   ["work", "Work en este navegador", "Work in this browser", "doc"],
 ];
 
@@ -805,14 +798,6 @@ function renderCuenta(ctx, path) {
     ]);
   }
   if (part === "datos") return renderDatos(ctx, data);
-  if (part === "ia") {
-    return el("div", { class: "mas-page" }, [
-      subhead(ctx, tr(lang, "Personalización de la IA", "AI personalization"), back),
-      toggle(lang, "Guardar el historial del catálogo", "Keep catalog history", "ai.history", data.ai.history),
-      note(tr(lang, "Si lo apagas, se borran los chats del catálogo en este navegador. Las plantillas siguen en el catálogo.", "Turning this off clears catalog chats in this browser. Templates stay in the catalog.")),
-      button(tr(lang, "Borrar chats del catálogo", "Clear catalog chats"), { class: "mas-danger canva-plain", "data-mas-clear": "chats" }),
-    ]);
-  }
   if (part === "work" || part === "vinculos") {
     return el("div", { class: "mas-page" }, [
       subhead(ctx, tr(lang, "Work en este navegador", "Work in this browser"), back),
@@ -1249,10 +1234,6 @@ export function handleMasClick(buttonNode, ctx) {
     ui.picked = [];
     ui.noticeSelect = false;
     refresh();
-    return true;
-  }
-  if ("masHelp" in buttonNode.dataset) {
-    sendIaPrompt(buttonNode.dataset.masHelp);
     return true;
   }
   return false;

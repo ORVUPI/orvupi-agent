@@ -67,7 +67,7 @@ test("móvil: el chevron abre la biblioteca y cada vista monta", async ({ page }
   await expect(page.locator("h2", { hasText: "Explorar fotos" })).toBeVisible();
   const photoCount = Number(await page.locator("[data-library-count]").getAttribute("data-library-count"));
   expect(photoCount).toBeGreaterThanOrEqual(180);
-  await expect(page.locator("[data-generate='fotos']")).toBeVisible();
+  await expect(page.locator("[data-generate='fotos']")).toHaveCount(0);
   await expect(page.locator("[data-library='fotos'] [data-asset]")).toHaveCount(photoCount);
   await expect(page.locator(".lib-feed")).not.toContainText(/Canva|Imagen generada con IA|pulpo/i);
 
@@ -97,7 +97,7 @@ test("móvil: el chevron abre la biblioteca y cada vista monta", async ({ page }
   await expect(page.locator("h2", { hasText: "Descubre los elementos gráficos" })).toBeVisible();
   const elementCount = Number(await page.locator("[data-library-count]").getAttribute("data-library-count"));
   expect(elementCount).toBeGreaterThanOrEqual(100);
-  await expect(page.locator("[data-generate='elementos']")).toBeVisible();
+  await expect(page.locator("[data-generate='elementos']")).toHaveCount(0);
   await expect(page.locator(".lib-box").first()).toBeVisible();
   const boxBg = await page.locator(".lib-box").first().evaluate((node) => getComputedStyle(node).backgroundColor);
   expect(boxBg).toBe("rgb(243, 244, 246)");

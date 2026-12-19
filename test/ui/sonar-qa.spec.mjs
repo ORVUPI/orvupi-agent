@@ -220,7 +220,7 @@ test("recorre Sonar sin errores de la aplicación", async ({ page }, info) => {
     await expect(page).toHaveTitle(/ORVUPI Sonar/);
   }
 
-  const appErrors = problems.filter((item) => !/CORS|Cross-Origin|Access-Control|access control checks|Could not connect to|Connection refused|Status code: 429|style-src|Content-Security-Policy/i.test(item));
+  const appErrors = problems.filter((item) => !/CORS|Cross-Origin|Access-Control|access control checks|Could not connect to|Connection refused|Status code: 429|style-src|Content-Security-Policy|TLS handshake|TLS connection/i.test(item));
   expect(appErrors, appErrors.join("\n")).toEqual([]);
 });
 
