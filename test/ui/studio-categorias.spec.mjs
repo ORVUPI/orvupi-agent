@@ -26,7 +26,8 @@ test("pizarra: once pestañas, lienzo de puntos y barra inferior", async ({ page
   await page.setViewportSize({ width: 1366, height: 900 });
   await openTemplate(page, "pizarra-ideas");
   await expect(page.locator("#editor-app")).toHaveAttribute("data-shell", "whiteboard");
-  await expect(page.locator(".riel [data-rail]")).toHaveCount(9);
+  await expect(page.locator(".riel [data-rail]")).toHaveCount(8);
+  await expect(page.locator("[data-rail='ia']")).toHaveCount(0);
   await expect(page.locator("[data-rail='fondo']")).toHaveCount(0);
   await expect(page.locator("#anadir-pagina")).toHaveCount(0);
   await expect(page.locator("#lienzo-pizarra")).toBeVisible();
@@ -47,7 +48,8 @@ test("sitio: doce pestañas, vista previa, exportar y sección", async ({ page }
   await page.setViewportSize({ width: 1366, height: 900 });
   await openTemplate(page, "sitio-comunidad");
   await expect(page.locator("#editor-app")).toHaveAttribute("data-shell", "web");
-  await expect(page.locator(".riel [data-rail]")).toHaveCount(9);
+  await expect(page.locator(".riel [data-rail]")).toHaveCount(8);
+  await expect(page.locator("[data-rail='ia']")).toHaveCount(0);
   await page.locator(".riel [data-rail='apps']").click();
   await expect(page.locator("[data-rail='fondo']")).toHaveCount(1);
   await page.locator("#abrir-archivo").click();

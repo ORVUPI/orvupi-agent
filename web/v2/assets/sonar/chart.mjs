@@ -1,7 +1,7 @@
-import { localeTag, priceNumber, when } from "./format.mjs?v=5508938267";
-import { t } from "./i18n.mjs?v=5508938267";
-import { PRICE_COMPARE, PRICE_DOWN, PRICE_INDICATOR, PRICE_UP, priceColor, seriesUp } from "./price-color.mjs?v=5508938267";
-import { el } from "./ui.mjs?v=5508938267";
+import { localeTag, priceNumber, when } from "./format.mjs?v=7233a2bc18";
+import { t } from "./i18n.mjs?v=7233a2bc18";
+import { PRICE_COMPARE, PRICE_DOWN, PRICE_INDICATOR, PRICE_UP, priceColor, seriesUp } from "./price-color.mjs?v=7233a2bc18";
+import { el } from "./ui.mjs?v=7233a2bc18";
 
 const SVG = "http://www.w3.org/2000/svg";
 let areaSeq = 0;

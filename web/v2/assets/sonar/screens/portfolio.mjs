@@ -1,10 +1,10 @@
-import { api, qs } from "../api.mjs?v=5508938267";
-import { chartHost, drawChart } from "../chart.mjs?v=5508938267";
-import { compact, day, money, plain, show } from "../format.mjs?v=5508938267";
-import { t } from "../i18n.mjs?v=5508938267";
-import { snapshot, uid, update } from "../store.mjs?v=5508938267";
-import { el, emptyBlock, errorBlock, pagedBlock, skeleton } from "../ui.mjs?v=5508938267";
-import { marketTabs } from "../rows.mjs?v=5508938267";
+import { api, qs } from "../api.mjs?v=7233a2bc18";
+import { chartHost, drawChart } from "../chart.mjs?v=7233a2bc18";
+import { compact, day, money, plain, show } from "../format.mjs?v=7233a2bc18";
+import { t } from "../i18n.mjs?v=7233a2bc18";
+import { snapshot, uid, update } from "../store.mjs?v=7233a2bc18";
+import { el, emptyBlock, errorBlock, pagedBlock, skeleton } from "../ui.mjs?v=7233a2bc18";
+import { marketTabs } from "../rows.mjs?v=7233a2bc18";
 
 export function positionOf(txs, price) {
   const ordered = txs.slice().sort((a, b) => String(a.at).localeCompare(String(b.at)));
@@ -378,7 +378,7 @@ async function ingest(event, host, ctx) {
   const file = event.target.files?.[0];
   if (!file) return;
   try {
-    const { importJson } = await import("../store.mjs?v=5508938267");
+    const { importJson } = await import("../store.mjs?v=7233a2bc18");
     await importJson(await file.text());
     paint(host, ctx);
   } catch {

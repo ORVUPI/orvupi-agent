@@ -79,22 +79,22 @@ La categoría de mercado sigue existiendo. En español el filtro dice «Intelige
 
 | N | Dónde | Qué se comprobó | Estado |
 | --- | --- | --- | --- |
-| 51 | Studio editor | La pastilla de la imagen seleccionada queda debajo de «Mesa en papel», sin tapar el título | Aplicada |
+| 51 | Studio editor | La pastilla queda fuera del título seleccionado en escritorio. En tableta y móvil el editor estrecho no muestra esa pastilla y el texto se lee entero | Aplicada |
 | 52 | Studio inicio | A 1280 px, «Presentación» e «Impresión» caben en una línea | Aplicada |
 | 53 | Work hoja | En 390 px el campo muestra «Nueva hoja» entero | Aplicada |
 | 54 | Verify tableta | A 768 px la columna USD de pools se ve, con importes reales | Aplicada |
 | 55 | Sonar | En tableta y móvil la tabla de ranking tiene barra fucsia y marca de desplazamiento | Aplicada |
 | 56 | Work hoja | En 1440, 768 y 390: A1=10, A2=15, `=SUMA(A1:A2)` da 25, Moneda muestra `25,00 €` y el filtro `25` oculta la fila que no coincide | Aplicada |
-| 57 | Work | Presentación, formulario, dibujo, nota y PDF abren en escritorio y tableta | Aplicada |
-| 58 | Studio | Duplicar añade una capa, deshacer la quita y no hay error de consola | Aplicada |
-| 59 | Academy | La práctica «Compara fichas fechadas» y el laboratorio abren | Aplicada |
+| 57 | Work | En 1440, 768 y 390 abren presentación, formulario, dibujo y nota. Un PDF de prueba muestra «ORVUPI PDF» | Aplicada |
+| 58 | Studio | En 1440, 768 y 390: cambia fuente, tamaño y color, duplicar añade una capa, deshacer la quita y la descarga PNG sale sin error de consola | Aplicada |
+| 59 | Academy | La práctica «Compara fichas fechadas» y el laboratorio abren en 1440, 768 y 390, sin desborde | Aplicada |
 | 60 | ARQIVEN | Al cortar la red, el chat responde «El modelo de terceros no se ha preparado.» y se leen «Hola», Copiar y Editar | Aplicada |
-| 61 | Sonar | La ficha de Bitcoin, Favoritos, Cartera y Calendario abren en tableta | Aplicada |
-| 62 | Verify | Una dirección no válida muestra el aviso; USDC abre la lectura | Aplicada |
-| 63 | Comunidad, memes, tablero, token | A 390 px no hay desborde horizontal de página | Aplicada |
-| 64 | Idiomas | Studio, Sonar y Academy en EN, PT, JA y KO no muestran IA ni ARQIVEN dentro de la herramienta | Aplicada |
+| 61 | Sonar | En 1440, 768 y 390 abren la ficha de Bitcoin con precio real, Favoritos, Cartera y Calendario. Favoritos vacío dice «Esta lista está vacía.» | Aplicada |
+| 62 | Verify | En 1440, 768 y 390 una dirección no válida muestra «Esta dirección no es válida»; USDC abre la lectura con el resumen legible | Aplicada |
+| 63 | Comunidad, memes, tablero, token | En 1440, 768 y 390 no hay desborde horizontal de página | Aplicada |
+| 64 | Idiomas | Studio, Work y Sonar en EN, PT, JA y KO no muestran ARQIVEN dentro de la herramienta. Academy sigue en español y tampoco muestra ARQIVEN | Aplicada |
 
-Queda por repetir en tableta y móvil la exportación de Studio y el cambio de fuente, tamaño y color dentro de la plantilla. En Favoritos de Sonar, esta pasada vio el aviso de datos no cargados después de abrir la lista.
+El fondo de catálogo de Studio se pinta en un canvas, porque la política de imágenes bloqueaba el data URL y el dibujo no llegaba a verse. La lectura de Verify y los enlaces de la ficha de Sonar pasan a fondo oscuro y texto claro.
 
 ## Otras mejoras ya aplicadas en esta rama
 

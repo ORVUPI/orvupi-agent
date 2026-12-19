@@ -690,6 +690,13 @@ body.sonar-market :where(th, td, a, h1, h2, h3, h4, p, li, label, code, small, s
   color: #f4f7fb;
 }
 body.sonar-market .sn-name small, body.sonar-market .sn-mid small, body.sonar-market .sn-card small { color: #c5ced8; }
+body.sonar-market .sn-links a,
+body.sonar-market .sn-contracts a,
+body.sonar-market .sn-contracts code {
+  background: #1b2433;
+  color: #f4f7fb;
+  border-color: #2c3848;
+}
 body.sonar-market .sn-tab[aria-selected="true"],
 body.sonar-market .sn-pill.on,
 body.sonar-market .sn-btn.on,

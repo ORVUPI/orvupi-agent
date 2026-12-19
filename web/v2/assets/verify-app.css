@@ -365,6 +365,20 @@ body.verify-app .vf-chart-card {
   border-radius: 10px;
   box-shadow: none;
 }
+body.verify-app .resumen-informe,
+body.verify-app .bloque-resumen {
+  background: #141a22;
+  color: #e7edf4;
+}
+body.verify-app .resumen-informe h3,
+body.verify-app .bloque-resumen h4,
+body.verify-app .punto-titulo,
+body.verify-app .punto-frase,
+body.verify-app .punto-nota,
+body.verify-app .punto-detalle p,
+body.verify-app .punto-vacio {
+  color: #e7edf4;
+}
 body.verify-app .vf-card h2,
 body.verify-app .vf-chart-card h2,
 body.verify-app .vf-card h3 { color: #e7edf4; font-family: Inter, system-ui, sans-serif; font-weight: 650; letter-spacing: 0; font-size: 0.92rem; }

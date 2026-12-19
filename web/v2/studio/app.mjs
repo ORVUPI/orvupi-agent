@@ -1013,9 +1013,17 @@ function userUrl(id, image) {
   canvas.height = image.height;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   context.putImageData(new ImageData(new Uint8ClampedArray(image.rgba), image.width, image.height), 0, 0);
-  const url = canvas.toDataURL("image/png");
+  const url = URL.createObjectURL(dataUrlToBlob(canvas.toDataURL("image/png")));
   urlCache.set(id, url);
   return url;
+}
+
+function dataUrlToBlob(dataUrl) {
+  const comma = dataUrl.indexOf(",");
+  const binary = atob(dataUrl.slice(comma + 1));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: "image/png" });
 }
 
 
@@ -1356,7 +1364,19 @@ async function paintBackdrop() {
   canvas.width = w;
   canvas.height = h;
   canvas.getContext("2d", { willReadFrequently: true }).putImageData(new ImageData(rgba, w, h), 0, 0);
-  if (root.querySelector(".stage-art") === art) art.style.backgroundImage = `url(${canvas.toDataURL("image/png")})`;
+  if (root.querySelector(".stage-art") !== art) return;
+  // Un data URL lo bloquea img-src 'self'. El fondo se pinta en un canvas del mismo origen.
+  let painted = art.querySelector(":scope > canvas.fondo-pintado");
+  if (!(painted instanceof HTMLCanvasElement)) {
+    painted = document.createElement("canvas");
+    painted.className = "fondo-pintado";
+    painted.setAttribute("aria-hidden", "true");
+    art.prepend(painted);
+  }
+  painted.width = w;
+  painted.height = h;
+  painted.getContext("2d", { willReadFrequently: true }).drawImage(canvas, 0, 0);
+  art.style.backgroundImage = "";
 }
 
 function stageRoom() {
@@ -1439,40 +1459,76 @@ function placeSelectionPill() {
   const hostBox = host.getBoundingClientRect();
   const width = pill.offsetWidth || 280;
   const height = pill.offsetHeight || 40;
-  let left = box.left - hostBox.left;
-  // Encima del elemento, pero nunca tapando la barra contextual; si no cabe, debajo.
+  // Encima del elemento, pero nunca tapando la barra contextual ni el texto o la foto elegidos.
   const bar = root.querySelector(".barra-texto");
   const barBox = bar instanceof HTMLElement && bar.offsetParent ? bar.getBoundingClientRect() : null;
   const minTop = Math.max(8, barBox && barBox.bottom > hostBox.top ? barBox.bottom - hostBox.top + 8 : 8);
   const gap = 12;
-  let top = box.top - hostBox.top - height - gap;
-  if (top < minTop) top = box.bottom - hostBox.top + gap;
-  const hitsOther = (candidateTop) => {
-    const pillTop = hostBox.top + candidateTop;
-    const pillBottom = pillTop + height;
+  const pad = 8;
+  const maxLeft = Math.max(pad, hostBox.width - width - pad);
+  const maxTop = Math.max(minTop, hostBox.height - height - pad);
+  const obstacles = [...root.querySelectorAll(".stage-art .capa")]
+    .filter((node) => node instanceof HTMLElement)
+    .map((node) => node.getBoundingClientRect());
+  const overlapArea = (left, top) => {
     const pillLeft = hostBox.left + left;
+    const pillTop = hostBox.top + top;
     const pillRight = pillLeft + width;
-    for (const node of root.querySelectorAll(".stage-art .capa")) {
-      if (!(node instanceof HTMLElement) || node === capa) continue;
-      const other = node.getBoundingClientRect();
-      const near = pillLeft < other.right + 8 && pillRight > other.left - 8 && pillTop < other.bottom + 10 && pillBottom > other.top - 10;
-      if (near) return other;
+    const pillBottom = pillTop + height;
+    let area = 0;
+    for (const other of obstacles) {
+      const w = Math.min(pillRight, other.right + pad) - Math.max(pillLeft, other.left - pad);
+      const h = Math.min(pillBottom, other.bottom + pad) - Math.max(pillTop, other.top - pad);
+      if (w > 0 && h > 0) area += w * h;
     }
-    return null;
+    return area;
   };
-  for (let step = 0; step < 8; step += 1) {
-    const hit = hitsOther(top);
-    if (!hit) break;
-    const below = hit.bottom - hostBox.top + gap;
-    const above = hit.top - hostBox.top - height - gap;
-    if (below + height <= hostBox.height - 8) top = below;
-    else if (above >= minTop) top = above;
-    else break;
+  const clampLeft = (value) => Math.max(pad, Math.min(value, maxLeft));
+  const fits = (left, top) => left >= pad - 0.5 && top >= minTop - 0.5 && left + width <= hostBox.width - pad + 0.5 && top + height <= hostBox.height - pad + 0.5 && overlapArea(left, top) === 0;
+  const baseLeft = clampLeft(box.left - hostBox.left);
+  const candidates = [
+    [baseLeft, box.top - hostBox.top - height - gap],
+    [baseLeft, box.bottom - hostBox.top + gap],
+    [clampLeft(box.right - hostBox.left + gap), Math.max(minTop, box.top - hostBox.top)],
+    [clampLeft(box.left - hostBox.left - width - gap), Math.max(minTop, box.top - hostBox.top)],
+    [baseLeft, minTop],
+    [baseLeft, maxTop],
+    [pad, minTop],
+    [maxLeft, minTop],
+    [pad, maxTop],
+    [maxLeft, maxTop],
+  ];
+  let chosen = null;
+  for (const [left, top] of candidates) {
+    if (fits(left, top)) {
+      chosen = [left, top];
+      break;
+    }
   }
-  if (top + height > hostBox.height - 8) top = Math.max(minTop, Math.min(top, hostBox.height - height - 8));
-  left = Math.max(8, Math.min(left, Math.max(8, hostBox.width - width - 8)));
-  pill.style.left = `${Math.round(left)}px`;
-  pill.style.top = `${Math.round(top)}px`;
+  if (!chosen) {
+    for (let top = minTop; top <= maxTop && !chosen; top += 8) {
+      for (const left of [baseLeft, pad, maxLeft]) {
+        if (fits(left, top)) {
+          chosen = [left, top];
+          break;
+        }
+      }
+    }
+  }
+  if (!chosen) {
+    let best = [baseLeft, Math.max(minTop, Math.min(box.bottom - hostBox.top + gap, maxTop))];
+    let bestArea = overlapArea(best[0], best[1]);
+    for (const [left, top] of candidates) {
+      const area = overlapArea(left, top);
+      if (area < bestArea) {
+        best = [left, top];
+        bestArea = area;
+      }
+    }
+    chosen = best;
+  }
+  pill.style.left = `${Math.round(chosen[0])}px`;
+  pill.style.top = `${Math.round(chosen[1])}px`;
 }
 
 /** Sale de la edición de texto sin re-render intermedio (el texto ya se guarda en cada input). */
@@ -3339,6 +3395,7 @@ function bindInputs() {
       if (art) {
         art.style.background = target.value;
         art.style.backgroundImage = "";
+        art.querySelector(":scope > canvas.fondo-pintado")?.remove();
       }
       scheduleSave();
     }
