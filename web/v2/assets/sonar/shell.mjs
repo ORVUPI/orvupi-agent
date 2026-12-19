@@ -1,23 +1,23 @@
-import { api, qs } from "./api.mjs?v=e3579e2121";
-import { compact, money, pct, plain, show } from "./format.mjs?v=e3579e2121";
-import { labelOf, locale, pageTitle, t } from "./i18n.mjs?v=e3579e2121";
-import { onTick, patchNodes, startLive, status } from "./live.mjs?v=e3579e2121";
-import { loadStore, remember, snapshot, update } from "./store.mjs?v=e3579e2121";
-import { el, errorBlock, pctNode, setChildren, skeleton, sourceLine } from "./ui.mjs?v=e3579e2121";
+import { api, qs } from "./api.mjs?v=d0b2174360";
+import { compact, money, pct, plain, show } from "./format.mjs?v=d0b2174360";
+import { labelOf, locale, pageTitle, t } from "./i18n.mjs?v=d0b2174360";
+import { onTick, patchNodes, startLive, status } from "./live.mjs?v=d0b2174360";
+import { loadStore, remember, snapshot, update } from "./store.mjs?v=d0b2174360";
+import { el, errorBlock, pctNode, setChildren, skeleton, sourceLine } from "./ui.mjs?v=d0b2174360";
 
 const screens = {
-  home: () => import("./screens/markets.mjs?v=e3579e2121"),
-  crypto: () => import("./screens/coin.mjs?v=e3579e2121"),
-  exchanges: () => import("./screens/exchanges.mjs?v=e3579e2121"),
-  categories: () => import("./screens/categories.mjs?v=e3579e2121"),
-  movers: () => import("./screens/boards.mjs?v=e3579e2121").then((mod) => ({ mount: mod.mountMovers })),
-  trending: () => import("./screens/boards.mjs?v=e3579e2121").then((mod) => ({ mount: mod.mountTrending })),
-  new: () => import("./screens/boards.mjs?v=e3579e2121").then((mod) => ({ mount: mod.mountNew })),
-  news: () => import("./screens/boards.mjs?v=e3579e2121").then((mod) => ({ mount: mod.mountNews })),
-  watchlist: () => import("./screens/watchlist.mjs?v=e3579e2121"),
-  portfolio: () => import("./screens/portfolio.mjs?v=e3579e2121"),
-  calendar: () => import("./screens/calendar.mjs?v=e3579e2121").then((mod) => ({ mount: mod.mountCalendar })),
-  unlocks: () => import("./screens/calendar.mjs?v=e3579e2121").then((mod) => ({ mount: mod.mountUnlocks })),
+  home: () => import("./screens/markets.mjs?v=d0b2174360"),
+  crypto: () => import("./screens/coin.mjs?v=d0b2174360"),
+  exchanges: () => import("./screens/exchanges.mjs?v=d0b2174360"),
+  categories: () => import("./screens/categories.mjs?v=d0b2174360"),
+  movers: () => import("./screens/boards.mjs?v=d0b2174360").then((mod) => ({ mount: mod.mountMovers })),
+  trending: () => import("./screens/boards.mjs?v=d0b2174360").then((mod) => ({ mount: mod.mountTrending })),
+  new: () => import("./screens/boards.mjs?v=d0b2174360").then((mod) => ({ mount: mod.mountNew })),
+  news: () => import("./screens/boards.mjs?v=d0b2174360").then((mod) => ({ mount: mod.mountNews })),
+  watchlist: () => import("./screens/watchlist.mjs?v=d0b2174360"),
+  portfolio: () => import("./screens/portfolio.mjs?v=d0b2174360"),
+  calendar: () => import("./screens/calendar.mjs?v=d0b2174360").then((mod) => ({ mount: mod.mountCalendar })),
+  unlocks: () => import("./screens/calendar.mjs?v=d0b2174360").then((mod) => ({ mount: mod.mountUnlocks })),
 };
 
 let drawTicket = 0;
@@ -42,7 +42,7 @@ export async function start() {
   await loadStore();
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "/assets/sonar.css?v=92b62b5e07";
+  link.href = "/assets/sonar.css?v=5f09be0c2b";
   link.dataset.sonar = "1";
   if (!document.querySelector("link[data-sonar]")) document.head.append(link);
   document.body.classList.add("sonar-market");

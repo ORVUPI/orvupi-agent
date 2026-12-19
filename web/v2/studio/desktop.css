@@ -898,6 +898,10 @@
   #studio-root .desk-rail button.desk-crear,
   #studio-root .desk-rail button.desk-crear span.desk-crear-label { color: #f4f7fb; }
   #studio-root .desk-rail button.desk-crear:hover { background: #243044; }
+  #studio-root .desk-work,
+  #studio-root .desk-work span,
+  .desk-work { color: #f4f7fb; }
+  .desk-work:hover { background: #243044; }
   .canva-home[data-tab="inicio"] #buscar {
     background: #1b2433;
     color: #f4f7fb;

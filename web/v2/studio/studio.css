@@ -1169,7 +1169,7 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   min-height: 0;
   min-width: 0;
   letter-spacing: -0.03em;
-  color: #1a1a1e;
+  color: #f4f7fb;
   line-height: 1.1;
 }
 .canva-pill {
@@ -1258,6 +1258,7 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   font-size: 22px;
   font-weight: 650;
   letter-spacing: -0.03em;
+  color: #f4f7fb;
 }
 .canva-feed { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
 .canva-head {
@@ -1341,20 +1342,21 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   }
   #studio-root .canva-home button.canva-bubble-btn { width: 100%; min-width: 0; }
   .canva-home .canva-bubble { width: 52px; height: 52px; margin: 0 auto; }
-  .canva-home .canva-bubble-label { max-width: 100%; overflow-wrap: anywhere; }
+  .canva-home .canva-bubble-label { max-width: 100%; overflow-wrap: normal; word-break: normal; hyphens: none; }
 }
 .cv-start {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: auto auto;
-  grid-auto-columns: 86px;
+  grid-auto-columns: minmax(104px, max-content);
   column-gap: 4px;
   row-gap: 14px;
   overflow-x: auto;
   padding: 4px 18px 8px;
 }
 #studio-root button.canva-bubble-btn {
-  width: 86px;
+  width: auto;
+  min-width: 104px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1373,11 +1375,15 @@ body.studio-standalone:has(.canva-home) main.studio-app {
 .canva-bubble svg { width: 26px; height: 26px; }
 .canva-bubble-label {
   display: block;
-  max-width: 84px;
+  max-width: none;
   font-size: 11px;
   line-height: 1.2;
   text-align: center;
   color: #2a2a2e;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
 }
 .canva-thumb {
   display: block;
@@ -4792,4 +4798,16 @@ body.studio-standalone:has(.cv-disenos) {
   color: #f4f7fb;
 }
 .canva-nav a, .canva-nav button { color: #f4f7fb; }
+.canva-home .canva-head h2,
+.canva-home h2,
+#studio-root .canva-home .canva-head h2 { color: #f4f7fb; }
+.canva-home .canva-card-name,
+.canva-home .canva-bubble-label { color: #f4f7fb; }
+#studio-root .canva-home button.canva-see,
+.canva-home .canva-see { color: #ff91b4; }
+#studio-root .canva-nav button.canva-tab,
+#studio-root .canva-home .canva-nav button.canva-tab,
+#studio-root .canva-home .canva-tab-menu > summary { color: #c5ced8; }
+#studio-root .canva-nav button.canva-tab[aria-current="page"],
+#studio-root .canva-home .canva-nav button.canva-tab[aria-current="page"] { color: #ff91b4; }
 

@@ -8,7 +8,7 @@ Capturas: `docs/orvupi-web/capturas/profundo/`. Hay vistas de escritorio, tablet
 
 ## IA y ARQIVEN fuera del chat
 
-Cristian pidió que, de momento, IA y ARQIVEN solo se vean dentro de `/arqiven/` y sus páginas de idioma. El menú principal del sitio puede seguir enlazando a ARQIVEN.
+El encargo pide que, de momento, IA y ARQIVEN solo se vean dentro de `/arqiven/` y sus páginas de idioma. El menú principal del sitio puede seguir enlazando a ARQIVEN.
 
 | N | Herramienta | Qué se retiró | Estado |
 | --- | --- | --- | --- |

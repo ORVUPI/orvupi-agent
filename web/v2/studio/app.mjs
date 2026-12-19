@@ -1444,8 +1444,30 @@ function placeSelectionPill() {
   const bar = root.querySelector(".barra-texto");
   const barBox = bar instanceof HTMLElement && bar.offsetParent ? bar.getBoundingClientRect() : null;
   const minTop = Math.max(8, barBox && barBox.bottom > hostBox.top ? barBox.bottom - hostBox.top + 8 : 8);
-  let top = box.top - hostBox.top - height - 10;
-  if (top < minTop) top = box.bottom - hostBox.top + 8;
+  const gap = 12;
+  let top = box.top - hostBox.top - height - gap;
+  if (top < minTop) top = box.bottom - hostBox.top + gap;
+  const hitsOther = (candidateTop) => {
+    const pillTop = hostBox.top + candidateTop;
+    const pillBottom = pillTop + height;
+    const pillLeft = hostBox.left + left;
+    const pillRight = pillLeft + width;
+    for (const node of root.querySelectorAll(".stage-art .capa")) {
+      if (!(node instanceof HTMLElement) || node === capa) continue;
+      const other = node.getBoundingClientRect();
+      if (pillLeft < other.right && pillRight > other.left && pillTop < other.bottom && pillBottom > other.top) return other;
+    }
+    return null;
+  };
+  for (let step = 0; step < 8; step += 1) {
+    const hit = hitsOther(top);
+    if (!hit) break;
+    const below = hit.bottom - hostBox.top + gap;
+    const above = hit.top - hostBox.top - height - gap;
+    if (below + height <= hostBox.height - 8) top = below;
+    else if (above >= minTop) top = above;
+    else break;
+  }
   if (top + height > hostBox.height - 8) top = Math.max(minTop, Math.min(top, hostBox.height - height - 8));
   left = Math.max(8, Math.min(left, Math.max(8, hostBox.width - width - 8)));
   pill.style.left = `${Math.round(left)}px`;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-lang="es" data-locale="es" data-fixed-lang>
+<html lang="es" data-lang="es" data-locale="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="/assets/academy/academy.css?v=2ce3395f69">
 <script src="/assets/shell.js?v=ba3a858465"></script>
 <script src="/assets/academy/academy.js?v=f89dfe18ae" defer></script>
-<script type="module" src="/assets/redes.mjs?v=e3579e2121"></script>
+<link rel="stylesheet" href="/assets/i18n.css?v=c268999f1e">
+<script src="/assets/i18n.js?v=017589f10f" defer></script>
+<script type="module" src="/assets/redes.mjs?v=d0b2174360"></script>
 <script type="module" src="/assets/cuaderno.js?v=8fef44c69d"></script>
 </head>
 <body class="ac ac-has-tool">
@@ -36,7 +38,7 @@
 <form id="ac-buscar" role="search" action="/academy/articulos/" data-ac-goto><label class="ac-sr" for="ac-q">Buscar en Academy</label><input id="ac-q" name="q" type="search" placeholder="Buscar artículos y términos" autocomplete="off"><button type="submit" class="ac-btn pink">Buscar</button></form></div>
 <a class="ac-btn ghost" href="/academy/mi-aprendizaje/" aria-current="page">Mi aprendizaje</a>
 <a class="ac-btn pink" href="/academy/rutas/primeros-pasos/">Empezar</a>
-<a class="ac-icon wide" href="/" aria-label="Volver a ORVUPI"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<nav class="langpick" aria-label="Language · Idioma · 言語 · 언어"><details><summary><span class="langpick-icon" aria-hidden="true">🌐</span> <span lang="es">Español</span></summary><ul><li><a href="/academy/mi-aprendizaje/cuaderno/" hreflang="es" lang="es" data-lang-link="es" aria-current="true">Español</a></li><li><a href="/academy/mi-aprendizaje/cuaderno/" hreflang="en" lang="en" data-lang-link="en">English</a></li></ul></details></nav>
 <a class="ac-icon ac-burger" href="#ac-menu-movil" role="button" aria-expanded="false" aria-controls="ac-menu-movil" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
 </div>
 </header>

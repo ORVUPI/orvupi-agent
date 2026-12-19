@@ -170,7 +170,8 @@ describe("studio ORVUPI IA", () => {
     const start = view.indexOf("export function renderIa");
     const end = view.indexOf("const GLANCE");
     const fn = view.slice(start, end);
-    assert.match(fn, /renderOrvupiIa/);
+    assert.match(fn, /renderHome/);
+    assert.equal(fn.includes("renderOrvupiIa"), false);
     assert.equal(ia.includes("Canva"), false);
     assert.equal(chat.includes("Canva"), false);
     assert.equal(/riesgo|disclaimer/i.test(ia + chat), false);
