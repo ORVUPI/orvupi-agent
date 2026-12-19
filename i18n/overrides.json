@@ -21,9 +21,34 @@
   "저장소의 사실입니다. 바닥글 개편은 아직 orvupi.com에 없습니다."
  ],
  "Main CI": [
-  "CI do main",
-  "main の CI",
-  "main CI"
+  "Verificações automáticas",
+  "自動チェック",
+  "자동 검사"
+ ],
+ "Automated checks": [
+  "Verificações automáticas",
+  "自動チェック",
+  "자동 검사"
+ ],
+ "Address": [
+  "Endereço",
+  "アドレス",
+  "주소"
+ ],
+ "Checking": [
+  "Verificando",
+  "確認中",
+  "확인 중"
+ ],
+ "Checking…": [
+  "Verificando…",
+  "確認中…",
+  "확인 중…"
+ ],
+ "/en": [
+  "/en",
+  "/en",
+  "/en"
  ],
  "In the repository": [
   "No repositório",
@@ -1734,5 +1759,195 @@
   "TXT",
   "Plain text (.txt)",
   "Plain text (.txt)"
+ ],
+ "A free productivity suite. Files stay on this device.": [
+  "Suíte de produtividade gratuita. Os arquivos ficam neste dispositivo.",
+  "無料の生産性スイートです。 ファイルは、このデバイスにとどまります。",
+  "무료 생산성 스위트. 이 장치에 파일 체재."
+ ],
+ "No file matches the search.": [
+  "Nenhum arquivo corresponde à busca.",
+  "ファイルが検索にマッチしません。",
+  "파일이 검색되지 않습니다."
+ ],
+ "ORVUPI format": [
+  "Formato ORVUPI",
+  "ORVUPIフォーマット",
+  "ORVUPI 형식"
+ ],
+ "No files yet": [
+  "Nenhum arquivo ainda",
+  "ファイルがまだない",
+  "아직 파일 없음"
+ ],
+ "Your documents are processed locally on your device.": [
+  "Seus documentos são processados localmente no seu dispositivo.",
+  "文書は、デバイス上でローカルに処理されます。",
+  "귀하의 문서는 기기에서 로컬로 처리됩니다."
+ ],
+ "Preparing the local workspace…": [
+  "Preparando o espaço local…",
+  "ローカルワークスペースの準備...",
+  "현지 업무 공간 준비 ..."
+ ],
+ "PDFs stored on this device open in the viewer, with thumbnails and zoom.": [
+  "Os PDF guardados neste dispositivo abrem no visualizador, com miniaturas e zoom.",
+  "PDFs stored on this device open in the viewer, with thumbnails and zoom.",
+  "PDFs stored on this device open in the viewer, with thumbnails and zoom."
+ ],
+ "The assistant is the side panel. There is not a second screen for the same job. The models belong to other authors (Qwen, LFM2, SmolLM2) and are not named Arqiven-N.": [
+  "O assistente é o painel lateral. Não há uma segunda tela para a mesma tarefa. Os modelos são de outros autores (Qwen, LFM2, SmolLM2) e não se chamam Arqiven-N.",
+  "The assistant is the side panel. There is not a second screen for the same job. The models belong to other authors (Qwen, LFM2, SmolLM2) and are not named Arqiven-N.",
+  "The assistant is the side panel. There is not a second screen for the same job. The models belong to other authors (Qwen, LFM2, SmolLM2) and are not named Arqiven-N."
+ ],
+ "The local model is not downloaded in this version. ORVUPI Work keeps working without it.": [
+  "O modelo local não é descarregado nesta versão. O ORVUPI Work continua a funcionar sem ele.",
+  "ローカルモデルは、このバージョンではダウンロードされません。 ORVUPI Work は、それなしで働き続けます。",
+  "로컬 모델은이 버전에서 다운로드되지 않습니다. ORVUPI Work는 그것을 없이 작동을 지킵니다."
+ ],
+ "Memory reported by the browser": [
+  "Memória indicada pelo navegador",
+  "ブラウザで報告されたメモリ",
+  "브라우저에 의해 보고된 기억"
+ ],
+ "Not reported": [
+  "Não indicado",
+  "報告しない",
+  "견적 요청"
+ ],
+ "Preparing the backup…": [
+  "Preparando a cópia…",
+  "バックアップの準備...",
+  "백업 준비 ..."
+ ],
+ "No command matches.": [
+  "Nenhum comando corresponde.",
+  "コマンドマッチなし。",
+  "명령 일치 없음."
+ ],
+ "No matches.": [
+  "Sem resultados.",
+  "マッチしません。",
+  "인기 있는"
+ ],
+ "Link address": [
+  "Endereço do link",
+  "リンクアドレス",
+  "링크 주소"
+ ],
+ "A checklist.": [
+  "Uma lista de verificação.",
+  "チェックリスト",
+  "체크리스트."
+ ],
+ "Management": [
+  "Gestão",
+  "経営管理",
+  "(주)"
+ ],
+ "A local presentation with thumbnails, themes and objects you can move. It stays on this device.": [
+  "Uma apresentação local com miniaturas, temas e objetos que você pode mover. Fica neste dispositivo.",
+  "サムネイル、テーマ、移動可能なオブジェクトのローカルプレゼンテーション。 このデバイスに滞在します。",
+  "엄지나일, 테마 및 개체와 로컬 프레젠테이션을 이동할 수 있습니다. 이 기기에 머물다."
+ ],
+ "Menus": [
+  "Menus",
+  "メニュー",
+  "메뉴보기"
+ ],
+ "Local questions. Answers stay on this device.": [
+  "Perguntas locais. As respostas ficam neste dispositivo.",
+  "ローカル質問。 回答は、このデバイスに滞在します。",
+  "자주 묻는 질문 이 장치에 대한 답변."
+ ],
+ "A local canvas. Objects stay in this file.": [
+  "Uma tela local. Os objetos ficam neste arquivo.",
+  "現地のキャンバス。 オブジェクトは、このファイルに滞在します。",
+  "지역 캔버스. 이 파일에 있는 개체가 체재합니다."
+ ],
+ "This viewer uses pdf.js and only reads text already in the PDF. It is not OCR: a scan without text is not shown as extracted text.": [
+  "Este visualizador usa pdf.js e só lê o texto que já está no PDF. Não é OCR: um digitalizado sem texto não aparece como texto extraído.",
+  "This viewer uses pdf.js and only reads text already in the PDF. It is not OCR: a scan without text is not shown as extracted text.",
+  "This viewer uses pdf.js and only reads text already in the PDF. It is not OCR: a scan without text is not shown as extracted text."
+ ],
+ "Line": [
+  "Linha",
+  "ライン",
+  "- 기타"
+ ],
+ "Master": [
+  "Mestre",
+  "マスター",
+  "주 메뉴"
+ ],
+ "Email this file": [
+  "Enviar este arquivo por e-mail",
+  "Email this file",
+  "Email this file"
+ ],
+ "This file stays on this device.": [
+  "Este arquivo fica neste dispositivo.",
+  "This file stays on this device.",
+  "This file stays on this device."
+ ],
+ "This action is not in this version yet.": [
+  "Esta ação ainda não está nesta versão.",
+  "This action is not in this version yet.",
+  "This action is not in this version yet."
+ ],
+ "This PDF has no outline.": [
+  "Este PDF não tem índice.",
+  "This PDF has no outline.",
+  "This PDF has no outline."
+ ],
+ "Choose a PDF stored on this device to view it.": [
+  "Escolha um PDF guardado neste dispositivo para vê-lo.",
+  "Choose a PDF stored on this device to view it.",
+  "Choose a PDF stored on this device to view it."
+ ],
+ "Opening the PDF…": [
+  "Abrindo o PDF…",
+  "Opening the PDF…",
+  "Opening the PDF…"
+ ],
+ "This PDF could not be opened.": [
+  "Não foi possível abrir este PDF.",
+  "This PDF could not be opened.",
+  "This PDF could not be opened."
+ ],
+ "Live reading of public blockchain data. It is not an audit, a recommendation, or an endorsement. No signals showing does not mean everything was checked.": [
+  "Leitura ao vivo de dados públicos da blockchain. Não é uma auditoria, nem uma recomendação, nem um aval. A ausência de sinais não significa que tudo foi verificado.",
+  "ブロックチェーンの公開データをその場で読みます。監査でも、推奨でも、保証でもありません。合図が出ないことは、すべてを確認したという意味ではありません。",
+  "블록체인의 공개 데이터를 그 자리에서 읽습니다. 감사도, 추천도, 보증도 아닙니다. 신호가 없다고 해서 모든 것을 확인한 것은 아닙니다."
+ ],
+ "ARQIVEN is ORVUPI's chat and uses third-party models. The shortcuts do not run a model: they only prepare the text. It can be wrong; check what matters. What you type stays in this browser.": [
+  "ARQIVEN é o chat da ORVUPI e usa modelos de terceiros. Os atalhos não executam um modelo: só preparam o texto. Pode errar; confira o que importa. O que você escreve fica neste navegador.",
+  "ARQIVENはORVUPIのチャットで、他社のモデルを使います。ショートカットはモデルを実行せず、文面を整えるだけです。誤ることがあります。大切な内容は確認してください。入力した内容はこのブラウザに残ります。",
+  "ARQIVEN은 ORVUPI의 채팅이며 다른 회사의 모델을 씁니다. 바로가기는 모델을 실행하지 않고 문장만 준비합니다. 틀릴 수 있으니 중요한 내용은 확인하세요. 입력한 내용은 이 브라우저에 남습니다."
+ ],
+ "These shortcuts do not run a model. They prepare the text.": [
+  "Estes atalhos não executam um modelo. Eles preparam o texto.",
+  "これらのショートカットはモデルを実行しません。文面を整えるだけです。",
+  "이 바로가기는 모델을 실행하지 않습니다. 문장만 준비합니다."
+ ],
+ "Exchanges": [
+  "Corretoras",
+  "取引所",
+  "거래소"
+ ],
+ "Trace": [
+  "Rastro",
+  "追跡",
+  "추적"
+ ],
+ "Guide": [
+  "Ajuda",
+  "使い方",
+  "안내"
+ ],
+ "Transfers": [
+  "Transferências",
+  "送金",
+  "전송"
  ]
 }

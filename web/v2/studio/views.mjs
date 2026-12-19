@@ -1011,7 +1011,11 @@ function canvaTop(ctx) {
     svgIcon(["M4 16h16M5 16l2-8 3.5 3.2L12 5l1.5 6.2L17 8l2 8"]),
     el("span", { text: ctx.t("pillWork") }),
   ]);
+  const home = el("a", { class: "canva-home-link", href: `${localeBase()}/`, "aria-label": "ORVUPI" }, [
+    el("img", { src: "/assets/orvupi/brand/icono-empresarial.png", alt: "", width: "28", height: "28" }),
+  ]);
   return el("header", { class: "canva-top" }, [
+    home,
     button(ctx.t("inicio"), { class: "canva-inicio canva-plain", "data-go": "inicio" }),
     pill,
   ]);
@@ -1035,6 +1039,7 @@ function canvaHero(ctx) {
       }),
       state.filters.text ? button("×", { id: "limpiar-filtros", class: "canva-clear", "aria-label": t("limpiar") }) : null,
     ]),
+    el("p", { class: "canva-export-note", text: t("exportNote") }),
   ]);
 }
 

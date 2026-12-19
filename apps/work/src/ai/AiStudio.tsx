@@ -21,7 +21,7 @@ export type InsertMode = "insert" | "replace" | "below";
 const ES = {
   title: "ARQIVEN",
   deep: "Chat completo en ARQIVEN",
-  privacy: "Funciona dentro de tu navegador. Tus documentos no salen del dispositivo: solo se descarga el modelo la primera vez y queda guardado. Los modelos son de terceros (Qwen, LFM2, SmolLM2) y no se llaman Arqiven-N.",
+  privacy: "Work funciona sin descargar nada. «Analizar» no necesita modelo. La descarga, de unos cientos de megabytes y solo la primera vez, hace falta para resumir, explicar o crear con la IA. Los modelos son de terceros (Qwen, LFM2, SmolLM2) y no se llaman Arqiven-N. Tus documentos no salen del dispositivo.",
   model: "1. Preparar la IA",
   checking: "Comprobando qué puede ejecutar este dispositivo…",
   none: "Este navegador no puede ejecutar la IA local. Prueba con Chrome, Edge, Firefox o Safari recientes.",
@@ -116,7 +116,7 @@ const ES = {
 };
 const EN: typeof ES = {
   ...ES,
-  privacy: "Runs inside your browser. Your documents never leave the device: only the model is downloaded once and cached. The models belong to other authors (Qwen, LFM2, SmolLM2) and are not named Arqiven-N.",
+  privacy: "Work works without any download. Analyze needs no model. The download, a few hundred megabytes and only the first time, is for summarizing, explaining or creating with AI. The models belong to other authors (Qwen, LFM2, SmolLM2) and are not named Arqiven-N. Your documents never leave the device.",
   none: "This browser cannot run local AI. Try a recent Chrome, Edge, Firefox, or Safari.",
   modelGpuSmall: "Qwen2.5 0.5B",
   modelGpuLarge: "Qwen2.5 1.5B · more precise",

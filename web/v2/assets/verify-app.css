@@ -198,12 +198,13 @@ body.verify-app .vf-pager { font-variant-numeric: tabular-nums; font-weight: 700
   body.verify-app .vf-more { display: none; }
   body.verify-app .vf-dock {
     display: flex;
+    flex-wrap: nowrap;
     position: fixed;
     z-index: 35;
     left: 0;
     right: 0;
     bottom: 0;
-    gap: 4px;
+    gap: 2px 4px;
     justify-content: space-around;
     background: #102032;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
@@ -212,15 +213,18 @@ body.verify-app .vf-pager { font-variant-numeric: tabular-nums; font-weight: 700
   }
   body.verify-app .vf-dock button {
     flex: 1 1 0;
+    min-width: 0;
     border: 0;
     border-radius: 12px;
     background: transparent;
     color: #fff8ec;
     font-weight: 700;
-    font-size: 0.75rem;
-    padding: 6px 2px;
+    font-size: 13px;
+    line-height: 1.15;
+    padding: 8px 2px;
+    white-space: nowrap;
   }
-  body.verify-app { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body.verify-app { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   body.verify-app .consulta-barra { flex-wrap: wrap; }
   body.verify-app #direccion-token { flex: 1 1 100%; width: 100%; }
   body.verify-app .consulta-barra button,
@@ -257,21 +261,21 @@ body.verify-app .vf-pager { font-variant-numeric: tabular-nums; font-weight: 700
 
 /* Tema oscuro de app. Los acentos siguen siendo el rosa de ORVUPI. */
 body.verify-app {
-  background: #0c1016;
+  background: #1b2433;
   color: #e7edf4;
   --text: #e7edf4;
   --muted: #c5ced8;
-  --bg: #0c1016;
+  --bg: #1b2433;
   --bg-elev: #141a22;
   --line: #2a3544;
   --cream: #e7edf4;
-  --abyss: #10161d;
+  --abyss: #243044;
   --surface: #141a22;
   --surface-2: #1c2530;
   --text-2: #c5ced8;
   --text-3: #aeb8c4;
 }
-body.verify-app:not(.sonar-market) button { color: #e7edf4; background: #10161d; border-color: #2a3544; }
+body.verify-app:not(.sonar-market) button { color: #e7edf4; background: #243044; border-color: #2a3544; }
 body.verify-app header.site { background: #fffcf7; border-bottom: 1px solid rgba(13, 22, 40, 0.12); color: #0d1628; }
 body.verify-app header.site > .wrap {
   max-width: 1280px;
@@ -367,7 +371,7 @@ body.verify-app .vf-coin {
   grid-template-columns: 1fr auto;
   gap: 2px 8px;
   text-align: left;
-  background: #10161d;
+  background: #243044;
   color: #e7edf4;
   border: 1px solid #2a3544;
   border-radius: 8px;
@@ -385,12 +389,12 @@ body.verify-app .vf-live { color: #aeb8c4; }
 body.verify-app .vf-table th,
 body.verify-app .vf-table td { border-bottom: 1px solid #243041; color: #e7edf4; }
 body.verify-app .vf-table tbody tr:hover { background: #1c2530; }
-body.verify-app .vf-card-row { background: #10161d; border-color: #2a3544; color: #e7edf4; }
+body.verify-app .vf-card-row { background: #243044; border-color: #2a3544; color: #e7edf4; }
 body.verify-app .vf-pills button,
 body.verify-app .vf-chips button,
 body.verify-app .vf-card button,
 body.verify-app .vf-chart-card button {
-  background: #10161d;
+  background: #243044;
   color: #e7edf4;
   border: 1px solid #2c3848;
   border-radius: 8px;
@@ -400,10 +404,10 @@ body.verify-app .vf-pills button[aria-pressed="true"],
 body.verify-app .vf-chips button[aria-pressed="true"],
 body.verify-app .vf-nav button[aria-current="page"],
 body.verify-app .vf-dock button[aria-current="page"] { background: #ff3070; color: #1a0a10; border-color: #ff3070; }
-body.verify-app .vf-chart-canvas { background: #10161d; }
-body.verify-app .vf-graph { background: #10161d; }
+body.verify-app .vf-chart-canvas { background: #243044; }
+body.verify-app .vf-graph { background: #243044; }
 body.verify-app .vf-empty { color: #c5ced8; }
-body.verify-app footer.or-footer { background: #0c1016; color: #aeb8c4; border-top: 1px solid #243041; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+body.verify-app footer.or-footer { background: #1b2433; color: #aeb8c4; border-top: 1px solid #243041; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
 body.verify-app footer.or-footer h2,
 body.verify-app footer.or-footer p { display: none; }
 body.verify-app footer.or-footer .or-footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -428,7 +432,7 @@ body.verify-app .vf-metric { display: grid; gap: 2px; margin: 0; }
 body.verify-app .vf-metric strong { font-size: 1.05rem; }
 body.verify-app .vf-sheet { position: fixed; z-index: 36; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom)); display: grid; gap: 6px; background: #141a22; border: 1px solid #2a3544; border-radius: 12px; padding: 8px; }
 body.verify-app .vf-sheet[hidden] { display: none; }
-body.verify-app .vf-sheet button { min-height: 44px; background: #10161d; color: #e7edf4; border: 1px solid #2c3848; border-radius: 8px; }
+body.verify-app .vf-sheet button { min-height: 44px; background: #243044; color: #e7edf4; border: 1px solid #2c3848; border-radius: 8px; }
 body.verify-app .vf-local { list-style: none; padding: 0; display: grid; gap: 8px; }
 body.verify-app .vf-local li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 body.verify-app .vf-token-px { font-size: 1.6rem; font-weight: 650; margin: 4px 0; }
@@ -437,6 +441,11 @@ body.verify-app main.wrap { padding-top: 8px; }
 body.verify-app header.site .brand { align-items: center; gap: 8px; min-width: 0; }
 body.verify-app .vf-brandcopy { display: flex; flex-direction: column; line-height: 1.05; min-width: 0; }
 body.verify-app .vf-wordmark { display: flex; align-items: baseline; white-space: nowrap; }
+body.verify-app .vf-wordmark strong { display: none; }
+body.verify-app .vf-ayuda { margin: 12px 0; }
+body.verify-app .vf-ayuda > summary { cursor: pointer; font-weight: 700; color: #fff0f5; min-height: 44px; display: inline-flex; align-items: center; }
+body.verify-app main { display: flex; flex-direction: column; }
+body.verify-app main > #vf-root { order: -1; }
 body.verify-app header.site .brand strong,
 body.verify-app .vf-product { font-size: 0.95rem; letter-spacing: -0.02em; white-space: nowrap; font-weight: 700; }
 body.verify-app .vf-product { margin-left: 0.35em; }
@@ -451,7 +460,7 @@ body.verify-app .vf-slash {
   border: 1px solid #3a4656;
   border-radius: 5px;
   color: #c5ced8;
-  background: #0c1016;
+  background: #1b2433;
   font-family: inherit;
   font-size: 0.75rem;
   line-height: 1;
@@ -498,7 +507,7 @@ body.verify-app .vf-segments button {
   padding: 0 10px;
   font-size: 0.78rem;
   font-weight: 650;
-  background: #10161d;
+  background: #243044;
   color: #e7edf4;
   box-shadow: none;
 }
@@ -525,7 +534,7 @@ body.verify-app .vf-view {
   min-height: 40px;
   padding: 6px 8px;
   text-align: left;
-  background: #10161d;
+  background: #243044;
   color: #e7edf4;
   border: 1px solid #2c3848;
   border-radius: 8px;
@@ -585,7 +594,7 @@ body.verify-app .vf-feed-amt { white-space: nowrap; text-align: right; font-weig
     grid-template-columns: 1fr auto;
     grid-template-areas: "brand lang";
   }
-  body.verify-app .vf-dock { background: #0c1016; border-top: 1px solid #243041; }
+  body.verify-app .vf-dock { background: #1b2433; border-top: 1px solid #243041; }
 }
 @media (max-width: 767px) {
   body.verify-app .vf-coins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -618,6 +627,8 @@ body.verify-app #consulta #direccion-token {
   background: #121820;
   border: 1px solid #2c3848 !important;
   border-radius: 10px;
+  scroll-margin-top: 12px;
+  scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 body.verify-app #consulta .consulta-barra > button { order: 3; flex: 0 0 auto; }
 body.verify-app #consulta #aviso-rpc-base:not([hidden]),
@@ -633,3 +644,16 @@ body.verify-app #consulta .campo-error:not([hidden]) {
 }
 body.verify-app #consulta .campo-error:not([hidden]) { color: #ff8fa3; }
 body.verify-app #consulta #aviso-guardar { order: 5; flex: 1 0 100%; }
+body.verify-app #comprobaciones-red { color: #d5deea; font-size: 0.95rem; }
+body.verify-app #comprobaciones-red li { margin: 0.7rem 0; line-height: 1.45; }
+body.verify-app #comprobaciones-red li strong { display: block; color: #f4f7fb; font-weight: 700; }
+@media (max-width: 767px) {
+  body.verify-app #consulta,
+  body.verify-app .consulta-barra { flex-wrap: wrap !important; }
+  body.verify-app #consulta #direccion-token {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    order: 4;
+  }
+}

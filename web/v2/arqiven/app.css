@@ -75,15 +75,15 @@ body > .langsuggest { display: none !important; }
 .arq-shell { display: grid; grid-template-columns: var(--nav) minmax(0, 1fr); height: 100%; min-width: 0; min-height: 0; }
 .arq-app.is-collapsed .arq-shell { grid-template-columns: 4.75rem minmax(0, 1fr); }
 .arq-app .crop { position: relative; display: block; overflow: hidden; flex: 0 0 auto; }
-.arq-app .crop-icon { width: 1.75rem; height: calc(1.75rem * 482 / 496); }
+.arq-app .crop-icon { width: 1.75rem; height: 1.75rem; }
 .arq-app .crop-icon img {
-  position: absolute;
-  width: calc(1.75rem * 1254 / 496);
+  position: static;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  height: auto;
-  left: calc(1.75rem * -381 / 496);
-  top: calc(1.75rem * -109 / 496);
+  object-fit: contain;
 }
+.arq-app .welcome-mark { width: 3rem; height: 3rem; }
 .sidebar {
   background: var(--side);
   border-right: 1px solid var(--line);

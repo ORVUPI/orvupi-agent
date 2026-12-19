@@ -1,10 +1,10 @@
-import { api, qs } from "../api.mjs?v=1ebc36b874";
-import { compact, plain, show } from "../format.mjs?v=1ebc36b874";
-import { categoryName, pageTitle, t } from "../i18n.mjs?v=1ebc36b874";
-import { parseRoute, setCrumb } from "../shell.mjs?v=1ebc36b874";
-import { paintRanking } from "../rows.mjs?v=1ebc36b874";
-import { snapshot, update } from "../store.mjs?v=1ebc36b874";
-import { el, emptyBlock, errorBlock, pagedBlock, pctNode, skeleton, sourceLine } from "../ui.mjs?v=1ebc36b874";
+import { api, qs } from "../api.mjs?v=fe8945803d";
+import { compact, plain, show } from "../format.mjs?v=fe8945803d";
+import { categoryName, pageTitle, t } from "../i18n.mjs?v=fe8945803d";
+import { parseRoute, setCrumb } from "../shell.mjs?v=fe8945803d";
+import { paintRanking } from "../rows.mjs?v=fe8945803d";
+import { snapshot, update } from "../store.mjs?v=fe8945803d";
+import { el, emptyBlock, errorBlock, pagedBlock, pctNode, skeleton, sourceLine } from "../ui.mjs?v=fe8945803d";
 
 export async function mount(host, ctx) {
   host.replaceChildren(skeleton(8));

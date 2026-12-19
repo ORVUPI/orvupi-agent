@@ -14,7 +14,7 @@ body.sonar-market .sn-topnav a {
   display: inline-flex; align-items: center; font-weight: 700; font-size: 13px;
   white-space: nowrap; flex: 0 0 auto; overflow-wrap: normal;
 }
-body.sonar-market .sn-topnav a:hover { background: #1c2530; }
+body.sonar-market .sn-topnav a:hover { background: #fff0f5; color: #0d1628; }
 body.sonar-market .sn-topnav a[aria-current="page"] { background: #fff0f5; color: #0d1628; box-shadow: inset 0 0 0 2px #de1862; }
 body.sonar-market #vf-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 body.sonar-market #vf-root h2,
@@ -24,8 +24,8 @@ body.sonar-market .sn-crumb { margin: 0 0 4px; }
 body.sonar-market .sn-crumb ol { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: 0; padding: 0; font-size: 13px; }
 body.sonar-market .sn-crumb li { display: inline-flex; align-items: center; }
 body.sonar-market .sn-crumb li:not(:last-child)::after { content: "/"; margin: 0 6px; color: #5c6b7a; }
-body.sonar-market .sn-crumb a { color: #ffb7d0; text-decoration: none; }
-body.sonar-market .sn-crumb [aria-current="page"] { color: #c5ced8; }
+body.sonar-market .sn-crumb a { color: #9d123f; text-decoration: underline; text-underline-offset: 0.15em; }
+body.sonar-market .sn-crumb [aria-current="page"] { color: #3a4658; }
 body.sonar-market #vf-root h3 { font-size: 0.9rem; }
 
 .sn-marketbar { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -212,7 +212,7 @@ body.verify-app footer.or-footer .sn-attrib a { display: block; color: #0d1628; 
   display: grid; gap: 6px; background: #fffcf7; border: 1px solid #e6e1d8; border-radius: 12px; padding: 8px; max-height: 50vh; overflow: auto;
 }
 .sn-more a { color: #0d1628; text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 8px; border-radius: 8px; }
-.sn-more a:hover { background: #1c2530; }
+.sn-more a:hover { background: #fff0f5; color: #0d1628; }
 .sn-dialog { width: min(640px, calc(100% - 24px)); background: #fffcf7; color: #0d1628; border: 1px solid #e6e1d8; border-radius: 16px; padding: 16px; }
 .sn-dialog h2 { margin-bottom: 8px; }
 .sn-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
@@ -239,11 +239,29 @@ body.sonar-market #comprobaciones-red,
 body.sonar-market #resultado,
 body.sonar-market .ayuda-terminos,
 body.sonar-market details.como,
+body.sonar-market .vf-ayuda,
+body.sonar-market main > .lede,
+body.sonar-market main > p.muted,
+body.sonar-market main > .aviso-fijo,
+body.sonar-market main > .privacidad-abrir,
+body.sonar-market main > p:has(#ver-lectura-caida),
+body.sonar-market main > .source,
 body.sonar-market main > .aviso,
 body.sonar-market footer.or-footer .or-footer-links,
 body.sonar-market footer.or-footer h2,
 body.sonar-market footer.or-footer .wrap > p:not(.sn-attrib) { display: none !important; }
-body.sonar-market .sn-attrib { display: flex !important; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+body.sonar-market .sn-strip-item > span,
+body.sonar-market .sn-stats-fold > summary,
+body.sonar-market .sn-flat { color: #3a4658 !important; }
+body.sonar-market .sn-stat a,
+body.sonar-market .sn-source a { color: #9d123f; }
+body.sonar-market .sn-attrib { display: flex !important; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; color: #3a4658; }
+body.sonar-market footer.or-footer {
+  background: #fffcf7;
+  color: #3a4658;
+  border-top: 1px solid rgba(13, 22, 40, 0.12);
+}
+body.sonar-market footer.or-footer a { color: #9d123f; }
 body.sonar-market .sn-mrow { color: #0d1628; }
 body.sonar-market code { overflow-wrap: anywhere; }
 body.sonar-market #sn-outlet,
@@ -252,16 +270,16 @@ body.sonar-market .sn-scroll { min-width: 0; max-width: 100%; }
 body.sonar-market #sn-live { grid-column: 1 / -1; margin: 0; }
 body.sonar-market .sn-table th { z-index: 1; }
 body.sonar-market .sn-sort {
-  min-height: 28px; padding: 2px 4px; background: transparent; border-color: transparent; color: #c5ced8;
+  min-height: 28px; padding: 2px 4px; background: transparent; border-color: transparent; color: #3a4658;
 }
 body.sonar-market :is(.sn-stat, .sn-kpi, .sn-field) > span,
 body.sonar-market .sn-note,
 body.sonar-market .sn-source,
 body.sonar-market .sn-miss,
 body.sonar-market .sn-table th,
-body.sonar-market small { color: #c5ced8; }
+body.sonar-market small { color: #3a4658; }
 body.sonar-market .sn-stat a,
-body.sonar-market .sn-source a { color: #ffb7d0; }
+body.sonar-market .sn-source a { color: #9d123f; }
 body.sonar-market :focus-visible { outline: 2px solid #ff91b4; outline-offset: 2px; }
 body.sonar-market .sn-strip-item:focus-visible { outline: none; border-radius: 4px; box-shadow: inset 0 0 0 2px #ff91b4; }
 body.sonar-market :where(.sn-topnav a, .sn-tab, .sn-pill, .sn-btn, .sn-stat, .sn-stat span, .sn-stat strong, .sn-mrow, .sn-mrow a, .sn-rank, #sn-live) {
@@ -337,6 +355,10 @@ body.sonar-market header.site .brand {
   gap: 8px;
 }
 body.sonar-market header.site .vf-brandcopy { min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+body.sonar-market header.site .vf-wordmark strong {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+body.sonar-market header.site .vf-product { font-weight: 700; }
 body.sonar-market header.site .vf-wordmark,
 body.sonar-market header.site .vf-tagline { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.sonar-market header.site .vf-nav,
@@ -398,6 +420,14 @@ body.sonar-market .sn-scroll { min-width: 0; max-width: 100%; }
 @media (orientation: landscape) and (max-height: 500px) {
   .sn-chart { height: 180px; min-height: 180px; }
   .sn-ia-btn { width: 44px; height: 44px; }
+}
+body.verify-app.sonar-market input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.verify-app.sonar-market textarea {
+  color-scheme: light;
+  background: #ffffff;
+  color: #0d1628;
+  border: 1px solid #d9d3c8;
+  border-radius: 8px;
 }
 body.sonar-market select,
 body.sonar-market .sn-select select,
@@ -473,6 +503,11 @@ body.sonar-market .sn-scroll .sn-table .sn-stick-name { left: 4rem; box-shadow: 
   }
   body.sonar-market .sn-topnav { gap: 2px; margin: 0 -2px; }
   body.sonar-market .sn-topnav a { padding: 4px 8px; font-size: 13px; }
+}
+@media (max-width: 720px) {
+  body.sonar-market .sn-topnav { flex-wrap: wrap; overflow: visible; }
+  body.sonar-market header.site .brand { gap: 6px; min-width: 0; }
+  body.sonar-market header.site .brand img { max-width: 92px; height: 28px; }
 }
 @media (max-width: 520px) {
   body.sonar-market header.site > .wrap { gap: 4px 6px; }

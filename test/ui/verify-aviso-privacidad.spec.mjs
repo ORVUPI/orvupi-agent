@@ -17,7 +17,10 @@ for (const size of sizes) {
       await expect(page.locator('.aviso[data-disclaimer="si"]')).toBeHidden();
       await expect(page.locator(".langsuggest")).toHaveCount(0);
       await expect(page.locator("footer a[href$='risks/']").first()).toBeVisible();
-      const field = await page.locator("#direccion-token").boundingBox();
+      const input = page.locator("#direccion-token");
+      // El gráfico va primero. El buscador queda debajo y, al llevarlo a la vista, no puede esconderse tras la barra fija.
+      await input.scrollIntoViewIfNeeded();
+      const field = await input.boundingBox();
       expect(field).toBeTruthy();
       expect(field.width).toBeGreaterThan(80);
       const dock = await page.locator(".vf-dock").boundingBox();

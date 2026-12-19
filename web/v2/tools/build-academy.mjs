@@ -13,6 +13,10 @@ const CONTENT = join(ROOT, "academy/content");
 const OUT = join(WEB, "academy");
 const SITE = "https://orvupi.com";
 const BASE = "/academy/";
+function pracHeading(titulo) {
+  const bare = String(titulo || "").replace(/^Práctica:\s*/, "");
+  return bare ? bare.charAt(0).toLocaleUpperCase("es") + bare.slice(1) : bare;
+}
 
 const cur = JSON.parse(readFileSync(join(CONTENT, "curriculo.json"), "utf8"));
 const preg = JSON.parse(readFileSync(join(CONTENT, "preguntas.json"), "utf8"));
@@ -241,7 +245,7 @@ function page({ path, title, desc, current, body, promo = false, tool = null, cs
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
-<meta name="theme-color" content="#ff3070">
+<meta name="theme-color" content="#0d1628">
 <meta property="og:site_name" content="ORVUPI Academy">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -308,7 +312,7 @@ const route = cur.ruta;
   const secciones = cur.portada.secciones.map((s) => { const m = cur.modulos.find((x) => x.n === s.modulo); return `<section class="ac-sec ac-c" aria-labelledby="s-${m.slug}"><div class="ac-sec-h"><h2 id="s-${m.slug}">${esc(s.titulo)}</h2><a href="${modUrl(m)}">Ver todo ›</a></div><div class="ac-grid3">${m.unidades.slice(0, 3).map((id) => card(UNIT.get(id))).join("")}</div></section>`; }).join("\n");
   const rcard = (r) => `<a class="ac-card" href="${routeUrl(r)}">${picture(r.imagen, "w")}<div class="b"><div class="ac-chips"><span class="ac-chip ${lvClass(r.nivel)}">${esc(r.nivel)}</span><span class="ac-chip">Ruta · ${plural(rOrder(r).length, "artículo", "artículos")}</span></div><h3>${esc(r.titulo)}</h3><p class="ac-meta">${esc(r.resumen)}</p></div></a>`;
   const masRutas = ROUTES.length > 1 ? `<section class="ac-sec ac-c" aria-labelledby="s-rutas"><div class="ac-sec-h"><h2 id="s-rutas">Más rutas</h2><a href="${BASE}rutas/">Ver todo ›</a></div><div class="ac-grid3">${ROUTES.slice(1).map(rcard).join("")}</div></section>` : "";
-  const nuevos = `<section class="ac-sec ac-c" aria-labelledby="s-ult"><div class="ac-sec-h"><h2 id="s-ult">Prácticas</h2><a href="${BASE}practicas/">Ver todo ›</a></div><div class="ac-grid3">${P.slice(0, 3).map((p) => `<a class="ac-card" href="${pracUrl(p)}" data-practica="${p.id}">${picture(p.imagen, "w")}<div class="b"><div class="ac-chips"><span class="ac-chip ${lvClass(p.nivel)}">${esc(p.nivel)}</span><span class="ac-chip">Práctica</span></div><h3>${esc(p.titulo.replace(/^Práctica: /, ""))}</h3><p class="ac-meta">${esc(p.resumen)}</p></div></a>`).join("")}</div></section>`;
+  const nuevos = `<section class="ac-sec ac-c" aria-labelledby="s-ult"><div class="ac-sec-h"><h2 id="s-ult">Prácticas</h2><a href="${BASE}practicas/">Ver todo ›</a></div><div class="ac-grid3">${P.slice(0, 3).map((p) => `<a class="ac-card" href="${pracUrl(p)}" data-practica="${p.id}">${picture(p.imagen, "w")}<div class="b"><div class="ac-chips"><span class="ac-chip ${lvClass(p.nivel)}">${esc(p.nivel)}</span><span class="ac-chip">Práctica</span></div><h3>${esc(pracHeading(p.titulo))}</h3><p class="ac-meta">${esc(p.resumen)}</p></div></a>`).join("")}</div></section>`;
   const t1 = TERM.get("frase-de-recuperacion") || glos.terminos[0]; const t2 = TERM.get("permiso") || glos.terminos[1];
   const gl = (t) => `<a href="${termUrl(t.id)}"><span class="q" aria-hidden="true">“</span><h3>${esc(t.termino)}</h3><p>${esc(t.definicion)}</p><span class="ac-btn">Leer la definición</span></a>`;
   const porRed = REDES.length ? `<section class="ac-sec ac-c" aria-labelledby="s-redes"><div class="ac-sec-h"><h2 id="s-redes">Explora por red</h2><a href="${BASE}redes/">Ver todo ›</a></div><nav class="ac-redes-nav" aria-label="Redes">${REDES.map((r) => `<a href="${redUrl(r.id)}"><strong>${esc(r.nombre)}</strong><span>${plural(units.filter((u) => u.redes.includes(r.id)).length, "artículo", "artículos")}</span></a>`).join("")}</nav></section>` : "";
@@ -488,7 +492,7 @@ ${usedIn.length ? `<h2>Aparece en</h2><ul>${usedIn.map((u) => `<li><a href="${ar
 {
   const tcard = (href, n, t, r, chip, data = "") => `<a class="ac-lcard" href="${href}"${data}>${picture(n, "w")}<span class="b"><h3>${esc(t)}</h3><span>${esc(r)}</span><span class="foot"><span class="ac-chip">${chip}</span><span class="ac-done">✓ Hecha</span></span></span></a>`;
   const body = `<main id="contenido"><div class="ac-head"><div class="ac-c-n"><h1>Prácticas</h1><p>Ejercicios con casos inventados, el laboratorio con fichas reales fechadas y las herramientas de lectura.</p></div></div>
-<div class="ac-c-n"><div class="ac-list-h"><h2>Ejercicios (${P.length})</h2></div><div class="ac-grid-l">${P.map((p) => tcard(pracUrl(p), p.imagen, p.titulo.replace(/^Práctica: /, ""), p.resumen, esc(p.nivel), ` data-practica="${p.id}"`)).join("")}</div>
+<div class="ac-c-n"><div class="ac-list-h"><h2>Ejercicios (${P.length})</h2></div><div class="ac-grid-l">${P.map((p) => tcard(pracUrl(p), p.imagen, pracHeading(p.titulo), p.resumen, esc(p.nivel), ` data-practica="${p.id}"`)).join("")}</div>
 <div class="ac-list-h"><h2>Laboratorio y herramientas</h2></div><div class="ac-grid-l">
 ${tcard(`${BASE}practicas/laboratorio/`, 187, "Laboratorio: misión y lecciones", "Identificar un token, leer sus permisos y su reparto con fichas reales guardadas. Conserva tu avance del antiguo Lab.", "Laboratorio")}
 ${cur.herramientas.map((h) => tcard(h.id === "cuaderno" ? `${BASE}mi-aprendizaje/cuaderno/` : `${BASE}practicas/${h.slug}/`, h.imagen, h.titulo, h.resumen, "Herramienta")).join("")}
@@ -498,7 +502,7 @@ ${cur.herramientas.map((h) => tcard(h.id === "cuaderno" ? `${BASE}mi-aprendizaje
     const d = preg.practicas[p.id]; const u = UNIT.get(p.unidad);
     const body2 = `<main id="contenido"><div class="ac-art-g"><div class="ac-art-main">${picture(p.imagen, "w", "ac-art-img", false)}${crumbs([[BASE, "Inicio"], [`${BASE}practicas/`, "Prácticas"], ["", d.titulo]])}<h1>${esc(p.titulo)}</h1><div class="ac-art-meta"><span class="ac-level ${lvClass(p.nivel)}">${esc(p.nivel)}</span><span class="ac-done" data-prac-done="${p.id}">✓ Hecha</span></div>
 <article class="ac-article"><p>${inline(d.enunciado)}</p>${activityBlock(p.id, d.actividad, "Ejercicio")}<p>Repasa la teoría en <a href="${artUrl(u)}">${esc(u.titulo)}</a>.</p></article></div>
-<aside class="ac-side" aria-label="Más prácticas"><div><h2>Más prácticas</h2><div class="ac-rel">${P.filter((x) => x.id !== p.id).map((x) => `<a href="${pracUrl(x)}">${picture(x.imagen, "s")}${esc(x.titulo.replace(/^Práctica: /, ""))}</a>`).join("")}</div></div></aside></div></main>`;
+<aside class="ac-side" aria-label="Más prácticas"><div><h2>Más prácticas</h2><div class="ac-rel">${P.filter((x) => x.id !== p.id).map((x) => `<a href="${pracUrl(x)}">${picture(x.imagen, "s")}${esc(pracHeading(x.titulo))}</a>`).join("")}</div></div></aside></div></main>`;
     add(`practicas/${p.slug}/index.html`, { path: pracUrl(p), title: `${p.titulo} · ORVUPI Academy`, desc: p.resumen, current: "practicas", promo: true, body: body2 });
   }
   // Laboratorio (antiguo /lab/): se conserva entero, con sus anclas, claves de progreso y misión.
