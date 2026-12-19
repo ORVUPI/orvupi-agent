@@ -1,10 +1,10 @@
 /**
  * Lecturas de red. El mercado vive en market.mjs. Sin claves, sin relleno y sin DeFiLlama.
  */
-import { fetchJson, withCache } from "./http.mjs?v=1ebc36b874";
-import { fetchEthereumActivity } from "./market.mjs?v=1ebc36b874";
-import { CHAINS, LIMITS, chainById, identify } from "./present.mjs?v=1ebc36b874";
-import { bondingCurvePda, decodeCurveAccount, decodeMintAccount } from "../../shared/solana-read.js?v=1ebc36b874";
+import { fetchJson, withCache } from "./http.mjs?v=fe8945803d";
+import { fetchEthereumActivity } from "./market.mjs?v=fe8945803d";
+import { CHAINS, LIMITS, chainById, identify } from "./present.mjs?v=fe8945803d";
+import { bondingCurvePda, decodeCurveAccount, decodeMintAccount } from "../../shared/solana-read.js?v=fe8945803d";
 
 export {
   fetchBitcoinOhlc,
@@ -17,7 +17,7 @@ export {
   fetchPoolTrades,
   fetchTopMarkets,
   fetchTrendingPools,
-} from "./market.mjs?v=1ebc36b874";
+} from "./market.mjs?v=fe8945803d";
 
 const TIMEOUT_MS = 8_000;
 const BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
@@ -29,9 +29,17 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function hostName(url) {
+  try { return new URL(url).hostname; } catch { return ""; }
+}
+function isVibeHost(url) {
+  const host = hostName(url);
+  return host === "solanavibestation.com" || host.endsWith(".solanavibestation.com");
+}
+
 /** El endpoint público de Vibe Station corta ráfagas. Hay 1,2 s entre dos llamadas al mismo host. */
 async function paceHost(url) {
-  if (!String(url).includes("solanavibestation.com")) return;
+  if (!isVibeHost(url)) return;
   const gap = 1_200;
   const now = Date.now();
   const due = hostNext.get(url) || 0;
@@ -62,8 +70,8 @@ function solanaCandidates(method, prefer) {
     return true;
   });
   if (prefer || !INDEXED_METHODS.has(method)) return allowed;
-  const vibe = allowed.filter((url) => url.includes("solanavibestation.com"));
-  const other = allowed.filter((url) => !url.includes("solanavibestation.com"));
+  const vibe = allowed.filter((url) => isVibeHost(url));
+  const other = allowed.filter((url) => !isVibeHost(url));
   if (vibe.length < 2) return allowed;
   const shift = vibeCursor % vibe.length;
   vibeCursor += 1;

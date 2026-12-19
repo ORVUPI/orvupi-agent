@@ -1157,6 +1157,9 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   gap: 12px;
   padding: 16px 18px 0;
 }
+.canva-home-link { display: inline-flex; flex: none; }
+.canva-home-link img { width: 28px; height: 28px; object-fit: contain; }
+.canva-top .canva-inicio { margin-right: auto; }
 #studio-root button.canva-inicio {
   margin: 0;
   padding: 0;
@@ -1191,8 +1194,12 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   line-height: 1.15;
   font-weight: 650;
   letter-spacing: -0.035em;
-  color: #3a1d6e;
+  color: #9d123f;
 }
+@media (max-width: 900px) {
+  .canva-home, .canva-feed { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+.canva-export-note { margin: 10px 8px 0; color: #3a4658; font-size: 14px; line-height: 1.4; }
 .canva-search { display: block; position: relative; text-align: left; margin: 0; }
 .canva-search > svg {
   position: absolute;
@@ -1293,6 +1300,47 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   gap: 14px;
   overflow-x: auto;
   padding: 2px 18px 12px;
+}
+@media (max-width: 900px) {
+  .canva-home .cv-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+  #studio-root .canva-home button.canva-format,
+  #studio-root .canva-home button.canva-port {
+    width: 100%;
+    max-width: none;
+    flex: none;
+  }
+  .canva-home .canva-format .canva-thumb,
+  .canva-home .canva-port .canva-thumb { height: 112px; }
+  #studio-root button#crear-pieza.canva-fab {
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    z-index: 42;
+  }
+  .canva-nav { padding-right: 58px; box-sizing: border-box; }
+  .canva-home .cv-start {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #studio-root .canva-home button.canva-bubble-btn { width: 100%; min-width: 0; }
+  .canva-home .canva-bubble { width: 52px; height: 52px; margin: 0 auto; }
+  .canva-home .canva-bubble-label { max-width: 100%; overflow-wrap: anywhere; }
 }
 .cv-start {
   display: grid;
@@ -1499,6 +1547,17 @@ body.studio-standalone:has(.canva-home) main.studio-app {
   box-shadow: 0 10px 24px rgba(109, 40, 217, 0.38);
 }
 #studio-root button#crear-pieza.canva-fab svg { width: 26px; height: 26px; }
+@media (max-width: 900px) {
+  #studio-root button#crear-pieza.canva-fab {
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    z-index: 42;
+  }
+}
 .canva-nav {
   position: fixed;
   z-index: 40;

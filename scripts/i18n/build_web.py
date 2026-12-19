@@ -101,7 +101,10 @@ def local_page(page, locale, prefix, cat, en_attrs, missing):
     def attr(v):
         if not re.search(r"[A-Za-zÀ-ÿ]{3,}", v) or v == "ORVUPI" or v.startswith("Language · "): return v
         if " / " in v:  # «Español / English»
-            v = v.split(" / ", 1)[1]
+            a, b = v.split(" / ", 1)
+            v = a.strip() if a.strip() == b.strip() else b
+            return seg(v)
+        if v in segs:
             return seg(v)
         if locale == "en":
             r = en_attrs.get(v)
@@ -190,10 +193,12 @@ def rewrites():
     # Academy solo existe en español. Cada idioma sirve ese mismo árbol.
     # Las reglas van por idioma concreto: una destino «:splat» sin sustituir
     # no es una página y la prueba de redirecciones la pediría tal cual.
+    # /academy/index.html responde 308 hacia /academy/. Una reescritura 200 a ese
+    # HTML no llega: en Pages esas URL devolvían 404. Se redirige a la ruta que existe.
     for pre in PREFIXES:
-        rules.append("%-48s %s 200" % ("/%s/academy" % pre, "/academy/index.html"))
-        rules.append("%-48s %s 200" % ("/%s/academy/" % pre, "/academy/index.html"))
-        rules.append("%-48s %s 200" % ("/%s/academy/*" % pre, "/academy/:splat"))
+        rules.append("%-48s %s 301" % ("/%s/academy" % pre, "/academy/"))
+        rules.append("%-48s %s 301" % ("/%s/academy/" % pre, "/academy/"))
+        rules.append("%-48s %s 301" % ("/%s/academy/*" % pre, "/academy/:splat"))
     red = ROOT / "_redirects"
     txt = red.read_text()
     txt = re.sub(re.escape(RW_A) + r".*?" + re.escape(RW_B) + r"\n?", "", txt, flags=re.S)

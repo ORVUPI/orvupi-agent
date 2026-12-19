@@ -214,6 +214,7 @@ test("Ethereum lee USDC y WETH, y un checksum mal no comparte caché", async ({ 
 
   const shot = testInfo.project.name === "mobile" || testInfo.project.name === "desktop" ? testInfo.project.name : "";
   if (shot) {
+    await page.locator("details.vf-ayuda").evaluate((node) => { node.open = true; });
     await page.locator("main .lede").screenshot({ path: `test-results/artifacts/lede-ethereum-es-${shot}.png` });
     await shotNotice(page, `aviso-ethereum-es-${shot}`);
     await switchLang(page, "en");
@@ -258,6 +259,7 @@ test("BNB Chain lee USDT y WBNB, y un checksum mal no comparte caché", async ({
 
   const shot = testInfo.project.name === "mobile" || testInfo.project.name === "desktop" ? testInfo.project.name : "";
   if (shot) {
+    await page.locator("details.vf-ayuda").evaluate((node) => { node.open = true; });
     await page.locator("main .lede").screenshot({ path: `test-results/artifacts/lede-bnb-es-${shot}.png` });
     await shotNotice(page, `aviso-bnb-es-${shot}`);
     await switchLang(page, "en");

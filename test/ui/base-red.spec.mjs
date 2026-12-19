@@ -269,6 +269,7 @@ test("un checksum mal no comparte caché con USDC", async ({ page }) => {
 
 test("en Base la entradilla no habla de SPL y se ocultan Permiso de emisión y Curva", async ({ page }) => {
   await page.goto("/verify/");
+  await page.locator("details.vf-ayuda").evaluate((node) => { node.open = true; });
   await expect(page.locator("main .lede .lang.es")).toContainText("Cualquier token SPL o Token-2022");
   await expect(page.locator('a[href="/academy/glosario/#autoridad-emision"]')).toBeVisible();
   await expect(page.locator('a[href="/academy/glosario/#curva-pump"]')).toBeVisible();

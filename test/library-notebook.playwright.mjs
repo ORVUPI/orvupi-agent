@@ -336,6 +336,7 @@ try {
   });
   await verify.goto(`${base}/verify/`, { waitUntil: "domcontentloaded" });
   await verify.locator("#direccion-token").fill(official);
+  await verify.locator("details.vf-ayuda > summary").click();
   await verify.locator('a[href="/academy/glosario/#direccion"]').click();
   await verify.waitForFunction((mint) => location.pathname === "/academy/glosario/" && !location.href.includes(mint), official);
   const learned = await verify.evaluate(() => location.pathname + location.search + location.hash);

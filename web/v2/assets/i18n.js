@@ -156,7 +156,7 @@
       var h = a.getAttribute("href");
       var base = basePath(h.split("#")[0].split("?")[0]);
       var rest = h.slice(h.split("#")[0].split("?")[0].length);
-      if (/^\/(work|assets|fonts|i18n)\//.test(base)) return;
+      if (/^\/(work|assets|fonts|i18n|academy)\//.test(base)) return;
       if (h.indexOf(pre(from) + "/") === 0 || (from === "es" && !/^\/(en|pt-br|ja|ko)\//.test(h))) a.setAttribute("href", pre(lang) + base + rest);
     });
     document.querySelectorAll(".langpick a[data-lang-link]").forEach(function (l) {

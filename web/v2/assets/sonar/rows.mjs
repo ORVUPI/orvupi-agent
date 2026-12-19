@@ -1,9 +1,9 @@
-import { api } from "./api.mjs?v=1ebc36b874";
-import { changeOver } from "./changes.mjs?v=1ebc36b874";
-import { compact, money, plain, show } from "./format.mjs?v=1ebc36b874";
-import { t } from "./i18n.mjs?v=1ebc36b874";
-import { hasCoin } from "./store.mjs?v=1ebc36b874";
-import { coinLink, el, logo, missing, pctNode, spark } from "./ui.mjs?v=1ebc36b874";
+import { api } from "./api.mjs?v=fe8945803d";
+import { changeOver } from "./changes.mjs?v=fe8945803d";
+import { compact, money, plain, show } from "./format.mjs?v=fe8945803d";
+import { t } from "./i18n.mjs?v=fe8945803d";
+import { hasCoin } from "./store.mjs?v=fe8945803d";
+import { coinLink, el, logo, missing, pctNode, spark } from "./ui.mjs?v=fe8945803d";
 
 export function changeKey(period) {
   if (period === "1h") return "ch1h";

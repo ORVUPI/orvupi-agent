@@ -3,7 +3,7 @@
  * Cadena real: si una fuente falla, se prueba la siguiente. No se rellenan cifras.
  * Coinbase, Kraken, Tronscan, el archivo de Binance Vision y la API de Blockscout con clave no se llaman.
  */
-import { fetchJson, fetchText, withCache } from "./http.mjs?v=1ebc36b874";
+import { fetchJson, fetchText, withCache } from "./http.mjs?v=fe8945803d";
 import {
   BINANCE_INTERVALS,
   binanceKlineUrl,
@@ -13,7 +13,7 @@ import {
   parseGeckoOhlcv,
   stepLabel,
   timeframeById,
-} from "./ohlcv.mjs?v=1ebc36b874";
+} from "./ohlcv.mjs?v=fe8945803d";
 
 const JSON_HEADERS = { accept: "application/json" };
 const GECKO_HEADERS = { accept: "application/json;version=20230203" };

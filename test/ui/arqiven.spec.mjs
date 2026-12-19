@@ -56,7 +56,7 @@ for (const item of pages) {
     await page.goto(item.path);
     await expect(page.locator("header.site")).toHaveCount(0);
     await expect(page.locator("footer.or-footer")).toHaveCount(0);
-    await expect(page.locator(".arq-app .brand img")).toHaveAttribute("src", /\/assets\/arqiven\/logo-oficial\.png/);
+    await expect(page.locator(".arq-app .brand img")).toHaveAttribute("src", /\/assets\/orvupi\/brand\/icono-empresarial\.png/);
     await expect(page.locator("body")).not.toContainText("STUBX");
     await expect(page.locator("#new-chat")).toBeVisible();
     await expect(page.locator("#send")).toBeVisible();
