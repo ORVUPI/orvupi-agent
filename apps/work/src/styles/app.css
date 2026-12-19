@@ -1137,9 +1137,9 @@ ul[data-type="taskList"] li { display: flex; gap: 8px; align-items: flex-start; 
   .ow-editor-line { display: flex; align-items: center; gap: 4px; min-width: 0; }
   .ow-editor-line > .ow-row { flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; margin: 0; }
   .ow-editor-line .ow-menubar { flex: none; }
-  .ow-editor-line .ow-field { position: relative; display: block; margin: 0; min-width: 96px; flex: 1; }
+  .ow-editor-line .ow-field { position: relative; display: block; margin: 0; min-width: 11.5rem; flex: 1 1 11.5rem; }
   .ow-editor-line .ow-field > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-  .ow-editor-line .ow-field input { min-height: 36px; width: 100%; box-sizing: border-box; }
+  .ow-editor-line .ow-field input { min-height: 36px; width: 100%; min-width: 11.5rem; box-sizing: border-box; }
   .ow-sheet-tabs, .ow-sheet-tabs [role="tablist"] { margin: 4px 0; }
   .ow-sheet-wrap { margin: 0; }
   .ow-sheet-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -1537,3 +1537,114 @@ body, .ow-shell, .ow-docs, .ow-docs-body, .ow-docs-scroll { background-color: va
 .ow-ai-output h6 { margin: 8px 0 4px; font-size: 0.95rem; }
 .ow-ai-pagebreak { border: 0; border-top: 2px dashed rgba(16, 32, 50, 0.3); margin: 12px 0; }
 .ow-ai-actions-out { flex-wrap: wrap; gap: 8px; }
+
+/* Entorno de Work en la paleta oscura. El documento, la hoja y la diapositiva siguen claros. */
+:root {
+  color-scheme: dark;
+  --bg: #121a28;
+  --bg-elev: #1b2433;
+  --text: #f4f7fb;
+  --muted: #c5ced8;
+  --line: #2c3848;
+  --surface: #1b2433;
+  --surface-2: #243044;
+}
+body { background: var(--bg); color: var(--text); }
+.ow-sidebar, .ow-topbar { background: #0d1628; color: #f4f7fb; border-color: #2c3848; }
+.ow-sidebar button, .ow-topbar, .ow-topbar button, .ow-top-title, .ow-shell, .ow-main { color: #f4f7fb; }
+.ow-main, .ow-home, .ow-shell, .ow-maincol, .ow-shell main, .ow-page { background: #121a28; color: #f4f7fb; }
+.ow-shell h1, .ow-shell h2, .ow-shell p, .ow-page-head { color: #f4f7fb; }
+.ow-button-primary, .ow-shell button.ow-button-primary, button.primary { color: #1a0a10; }
+.ow-a4, .ow-a4 h1, .ow-a4 h2, .ow-a4 p, .ow-sheet-wrap, .ow-slide-canvas { color: #102032; }
+.ow-search input { background: #1b2433; color: #f4f7fb; }
+.ow-a4, .ow-a4 .ProseMirror { background: #fff; color: #102032; }
+.ow-sheet-wrap, .ow-sheet th, .ow-sheet td { background: #fff; color: #102032; }
+.ow-slide-canvas { background: #fff; color: #102032; }
+.ow-button, .ow-file span.ow-button, .ow-icon-button, .ow-dropdown > button,
+.ow-chip, .ow-chip:disabled, .ow-search-clear, .ow-chip-more {
+  background: #1b2433;
+  color: #f4f7fb;
+  border-color: #2c3848;
+}
+.ow-button-primary, .ow-shell button.ow-button-primary { background: #ff3070; color: #1a0a10; }
+.ow-chip select, .ow-lang select, .ow-topbar select, .ow-field select {
+  background: #1b2433;
+  color: #f4f7fb;
+}
+.ow-sidebar button { color: #f4f7fb; }
+.ow-sidebar button[aria-current="page"] { background: #ff3070; color: #1a0a10; border-color: #ff3070; }
+.ow-dropdown [role="menu"], .ow-context, .ow-dropdown [role="menu"] button, .ow-context button {
+  background: #1b2433;
+  color: #f4f7fb;
+}
+.ow-chip-more { box-shadow: none; }
+.ow-sheet-tools.is-sheet { background: #1b2433; color: #f4f7fb; border-color: #2c3848; }
+.ow-sheet-page .ow-filename,
+.ow-slides-page .ow-filename,
+.ow-form-page .ow-filename,
+.ow-draw-page .ow-filename,
+.ow-notes-page .ow-filename {
+  background: #fff;
+  color: #102032;
+}
+.ow-sheet-page .ow-menubar,
+.ow-slides-page .ow-menubar,
+.ow-form-page .ow-menubar,
+.ow-draw-page .ow-menubar {
+  background: #fff;
+  color: #102032;
+}
+.ow-sheet-page .ow-menubar button,
+.ow-slides-page .ow-menubar button,
+.ow-form-page .ow-menubar button,
+.ow-draw-page .ow-menubar button,
+.ow-sheet-page .ow-field input,
+.ow-slides-page .ow-field input,
+.ow-sheet-page .ow-sheet-title {
+  color: #102032;
+}
+.ow-sheet-page .ow-field input,
+.ow-slides-page .ow-field input { background: #fff; }
+.ow-new .ow-dropdown > button,
+.ow-button-primary,
+.ow-shell button.ow-button-primary { color: #1a0a10; }
+.ow-docs,
+.ow-docs h1, .ow-docs h2, .ow-docs h3, .ow-docs p, .ow-docs button, .ow-docs span, .ow-docs label,
+.ow-sheet-page, .ow-sheet-page h1, .ow-sheet-page h2, .ow-sheet-page button, .ow-sheet-page label, .ow-sheet-page input,
+.ow-slides-page, .ow-slides-page h1, .ow-slides-page h2, .ow-slides-page button, .ow-slides-page label, .ow-slides-page input,
+.ow-form-page, .ow-form-page h1, .ow-form-page h2, .ow-form-page h3, .ow-form-page button, .ow-form-page label, .ow-form-page input, .ow-form-page textarea,
+.ow-draw-page, .ow-draw-page h1, .ow-draw-page h2, .ow-draw-page h3, .ow-draw-page button, .ow-draw-page label, .ow-draw-page input, .ow-draw-page textarea,
+.ow-notes-page, .ow-notes-page h1, .ow-notes-page h2, .ow-notes-page button, .ow-notes-page label, .ow-notes-page input, .ow-notes-page textarea,
+.ow-note-compose {
+  color: #102032;
+}
+.ow-docs .ow-docs-head,
+.ow-sheet-page,
+.ow-slides-page,
+.ow-form-page,
+.ow-draw-page,
+.ow-notes-page { background: #fff8ec; }
+.ow-empty, .ow-error, .ow-file-card, .ow-preview {
+  background: #1b2433;
+  color: #f4f7fb;
+  border-color: #2c3848;
+}
+.ow-empty h2, .ow-empty p, .ow-error h2, .ow-error p { color: #f4f7fb; }
+.ow-form-page p, .ow-draw-page p, .ow-notes-page p, .ow-notes-page .ow-muted,
+.ow-form-page .ow-muted, .ow-draw-page .ow-muted { color: #3a4658; }
+.ow-slides-page .sl-save { color: #3a2b33; }
+.ow-sheet-page .ow-button,
+.ow-sheet-page .ow-button-secondary,
+.ow-form-page .ow-button,
+.ow-form-page .ow-button-secondary,
+.ow-draw-page .ow-button,
+.ow-draw-page .ow-button-secondary,
+.ow-notes-page .ow-button,
+.ow-notes-page .ow-button-secondary,
+.ow-notes-page .ow-button[role="tab"] {
+  background: #fff;
+  color: #102032;
+  border-color: #2c3848;
+}
+.ow-sheet-page .ow-toolbar,
+.ow-sheet-page .ow-sheet-tools { overflow-x: auto; max-width: 100%; }

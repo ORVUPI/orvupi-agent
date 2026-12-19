@@ -45,6 +45,9 @@
     left: 0;
     top: 0;
     bottom: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
     width: var(--desk-rail, 112px);
     padding: 12px 6px 10px;
     background: #fff;
@@ -93,7 +96,7 @@
     height: auto;
     border-radius: 0;
     object-fit: contain;
-    background: #fff8ec;
+    background: transparent;
   }
   #studio-root .desk-rail button.desk-item,
   #studio-root .desk-rail button.desk-util {
@@ -868,4 +871,40 @@
     justify-content: flex-start;
   }
   #menu-editar { left: 240px; }
+}
+
+/* Escritorio: el mismo entorno oscuro. El lienzo no se toca. */
+@media (min-width: 900px) {
+  body.studio-standalone:has(.canva-home),
+  .canva-home {
+    background-color: #121a28;
+    background-image: none;
+    color: #f4f7fb;
+  }
+  .canva-home[data-tab="inicio"] .canva-hero h1,
+  .canva-home h2,
+  .desk-rail,
+  .desk-sub { color: #f4f7fb; }
+  .desk-rail,
+  .desk-sub {
+    background: #0d1628;
+    border-color: #2c3848;
+  }
+  #studio-root .desk-rail button,
+  #studio-root .desk-rail button span,
+  #studio-root .desk-rail button svg,
+  .desk-rail a, .desk-sub a, .desk-sub button, .canva-home .canva-head, .canva-home .desk-label { color: #f4f7fb; }
+  #studio-root .desk-rail button:hover { background: #243044; }
+  #studio-root .desk-rail button.desk-crear,
+  #studio-root .desk-rail button.desk-crear span.desk-crear-label { color: #f4f7fb; }
+  #studio-root .desk-rail button.desk-crear:hover { background: #243044; }
+  #studio-root .desk-work,
+  #studio-root .desk-work span,
+  .desk-work { color: #f4f7fb; }
+  .desk-work:hover { background: #243044; }
+  .canva-home[data-tab="inicio"] #buscar {
+    background: #1b2433;
+    color: #f4f7fb;
+    border: 1px solid #2c3848;
+  }
 }

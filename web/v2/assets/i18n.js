@@ -150,7 +150,7 @@
     var title = document.querySelector("title");
     var t = title && title.getAttribute("data-title-" + lang);
     if (t) title.textContent = t;
-    try { history.replaceState(history.state, "", urlFor(lang)); } catch (e) { /* sin historial */ }
+    try { history.replaceState(history.state, "", /^\/academy\//.test(location.pathname) ? location.pathname + location.search + location.hash : urlFor(lang)); } catch (e) { /* sin historial */ }
     var pre = function (p) { return p === "en" ? "/en" : ""; };
     document.querySelectorAll('a[href^="/"]:not([data-lang-link])').forEach(function (a) {
       var h = a.getAttribute("href");

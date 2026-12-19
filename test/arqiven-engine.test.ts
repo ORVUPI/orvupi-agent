@@ -124,14 +124,14 @@ describe("motor de terceros de ARQIVEN", () => {
     assert.match(entry, /\/work\/assets\/index-/);
     const bundle = read(`web/v2${entry}`);
     assert.equal(bundle.includes("Eres ORVUPI AI"), false);
-    assert.match(bundle, /No digas que eres Arqiven-N/);
-    assert.match(bundle, /aside:e\.aiOpen\|\|e\.view===`ai`/);
-    assert.match(bundle, /arqiven-core`\)!==`0`/);
+    assert.equal(bundle.includes("No digas que eres Arqiven-N"), false);
+    assert.equal(bundle.includes("aside:e.aiOpen||e.view===`ai`"), false);
     assert.equal(bundle.includes("e.navigate(`ai`)"), false);
-    assert.match(bundle, /Preparar ARQIVEN/);
+    assert.equal(bundle.includes("Preparar ARQIVEN"), false);
     assert.equal(bundle.includes("ORVUPI AI"), false);
-    assert.match(read("apps/work/src/ai/client.ts"), /arqiven-core"\) !== "0"/);
-    assert.match(read("apps/work/src/app/App.tsx"), /aiOnePanel/);
+    assert.equal(read("apps/work/src/app/App.tsx").includes("aiOnePanel"), false);
+    assert.equal(read("apps/work/src/app/App.tsx").includes('view === "ai"'), false);
+    assert.match(read("web/v2/arqiven/engine-worker.mjs"), /No digas que eres Arqiven-N/);
     assert.equal(read("web/v2/studio/index.html").includes("huggingface.co"), false);
   });
 

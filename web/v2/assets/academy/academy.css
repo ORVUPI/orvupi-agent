@@ -491,3 +491,16 @@ a.ac-chip.ac-red:hover{background:var(--ac-pink-ink);color:#fff}
 .ac-tcards.ac-tcards-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding-top:0}
 .ac-tcards.ac-tcards-g a{width:auto}
 @media (max-width:640px){.ac-redes-nav{grid-template-columns:repeat(2,1fr)}.ac-redes-nav.big{grid-template-columns:1fr}}
+/* Academy en la paleta oscura del hero. El acento sigue siendo el fucsia. */
+:root{--ac-cream:#121a28;--ac-ink:#f4f7fb;--ac-muted:#c5ced8;--ac-line:#2c3848;--ac-line-2:#3a4658;--ac-card:#1b2433;--ac-band:#1b2433;--ac-hero:#0d1628;--ac-pink-soft:#3a2030;--ac-pink-2:#243044}
+body.ac{background:var(--ac-cream);color:var(--ac-ink);color-scheme:dark}
+header.site.ac-nav,.ac-search form,.ac-drawer,.ac-tile,.ac-redes-nav a,.ac-skip{background:#1b2433;color:var(--ac-ink);border-color:var(--ac-line)}
+.ac-hero{background:#0d1628;color:#f4f7fb}
+.ac-search input{background:#121a28;color:#f4f7fb;border-color:var(--ac-line)}
+body.ac h1,body.ac h2,body.ac h3,body.ac h4{color:#f4f7fb}
+.ac-btn.pink,body.ac button.ac-btn.pink{color:#1a0a10}
+body.ac a.ac-card,body.ac .ac-card,body.ac .ac-feat,body.ac main a:has(img){background:#1b2433;color:#f4f7fb}
+body.ac a.ac-card h3,body.ac .ac-card h3,body.ac .ac-feat h2,body.ac .ac-feat h3{color:#f4f7fb}
+.ac-feat .in{background:linear-gradient(90deg,#0d1628 0%,#0d1628 42%,rgba(13,22,40,0) 100%)}
+.ac-feat,.ac-feat h2,.ac-feat .meta,.ac-feat .badge{color:#fff}
+.ac-tile,.ac-filters select,.ac-filters input,.ac-sort select,.ac-gl form input,.ac-items select,.ac-notes textarea,.ac-letters input{background:#1b2433;color:#f4f7fb;border-color:#2c3848}
