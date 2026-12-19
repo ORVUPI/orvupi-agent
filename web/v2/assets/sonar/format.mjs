@@ -1,4 +1,4 @@
-import { locale, t } from "./i18n.mjs?v=d0b2174360";
+import { locale, t } from "./i18n.mjs?v=5508938267";
 
 export function finite(value) {
   if (value == null || value === "" || typeof value === "boolean") return null; // Number(null) es 0: no inventar ceros

@@ -1455,7 +1455,8 @@ function placeSelectionPill() {
     for (const node of root.querySelectorAll(".stage-art .capa")) {
       if (!(node instanceof HTMLElement) || node === capa) continue;
       const other = node.getBoundingClientRect();
-      if (pillLeft < other.right && pillRight > other.left && pillTop < other.bottom && pillBottom > other.top) return other;
+      const near = pillLeft < other.right + 8 && pillRight > other.left - 8 && pillTop < other.bottom + 10 && pillBottom > other.top - 10;
+      if (near) return other;
     }
     return null;
   };

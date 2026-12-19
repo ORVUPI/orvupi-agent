@@ -1,9 +1,9 @@
-import { api, qs } from "../api.mjs?v=d0b2174360";
-import { compact, show } from "../format.mjs?v=d0b2174360";
-import { t } from "../i18n.mjs?v=d0b2174360";
-import { coverageNote, marketTabs } from "../rows.mjs?v=d0b2174360";
-import { snapshot } from "../store.mjs?v=d0b2174360";
-import { el, emptyBlock, errorBlock, logo, pagedBlock, pctNode, skeleton, sourceLine } from "../ui.mjs?v=d0b2174360";
+import { api, qs } from "../api.mjs?v=5508938267";
+import { compact, show } from "../format.mjs?v=5508938267";
+import { t } from "../i18n.mjs?v=5508938267";
+import { coverageNote, marketTabs } from "../rows.mjs?v=5508938267";
+import { snapshot } from "../store.mjs?v=5508938267";
+import { el, emptyBlock, errorBlock, logo, pagedBlock, pctNode, skeleton, sourceLine } from "../ui.mjs?v=5508938267";
 
 export async function mountMovers(host, ctx) {
   const period = ctx.route.params.get("period") || "24h";

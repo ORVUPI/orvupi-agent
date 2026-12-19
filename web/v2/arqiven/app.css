@@ -444,3 +444,10 @@ body { background: #121a28; color: #f4f7fb; }
 .welcome h2 { color: #f4f7fb; }
 .note, .source-note, .model-indicator, .recent p { color: #c5ced8; }
 .nav button[aria-current="page"] { background: #243044; color: #fff; }
+.user { background: #1b2433; color: #f4f7fb; }
+.chip, .chip-menu summary, .vote, .answer-actions button, .save, .editor-toggle, .dialog-actions button, .dialog-actions a {
+  background: #1b2433;
+  color: #f4f7fb;
+  border-color: #2c3848;
+}
+.chip[aria-pressed="true"], .vote[aria-pressed="true"] { background: #ff3070; color: #1a0a10; border-color: #ff3070; }

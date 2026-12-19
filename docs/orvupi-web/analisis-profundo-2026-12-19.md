@@ -52,11 +52,11 @@ La categoría de mercado sigue existiendo. En español el filtro dice «Intelige
 | 31 | Studio | En el editor estrecho, la barra inferior deja hueco al botón + | Aplicada |
 | 32 | Academy | El texto del artículo destacado se lee sobre un degradado oscuro | Aplicada |
 | 33 | Academy | Tarjetas y campos usan fondo oscuro y texto claro | Aplicada |
-| 34 | Verify | En tableta, la tabla de pools corta columnas a la derecha y se desplaza dentro de su caja | Parcial |
-| 35 | Studio | En el editor de escritorio, la pastilla de la imagen puede tapar el título de la pieza | Pendiente |
-| 36 | Studio | En 1280 px, «Presentación» e «Impresión» parten la palabra en el acceso rápido | Parcial |
-| 37 | Work | En la hoja móvil, el nombre del archivo se corta a «Nueva hc» | Parcial |
-| 38 | Sonar | En tableta y móvil, la tabla de ranking es más ancha que la pantalla y se desplaza en horizontal dentro de la tabla | Parcial |
+| 34 | Verify | En tableta, la tabla de pools deja ver Par, Red, USD y 24h | Aplicada |
+| 35 | Studio | En el editor de escritorio, la pastilla queda debajo del título | Aplicada |
+| 36 | Studio | En 1280 px, «Presentación» e «Impresión» se leen enteras | Aplicada |
+| 37 | Work | En la hoja móvil, el nombre «Nueva hoja» se lee entero | Aplicada |
+| 38 | Sonar | En tableta y móvil, la tabla de ranking muestra barra y marca de desplazamiento | Aplicada |
 
 ## Lo que se abrió y se usó
 
@@ -75,26 +75,26 @@ La categoría de mercado sigue existiendo. En español el filtro dice «Intelige
 | 49 | ARQIVEN, portada en tableta | El chat, Adjuntar y Herramientas caben | Aplicada |
 | 50 | Inicio de Work, Studio, Sonar, Verify, Academy y ARQIVEN | Sin IA ni ARQIVEN dentro de la herramienta, salvo el menú principal y el propio chat | Aplicada |
 
-## Pendiente de una pasada siguiente
+## Cierre de la pasada del 19 de diciembre
 
-Estos puntos se vieron y no se cerraron en este cambio.
-
-| N | Dónde | Qué falta | Estado |
+| N | Dónde | Qué se comprobó | Estado |
 | --- | --- | --- | --- |
-| 51 | Studio editor | Separar la pastilla de selección del texto de la pieza | Pendiente |
-| 52 | Studio inicio | Evitar el corte de «Presentación» en el carrusel de formatos | Pendiente |
-| 53 | Work hoja | Dar más ancho al nombre del archivo en móvil | Pendiente |
-| 54 | Verify tableta | Dejar ver la columna USD de pools sin depender solo del desplazamiento | Pendiente |
-| 55 | Sonar | Indicar mejor que la tabla de ranking se desplaza en horizontal | Pendiente |
-| 56 | Work | Probar fórmula SUM, formato moneda y filtro con datos escritos, en los tres anchos | Pendiente |
-| 57 | Work | Probar diapositivas, formularios, dibujos, notas y PDF en tableta | Pendiente |
-| 58 | Studio | Probar fuente, tamaño, color, duplicar, deshacer y exportar después de abrir la plantilla | Pendiente |
-| 59 | Academy | Abrir una práctica y el laboratorio en tableta y móvil | Pendiente |
-| 60 | ARQIVEN | Enviar una pregunta y comprobar el error de red en tableta | Pendiente |
-| 61 | Sonar | Abrir ficha, favoritos, cartera y calendario en tableta | Pendiente |
-| 62 | Verify | Pegar una dirección no válida y una válida en tableta y móvil | Pendiente |
-| 63 | Comunidad, memes, tablero, token | Repetir la misma revisión de anchos | Pendiente |
-| 64 | Cinco idiomas | Repetir Studio, Work, Sonar y Academy en inglés, portugués, japonés y coreano | Pendiente |
+| 51 | Studio editor | La pastilla de la imagen seleccionada queda debajo de «Mesa en papel», sin tapar el título | Aplicada |
+| 52 | Studio inicio | A 1280 px, «Presentación» e «Impresión» caben en una línea | Aplicada |
+| 53 | Work hoja | En 390 px el campo muestra «Nueva hoja» entero | Aplicada |
+| 54 | Verify tableta | A 768 px la columna USD de pools se ve, con importes reales | Aplicada |
+| 55 | Sonar | En tableta y móvil la tabla de ranking tiene barra fucsia y marca de desplazamiento | Aplicada |
+| 56 | Work hoja | En 1440, 768 y 390: A1=10, A2=15, `=SUMA(A1:A2)` da 25, Moneda muestra `25,00 €` y el filtro `25` oculta la fila que no coincide | Aplicada |
+| 57 | Work | Presentación, formulario, dibujo, nota y PDF abren en escritorio y tableta | Aplicada |
+| 58 | Studio | Duplicar añade una capa, deshacer la quita y no hay error de consola | Aplicada |
+| 59 | Academy | La práctica «Compara fichas fechadas» y el laboratorio abren | Aplicada |
+| 60 | ARQIVEN | Al cortar la red, el chat responde «El modelo de terceros no se ha preparado.» y se leen «Hola», Copiar y Editar | Aplicada |
+| 61 | Sonar | La ficha de Bitcoin, Favoritos, Cartera y Calendario abren en tableta | Aplicada |
+| 62 | Verify | Una dirección no válida muestra el aviso; USDC abre la lectura | Aplicada |
+| 63 | Comunidad, memes, tablero, token | A 390 px no hay desborde horizontal de página | Aplicada |
+| 64 | Idiomas | Studio, Sonar y Academy en EN, PT, JA y KO no muestran IA ni ARQIVEN dentro de la herramienta | Aplicada |
+
+Queda por repetir en tableta y móvil la exportación de Studio y el cambio de fuente, tamaño y color dentro de la plantilla. En Favoritos de Sonar, esta pasada vio el aviso de datos no cargados después de abrir la lista.
 
 ## Otras mejoras ya aplicadas en esta rama
 

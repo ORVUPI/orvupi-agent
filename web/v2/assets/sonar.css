@@ -110,6 +110,24 @@ body.verify-app footer.or-footer .sn-attrib a { display: block; color: #0d1628; 
   body.sonar-market .sn-scroll::-webkit-scrollbar { height: 8px; }
   body.sonar-market .sn-scroll::-webkit-scrollbar-thumb { background: #ff3070; border-radius: 99px; }
   body.sonar-market .sn-scroll::-webkit-scrollbar-track { background: #1b2433; }
+  body.sonar-market .sn-scroll::after {
+    content: "››";
+    position: sticky;
+    left: calc(100% - 1.6rem);
+    top: 0.35rem;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-left: -1.6rem;
+    border-radius: 999px;
+    background: #ff3070;
+    color: #1a0a10;
+    font-weight: 800;
+    pointer-events: none;
+  }
 }
 .sn-scroll > .sn-table { width: max-content; min-width: 100%; }
 .sn-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.3; }
