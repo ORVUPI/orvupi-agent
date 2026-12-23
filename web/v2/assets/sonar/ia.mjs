@@ -1,8 +1,8 @@
-import { api, qs } from "./api.mjs?v=7233a2bc18";
-import { compact, money, pct, show, when } from "./format.mjs?v=7233a2bc18";
-import { t } from "./i18n.mjs?v=7233a2bc18";
-import { snapshot } from "./store.mjs?v=7233a2bc18";
-import { el } from "./ui.mjs?v=7233a2bc18";
+import { api, qs } from "./api.mjs?v=2e0c8b7ee7";
+import { compact, money, pct, show, when } from "./format.mjs?v=2e0c8b7ee7";
+import { t } from "./i18n.mjs?v=2e0c8b7ee7";
+import { snapshot } from "./store.mjs?v=2e0c8b7ee7";
+import { el } from "./ui.mjs?v=2e0c8b7ee7";
 
 const facts = { screen: null, coin: null };
 
