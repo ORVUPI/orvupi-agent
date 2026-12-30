@@ -1,6 +1,6 @@
-import { clock, clsPct, pct, show, when } from "./format.mjs?v=7233a2bc18";
-import { t } from "./i18n.mjs?v=7233a2bc18";
-import { finiteSeries, priceColor, seriesUp } from "./price-color.mjs?v=7233a2bc18";
+import { clock, clsPct, pct, show, when } from "./format.mjs?v=2e0c8b7ee7";
+import { t } from "./i18n.mjs?v=2e0c8b7ee7";
+import { finiteSeries, priceColor, seriesUp } from "./price-color.mjs?v=2e0c8b7ee7";
 
 export function el(tag, attrs, children) {
   const node = document.createElement(tag);

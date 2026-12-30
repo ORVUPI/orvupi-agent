@@ -155,6 +155,9 @@ body.verify-app .vf-table { width: max-content; min-width: 100%; border-collapse
 body.verify-app .vf-table th,
 body.verify-app .vf-table td { border-bottom: 1px solid #ead7df; padding: 8px 6px; text-align: left; vertical-align: top; }
 body.verify-app .vf-table tbody tr:hover { background: #fff0f5; }
+/* Subida verde y bajada roja. En fondo claro el rojo y el verde se oscurecen para AA. */
+body.verify-app .vf-up { color: #0b7a45; }
+body.verify-app .vf-down { color: #c62828; }
 body.verify-app .vf-cards { display: none; }
 body.verify-app .vf-addr { font-family: ui-monospace, monospace; font-size: 0.78rem; display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 body.verify-app .vf-addr button { box-shadow: none; border: 0; background: transparent; min-height: 44px; min-width: 44px; padding: 8px; }
@@ -400,7 +403,7 @@ body.verify-app .vf-coin strong,
 body.verify-app .vf-coin span { white-space: nowrap; }
 body.verify-app .vf-coin strong { font-size: 0.95rem; }
 body.verify-app .vf-up { color: #16c784; }
-body.verify-app .vf-down { color: #eb3a43; }
+body.verify-app .vf-down { color: #ff7078; }
 body.verify-app .vf-meta,
 body.verify-app .vf-live { color: #aeb8c4; }
 body.verify-app .vf-table th,
